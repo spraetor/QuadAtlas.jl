@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2025 Simon Praetorius and contributors
 # SPDX-License-Identifier: MIT
 
-using QuadAtlas: degree, evaluate, evaluate!, moments
+using QuadAtlas: degree, evaluate, evaluate!, gradient, gradient!, moments
 using LinearAlgebra: Diagonal, I, norm
 using StaticArrays: SVector
+isdefined(@__MODULE__, :NoGradient) || include("nogradient.jl")
 
 const BASIS_DOMAINS = (Point(), Line(), Triangle(), Quadrilateral(), Tetrahedron(), Hexahedron(), Prism(), Pyramid())
 
@@ -95,6 +96,18 @@ end
     end
   end
 end
+
+@testset "Derivatives of the basis ($(nameof(typeof(Ω))))" for Ω in BASIS_DOMAINS[2:end]
+  basis = ModalPolySet(BigFloat, Ω, 6)
+  # the coordinates collapse in some vertices
+  for x in [coordinates(ReferenceElement(Ω)); [fill(-0.4, dimension(Ω))]]
+    y = BigFloat.(x)
+    @test gradient(basis, y) ≈ gradient(NoGradient(basis), y) rtol=1e-48
+    @test gradient(ModalPolySet(Ω, 6), Float64.(x)) ≈ gradient(basis, y) rtol=1e-13
+  end
+  @test_throws DimensionMismatch gradient!(zeros(BigFloat, 2, 2), basis, zeros(BigFloat, dimension(Ω)))
+end
+@test gradient(ModalPolySet(Point(), 3), Float64[]) == zeros(1, 0)
 
 @testset "Interface of the bases" begin
   basis = ModalPolySet(Point(), 3)
