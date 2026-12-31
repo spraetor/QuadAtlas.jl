@@ -51,11 +51,26 @@ function _keeps_facets(old, new, old_tol, new_tol)
   end
 end
 
+# Whether a point has a distance of at most `tol` to a facet, but is not on it, up to the rounding of the numbers with
+# `digits` digits: a point on the edge between two vertices has the distance 1 - a - b, which is not exactly 0.
+_beside_boundary(rule, digits, tol) = any(eachorbit(rule)) do block
+  x = cartesianCoordinates(rule.domain, first(expand(block)))
+  any(d -> rounding_change(digits) < abs(d) <= tol, QuadAtlas._facet_distances(rule.domain, x))
+end
+
 # Compare two rules as they are read from files. Returns the reason why `new` cannot replace `old`, or `nothing`.
-function _refusal(old, new, change, errors, max_change, tols)
+# With `repair`, the error can be larger if the old rule has points beside the boundary, and the new one has the
+# accuracy of its digits.
+function _refusal(old, new, change, errors, max_change, tols; repair=false, digits=(0, 0))
   old.domain == new.domain && old.degree == new.degree || return "another domain or degree"
   _kinds(old) == _kinds(new) || return "other orbits"
-  errors.after < errors.before || return "the error is not smaller"
+  if repair
+    _beside_boundary(new, last(digits), first(tols)) && return "a point stays beside the boundary"
+    _beside_boundary(old, first(digits), first(tols)) || errors.after < errors.before || return "the error is not smaller"
+    errors.after < max(errors.before, exp10(BigFloat(3 - last(digits)))) || return "the error is too large"
+  else
+    errors.after < errors.before || return "the error is not smaller"
+  end
   max(change.points, change.weights) <= max_change || return @sprintf("the change is larger than %.1e", max_change)
   sign.(_all_weights(old)) == sign.(_all_weights(new)) || return "the sign of a weight changes"
   all(_locations(new) .>= _locations(old)) || return "a point moves to the boundary or outside"
@@ -64,16 +79,20 @@ function _refusal(old, new, change, errors, max_change, tols)
 end
 
 """
-    replace_rule(path, record, rule; target=path, replace_published=false, max_change, dry_run=false)
+    replace_rule(path, record, rule; target=path, replace_published=false, max_change, error_factor=0, boundary_tol,
+                 dry_run=false)
 
 Replace the rule file `path` by `rule`, if this is the same rule with a smaller error. The candidate is written to a
 temporary file and read again, and only these numbers are used for the decision:
 
 - the file is valid, see `validateRule`, and has the same domain, degree and orbits
 - the error is smaller than the one of the file `path`
-- points and weights change by at most `max_change`, by default the rounding of the published numbers
+- points and weights change by at most `max_change`, by default the rounding of the published numbers. If the numbers
+  are less accurate than their digits, use `error_factor` to allow also a change of this factor times the error of the file
 - all weights keep their sign, and no point moves from the inside to the boundary or outside
 - points on a facet of the boundary, up to the rounding of the numbers, stay there
+- with `boundary_tol`, all points up to this distance from a facet belong on it. Then a change of this size is allowed. If the
+  file has such points beside the boundary, the error can be larger than before, up to the rounding of the new digits
 - a rule with the status `published` is only replaced with `replace_published=true`
 
 The file is replaced in one step, so it is never incomplete. With another `target`, the candidate is written there and
@@ -83,7 +102,8 @@ Returns a named tuple with the fields `path`, `ok`, `reason` (a text, or `nothin
 `change` (of the `points` and `weights`). Fields that are not known are `nothing`.
 """
 function replace_rule(path::AbstractString, record::RuleRecord, rule::CompactQuadratureRule; target::AbstractString=path,
-                      replace_published::Bool=false, max_change::Union{Nothing,Real}=nothing, dry_run::Bool=false)
+                      replace_published::Bool=false, max_change::Union{Nothing,Real}=nothing,
+                      error_factor::Real=0, boundary_tol::Union{Nothing,Real}=nothing, dry_run::Bool=false)
   old_record, _ = readRule(BigFloat, path)
   bits = max(precision(BigFloat), ceil(Int, (max(old_record.digits, record.digits) + 20) * log2(10)))
   setprecision(BigFloat, bits) do
@@ -92,7 +112,8 @@ function replace_rule(path::AbstractString, record::RuleRecord, rule::CompactQua
 
     old = last(readRule(BigFloat, path))
     in_place = abspath(target) == abspath(path)
-    max_change = isnothing(max_change) ? rounding_change(published_digits(old_record)) : max_change
+    rounding = rounding_change(published_digits(old_record))
+    max_change = something(max_change, max(rounding, something(boundary_tol, 0)))
     dir = dry_run ? tempdir() : mkpath(dirname(abspath(target)))   # renaming needs the same file system
     tmp, io = mktemp(dir)
     close(io)
@@ -108,9 +129,11 @@ function replace_rule(path::AbstractString, record::RuleRecord, rule::CompactQua
       new = last(readRule(BigFloat, tmp))
 
       before, after = quadratureAccuracy(expand(old)), quadratureAccuracy(expand(new))
+      max_change = max(max_change, error_factor * before)
       _kinds(old) == _kinds(new) && (change = rule_change(old, new))
       reason = in_place ? _refusal(old, new, change, (; before, after), max_change,
-          rounding_change.((published_digits(old_record), record.digits))) :
+          (something(boundary_tol, rounding), rounding_change(record.digits)); repair=!isnothing(boundary_tol),
+          digits=(old_record.digits, record.digits)) :
         after < before ? nothing : "the error is not smaller"
       if isnothing(reason) && in_place && old_record.status == "published" && !replace_published
         reason = "published rules are only replaced on request"
@@ -134,9 +157,12 @@ result_text(r) = string(r.path, "  error ", _number(r.before), " -> ", _number(r
   hasproperty(r, :rank) ? ", rank $(r.rank[1]) of $(r.rank[2])" : "",
   isnothing(r.reason) ? "" : ": $(r.reason)")
 
-# The note of a refined rule: the published digits and the largest change
-function refinement_note(record::RuleRecord, change)
-  record.status == "published" || return record.note
-  text = "refined from $(published_digits(record)) digits, largest change $(_number(max(change.points, change.weights)))"
+# The note of a refined rule: the published digits and the largest change. A rule that is refined again gets a note only
+# if its points are moved back to the boundary.
+function refinement_note(record::RuleRecord, change; repair::Bool=false)
+  largest = "largest change $(_number(max(change.points, change.weights)))"
+  text = record.status == "published" ? "refined from $(published_digits(record)) digits, $largest" :
+    repair ? "points moved back to the boundary, $largest" : nothing
+  isnothing(text) && return record.note
   return isnothing(record.note) ? text : "$(record.note); $text"
 end

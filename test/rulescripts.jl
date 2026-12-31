@@ -145,6 +145,37 @@ end
     moved = lobatto(1 - big"1e-13")
     result = replace_rule(path, RuleRecord(moved; reference="TEST", status="refined", digits=30), moved; replace_published=true, dry_run=true)
     @test occursin("leaves its facet", result.reason)
+
+    # A point beside the boundary, in a rule that is accurate to all digits: y² + 5z² = 2 for the points ±y and ±z
+    beside(d) = CompactQuadratureRule(Line(), 3, [OrbitBlock(orbitKind(Line(), :symm_r), (1 + d,), big(1)/12),
+      OrbitBlock(orbitKind(Line(), :symm_r), (sqrt((2 - (1 + d)^2)/5),), big(5)/12)])
+    for d in (big"1e-14", big"-1e-14")
+      path = joinpath(dir, "beside.yml")
+      writeRule(path, RuleRecord(beside(d); reference="TEST", status="refined", digits=64), beside(d))
+      @test occursin("change is larger", unchanged(p -> run(p; boundary_tol=1e-12, max_change=1e-20), path).reason)
+      @test run(path; boundary_tol=1e-12).ok
+      record, rule = readRule(BigFloat, path)
+      @test first(orbitParameters(rule)) == 1 && record.accuracy < 1e-61
+      @test startswith(record.note, "points moved back to the boundary, largest change ")
+      # the points are on the boundary now
+      run(path; boundary_tol=1e-12)
+      @test first(readRule(path)).note == record.note
+    end
+
+    # a point on the edge between two vertices, where the distance of the rounded numbers is not exactly 0
+    s111, a = orbitKind(Triangle(), :s111), big(1)/3
+    edge = CompactQuadratureRule(Triangle(), 1, [OrbitBlock(s111, (a, 1 - a - big"1e-14"), big(1)/6)])
+    path = joinpath(dir, "edge.yml")
+    writeRule(path, RuleRecord(edge; reference="TEST", status="refined", digits=64), edge)
+    @test run(path; boundary_tol=1e-12).ok
+
+    # numbers that are less accurate than their digits
+    path = joinpath(dir, "inaccurate.yml")
+    s21 = CompactQuadratureRule(Triangle(), 2, [OrbitBlock(orbitKind(Triangle(), :s21), (big(1)/6 + big"1e-12",), big(1)/3)])
+    writeRule(path, RuleRecord(s21; reference="TEST", digits=16), s21)
+    @test occursin("change is larger", unchanged(p -> run(p; replace_published=true), path).reason)
+    @test occursin("change is larger", unchanged(p -> run(p; replace_published=true, error_factor=0.01), path).reason)
+    @test run(path; replace_published=true, error_factor=10).ok
   end
 end
 

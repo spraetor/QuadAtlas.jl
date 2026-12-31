@@ -246,6 +246,10 @@ julia --project=rules rules/refine.jl --dry-run rules/compact/WV15/triangle/9-19
 julia --project=rules rules/refine.jl --replace-published rules/compact/WV15/triangle/9-19.yml
 ```
 
+Some published numbers are less accurate than their digits. `--error-factor=10` also allows a change of 10 times the error of
+the file. For rules with prescribed points on the boundary, `--boundary-tol=1e-12` puts all points up to this distance on
+the boundary, also if the file is accurate already. The `note` of the file contains the largest change.
+
 Some publications list a fully symmetric rule as plain points. Refining such
 a rule as a set of general points ends at some exact rule close to the rounded data, not
 at the symmetric one. `rules/symmetrize.jl` therefore first rewrites a triangle rule in
