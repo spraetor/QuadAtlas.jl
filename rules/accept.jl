@@ -42,14 +42,24 @@ function _locations(rule::CompactQuadratureRule)
   end
 end
 
+# Whether all points of `old` on the boundary are on the same facets in `new`, up to the rounding of the numbers in
+# each of the files. By symmetry, one point of each orbit is sufficient.
+function _keeps_facets(old, new, old_tol, new_tol)
+  distances(rule, block) = QuadAtlas._facet_distances(rule.domain, cartesianCoordinates(rule.domain, first(expand(block))))
+  return all(zip(eachorbit(old), eachorbit(new))) do (a, b)
+    all(abs(y) <= new_tol for (x, y) in zip(distances(old, a), distances(new, b)) if abs(x) <= old_tol)
+  end
+end
+
 # Compare two rules as they are read from files. Returns the reason why `new` cannot replace `old`, or `nothing`.
-function _refusal(old, new, change, errors, max_change)
+function _refusal(old, new, change, errors, max_change, tols)
   old.domain == new.domain && old.degree == new.degree || return "another domain or degree"
   _kinds(old) == _kinds(new) || return "other orbits"
   errors.after < errors.before || return "the error is not smaller"
   max(change.points, change.weights) <= max_change || return @sprintf("the change is larger than %.1e", max_change)
   sign.(_all_weights(old)) == sign.(_all_weights(new)) || return "the sign of a weight changes"
   all(_locations(new) .>= _locations(old)) || return "a point moves to the boundary or outside"
+  _keeps_facets(old, new, tols...) || return "a point on the boundary leaves its facet"
   return nothing
 end
 
@@ -63,6 +73,7 @@ temporary file and read again, and only these numbers are used for the decision:
 - the error is smaller than the one of the file `path`
 - points and weights change by at most `max_change`, by default the rounding of the published numbers
 - all weights keep their sign, and no point moves from the inside to the boundary or outside
+- points on a facet of the boundary, up to the rounding of the numbers, stay there
 - a rule with the status `published` is only replaced with `replace_published=true`
 
 The file is replaced in one step, so it is never incomplete. With another `target`, the candidate is written there and
@@ -98,7 +109,8 @@ function replace_rule(path::AbstractString, record::RuleRecord, rule::CompactQua
 
       before, after = quadratureAccuracy(expand(old)), quadratureAccuracy(expand(new))
       _kinds(old) == _kinds(new) && (change = rule_change(old, new))
-      reason = in_place ? _refusal(old, new, change, (; before, after), max_change) :
+      reason = in_place ? _refusal(old, new, change, (; before, after), max_change,
+          rounding_change.((published_digits(old_record), record.digits))) :
         after < before ? nothing : "the error is not smaller"
       if isnothing(reason) && in_place && old_record.status == "published" && !replace_published
         reason = "published rules are only replaced on request"
@@ -119,6 +131,7 @@ _number(x) = isnothing(x) ? "?" : @sprintf("%.1e", x)
 # One line for the output of the scripts
 result_text(r) = string(r.path, "  error ", _number(r.before), " -> ", _number(r.after),
   isnothing(r.change) ? "" : ", change of points $(_number(r.change.points)), weights $(_number(r.change.weights))",
+  hasproperty(r, :rank) ? ", rank $(r.rank[1]) of $(r.rank[2])" : "",
   isnothing(r.reason) ? "" : ": $(r.reason)")
 
 # The note of a refined rule: the published digits and the largest change

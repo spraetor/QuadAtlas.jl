@@ -12,6 +12,7 @@
 #   julia> optimize_twb05_rules()
 
 using QuadAtlas
+using NonlinearSolve: NonlinearSolve
 using Base: Filesystem
 using Printf: @sprintf
 
@@ -20,21 +21,20 @@ const TWB05_DIR = joinpath(@__DIR__, "..", "..", "compact", "TWB05", "triangle")
 const OPT_TOL = sqrt(eps(Float64))
 
 function optimize_twb05_rule(file_in::AbstractString, file_out::AbstractString=file_in;
-                             maxiters::Integer=120, solver=:lm, solver_kwargs...)
+                             maxiters::Integer=120, solver=:tr, solver_kwargs...)
   record, cqr = readRule(BigFloat, file_in)
-  ocqr = optimize(cqr; show_trace = true, maxiters = maxiters,
-                  solver = solver, solver_kwargs...)
-  oqr = expand(ocqr)
+  optimized = optimize(cqr; show_trace = true, maxiters = maxiters,
+                       solver = solver, solver_kwargs...).rule
+  oqr = expand(optimized)
   @assert testWeights(oqr; tol = OPT_TOL)
   @assert testQuadratureRule(oqr; tol = OPT_TOL)
 
-  optimized = withWeights(ocqr, getCompactWeights(ocqr))
   writeRule(file_out, RuleRecord(record, optimized; status="refined", digits=33), optimized)
   return file_out
 end
 
 function optimize_twb05_rules(dir_in::AbstractString=TWB05_DIR, dir_out::AbstractString=dir_in;
-                              maxiters::Integer=120, solver=:lm, solver_kwargs...)
+                              maxiters::Integer=120, solver=:tr, solver_kwargs...)
   mkpath(dir_out)
   outputs = String[]
   failures = Pair{String,Any}[]

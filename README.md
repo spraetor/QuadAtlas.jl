@@ -193,38 +193,47 @@ The terms of use of the rule data are described in
 [Licensing and data provenance](#licensing-and-data-provenance).
 
 ## Optional: improve rule accuracy
-Accuracy optimization is an additional feature. It is useful when a published rule has limited printed precision and you need a high-precision variant.
-
-```julia
-using QuadAtlas
-
-root = pkgdir(QuadAtlas)
-record, rule = readRule(BigFloat, joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml"))
-optimized = optimize(rule)
-```
-
-If a rule is already accurate to a few digits, `refine` is much faster: it runs a
+A published rule has as many digits as were printed. If it is accurate to a few digits, `refine` computes it
+to the full precision of the number type, e.g. `BigFloat` or `MultiFloats.Float64x4`. It runs a
 Gauss–Newton iteration on the moment equations with the orbit positions and weights as
-unknowns, and roughly doubles the number of correct digits per step. It works with any
-number type, e.g. `BigFloat` or `MultiFloats.Float64x4`:
+unknowns, and roughly doubles the number of correct digits per step:
 
 ```julia
 using QuadAtlas
 
 root = pkgdir(QuadAtlas)
 record, rule = readRule(BigFloat, joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml"))
-refined = refine(rule)                # with weights
-quadratureAccuracy(expand(refined))   # ~1e-75
+result = refine(rule)
+isConverged(result)                       # true
+refined = result.rule                     # with weights
+quadratureAccuracy(expand(refined))       # ~1e-76
 
 record = RuleRecord(record, refined; status="refined", digits=64)
 writeRule("4-6.yml", record, refined)
 ```
 
+The result contains the status, the error before and after, and the largest change of the points and weights. Many
+rules are not isolated: other rules with the same orbits are arbitrarily close. `refine` always takes the smallest
+step, so the result stays close to the published rule. Points stay inside the domain, points on the boundary stay
+on their facets, and the weights keep their sign.
+
+For rules that are less accurate, `optimize` uses the solvers of
+[NonlinearSolve.jl](https://github.com/SciML/NonlinearSolve.jl), which must be installed and loaded. It returns the same
+type of result, but the rule can be a different one:
+
+```julia
+using QuadAtlas
+using NonlinearSolve
+
+root = pkgdir(QuadAtlas)
+record, rule = readRule(BigFloat, joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml"))
+optimized = optimize(rule).rule
+```
+
 The script `rules/refine.jl` refines rule files in place, stores them with 64 digits and
 sets the `status` to `refined`. With the environment in `rules/` it iterates in
-`Float64x4` and finishes with a few steps in 512-bit `BigFloat` (set `REFINE_BITS` to
-change it). The Jacobian is formed by finite differences, which limits the attainable
-residual to about `eps^(2/3)` of the working type, hence the extra bits.
+`Float64x4` and finishes with a few steps in 320-bit `BigFloat` (set `REFINE_BITS` to
+change it).
 
 A file is only replaced if the result is still the same rule. The new numbers are written to a temporary file and
 read again. Their error must be smaller, points and weights must not change by more than the rounding of the published

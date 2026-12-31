@@ -45,7 +45,7 @@ end
     mktempdir() do dir
       path = copy_rule(dir, "WV15/pyramid/2-5.yml")
       record, rule = readRule(BigFloat, path)
-      refined = refine(rule; tol=big"1e-75")
+      refined = refine(rule; tol=big"1e-75").rule
       new_record(new; kwargs...) = RuleRecord(record, new; status="refined", digits=64, kwargs...)
       refused(new; kwargs...) = unchanged(p -> replace_rule(p, new_record(new), new; replace_published=true, kwargs...), path)
 
@@ -115,18 +115,36 @@ end
     # nothing to improve
     @test !unchanged(p -> run(p; replace_published=true), path).ok
 
-    # The points and weights are one of many solutions. With 256 bits, the iteration does not reach its tolerance and
-    # moves away from the published solution.
-    path = copy_rule(dir, "WV15/prism/2-5.yml")
-    result = unchanged(p -> run(p; replace_published=true, bits=256, digits=45), path)
-    @test !result.ok && result.change.points > 1e-30 && result.after < result.before && occursin("change is larger", result.reason)
+    # The points and weights are one of many solutions. In the first rule, two points have a distance of 1e-16 to the
+    # boundary, but are not on it.
+    for file in ("WV15/prism/2-5.yml", "WV15/pyramid/2-5.yml"), bits in (256, 320)
+      path = joinpath(COMPACT, file)
+      result = run(path; replace_published=true, dry_run=true, bits)
+      @test result.ok && result.change.points < 1e-32 && result.change.weights < 1e-32
+    end
+
+    # the tolerance cannot be reached
+    path = copy_rule(dir, "WV15/triangle/5-7.yml")
+    result = unchanged(p -> run(p; replace_published=true, tol=0), path)
+    @test !result.ok && occursin("does not converge (stagnated)", result.reason)
 
     # a singular system: two orbits with the same points
     path = joinpath(dir, "singular.yml")
     s21 = orbitKind(Triangle(), :s21)
     twice = CompactQuadratureRule(Triangle(), 2, [OrbitBlock(s21, (big"0.16666666667",), big(1)/6) for _ in 1:2])
     writeRule(path, RuleRecord(twice; reference="TEST", digits=11), twice)
-    @test !unchanged(p -> run(p; replace_published=true), path).ok
+    result = run(path; replace_published=true)
+    @test result.ok && result.after < 1e-60 && result.change.points < 1e-10
+
+    # A point on an edge stays there, and cannot be moved away.
+    x = 1/sqrt(big(5))
+    lobatto(y) = CompactQuadratureRule(Line(), 5, [OrbitBlock(orbitKind(Line(), :symm_r), (y,), big(1)/12), OrbitBlock(orbitKind(Line(), :symm_r), (x,), big(5)/12)])
+    path = joinpath(dir, "lobatto.yml")
+    writeRule(path, RuleRecord(lobatto(big(1)); reference="TEST", digits=12), lobatto(big(1)))
+    @test run(path; replace_published=true, dry_run=true).ok
+    moved = lobatto(1 - big"1e-13")
+    result = replace_rule(path, RuleRecord(moved; reference="TEST", status="refined", digits=30), moved; replace_published=true, dry_run=true)
+    @test occursin("leaves its facet", result.reason)
   end
 end
 

@@ -8,19 +8,18 @@ include("accept.jl")
 # equations (see `refine`), and re-write them with `digits` digits and the status `refined`.
 #
 # If MultiFloats.jl is available, the iteration runs in `Float64x4` (~64 digits, much
-# faster than BigFloat) and is finished by a few steps in `BigFloat`. The Jacobian is
-# approximated by finite differences, so the attainable residual is about eps^(2/3) of
-# the working type: 256 bits suffice for well-conditioned rules, 512 bits (the default,
-# or set `REFINE_BITS`) reach ~1e-99 also for the harder ones. Use the environment in
+# faster than BigFloat) and is finished by a few steps in `BigFloat` with 320 bits, about 30 digits
+# more than the files have. Set `REFINE_BITS` to change this. Use the environment in
 # this directory to get MultiFloats:
 #
 #   julia --project=rules -e 'using Pkg; Pkg.instantiate()'
 #   julia --project=rules rules/refine.jl [--dry-run] [--replace-published] rules/compact/WV15/triangle/9-19.yml ...
 #
 # A file is only replaced if the result is the same rule with a smaller error, see `accept.jl`. Rules with the status
-# `published` need the option `--replace-published`. With `--dry-run`, no file is changed.
+# `published` need the option `--replace-published`. If the rank in the output is smaller than the number of unknowns, there are
+# other rules arbitrarily close to this one. With `--dry-run`, no file is changed.
 
-const DEFAULT_BITS = parse(Int, get(ENV, "REFINE_BITS", "512"))
+const DEFAULT_BITS = parse(Int, get(ENV, "REFINE_BITS", "320"))
 const DEFAULT_DIGITS = 64
 
 const MULTIFLOAT_TYPE = try
@@ -34,28 +33,29 @@ end
 function refine_rule_file(path::AbstractString; bits::Integer=DEFAULT_BITS, digits::Integer=DEFAULT_DIGITS,
                           tol=nothing, work_type=MULTIFLOAT_TYPE, kwargs...)
   setprecision(BigFloat, bits) do
-    tol = isnothing(tol) ? BigFloat(10)^(-digits + 4) : BigFloat(tol)
+    tol = isnothing(tol) ? BigFloat(10)^(-digits - 8) : BigFloat(tol)
     record, rule = readRule(BigFloat, path)
-    failed(reason; after=nothing) = (; path = String(path), ok = false, reason, before = quadratureAccuracy(expand(rule)), after, change = nothing)
+    failed(reason; after=nothing) = (; path = String(path), ok = false, reason, before = quadratureAccuracy(expand(rule)), after, change = nothing, rank)
 
-    refined = try
-      if isnothing(work_type)
-        refine(rule)
-      else
-        fast = refine(CompactQuadratureRule(work_type, rule))
-        refine(CompactQuadratureRule(BigFloat, fast); maxiters=4, tol=BigFloat(10)^(-digits - 8))
+    # Points with a larger distance to the boundary than the rounding of the source are not meant to be on it.
+    boundary_tol = rounding_change(published_digits(record))
+    start, rank = rule, nothing
+    if !isnothing(work_type)
+      # The start with fewer digits is only used if it is better than the numbers in the file.
+      fast = refine(CompactQuadratureRule(work_type, rule); boundary_tol)
+      rank = fast.rank
+      if fast.status != :already_accurate && fast.residual < quadratureAccuracy(expand(rule))
+        start = CompactQuadratureRule(BigFloat, fast.rule)
       end
-    catch e
-      # for example a singular system of equations
-      e isa InterruptException && rethrow()
-      return failed("the refinement failed: " * first(split(sprint(showerror, e), '\n')))
     end
-    after = quadratureAccuracy(expand(refined))
-    after < tol || return failed("the refinement does not converge"; after)
+    result = refine(start; tol, boundary_tol)
+    rank = (something(result.rank, rank, "?"), result.unknowns)
+    isConverged(result) || return failed("the refinement does not converge ($(result.status))"; after=result.residual)
+    refined = result.rule
 
     status = record.status == "corrected" ? "corrected" : "refined"
     note = refinement_note(record, rule_change(rule, refined))
-    return replace_rule(path, RuleRecord(record, refined; status, note, digits), refined; kwargs...)
+    return (; replace_rule(path, RuleRecord(record, refined; status, note, digits), refined; kwargs...)..., rank)
   end
 end
 

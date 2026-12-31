@@ -13,6 +13,7 @@
 #   julia> gun75("rules/external/import/Gun75/table.txt", "7-14.yml")
 
 using QuadAtlas
+using NonlinearSolve: NonlinearSolve
 using StaticArrays: SVector
 
 function gun75(table, file)
@@ -49,7 +50,7 @@ function gun75(table, file)
   @assert testWeights(qr; tol=sqrt(eps(Float64)))
   @assert testQuadratureRule(qr; tol=sqrt(eps(Float64)))
 
-  ocqr = optimize(cqr; show_trace=true)
+  ocqr = optimize(cqr; show_trace=true).rule
   oqr = expand(ocqr)
   @assert testWeights(oqr)
   @assert testQuadratureRule(oqr)
