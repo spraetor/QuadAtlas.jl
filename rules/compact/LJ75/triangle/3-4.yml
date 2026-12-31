@@ -1,0 +1,21 @@
+schema: 2
+source:
+  reference: 'LJ75'
+  original: ['Str71']
+domain: 'triangle'
+degree: 3
+status: 'published'
+quality: 'NI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1e-33'
+digits: 33
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '-5.625e-01'
+  - kind: 's21'
+    parameters: ['2e-01']
+    weight: '5.20833333333333333333333333333333e-01'

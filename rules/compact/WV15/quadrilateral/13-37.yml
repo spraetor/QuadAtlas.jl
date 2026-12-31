@@ -1,0 +1,38 @@
+schema: 2
+source:
+  reference: 'WV15'
+domain: 'quadrilateral'
+degree: 13
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '4.6e-33'
+digits: 34
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'zero2'
+    weight: '7.499833608972741081016077566787475e-02'
+  - kind: 'd4_a0'
+    parameters: ['9.83461332613245571274078514012108e-01']
+    weight: '9.532156337463184404837891351421125e-03'
+  - kind: 'd4_a0'
+    parameters: ['6.39861418367109761746167155795763e-01']
+    weight: '4.613386724245180309645618829847475e-02'
+  - kind: 'd4_aa'
+    parameters: ['9.18778488079711401898394382973204e-01']
+    weight: '9.87678516186310842231685183543245e-03'
+  - kind: 'd4_aa'
+    parameters: ['3.79628505186743855792754171035483e-01']
+    weight: '5.784962985017134685479577766011575e-02'
+  - kind: 'd4_aa'
+    parameters: ['6.99554216513351110299206032843993e-01']
+    weight: '3.43105241782508716946653183989475e-02'
+  - kind: 'd4_ab'
+    parameters: ['6.43597374996618120312498157756003e-01', '9.75068883905983519936552068038111e-01']
+    weight: '8.37994501259535756984707446702005e-03'
+  - kind: 'd4_ab'
+    parameters: ['3.33539881164783102851671998048959e-01', '8.64427609267061911575072677417507e-01']
+    weight: '2.83937815910885588423468148023e-02'

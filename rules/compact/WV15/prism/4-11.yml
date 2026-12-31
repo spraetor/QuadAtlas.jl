@@ -1,0 +1,24 @@
+schema: 2
+source:
+  reference: 'WV15'
+domain: 'prism'
+degree: 4
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '5e-33'
+digits: 34
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3_pm'
+    parameters: ['8.66861974009034798415832239371513e-01']
+    weight: '1.079119748155355047889014288476095e-01'
+  - kind: 's21'
+    parameters: ['4.68655809861995212272088647071895e-01']
+    weight: '1.36414612605477643065384596637701e-01'
+  - kind: 's21_pm'
+    parameters: ['1.00740405798910636273428722863923e-01', '6.7563982368225971739661759355428e-01']
+    weight: '6.2488702092082676871007225398613e-02'

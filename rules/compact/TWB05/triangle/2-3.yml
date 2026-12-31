@@ -1,0 +1,19 @@
+schema: 2
+source:
+  reference: 'TWB05'
+  original: ['Str71']
+domain: 'triangle'
+degree: 2
+status: 'refined'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '3.8e-33'
+digits: 33
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's21'
+    parameters: ['1.66666666666666666666666666666667e-01']
+    weight: '3.33333333333333333333333333333333e-01'

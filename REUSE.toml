@@ -1,0 +1,86 @@
+# License information for files without their own SPDX header, see https://reuse.software.
+#
+# Every source in `rules/compact` has its own entry and there is deliberately no entry for
+# the whole directory: `reuse lint` fails if a new source is added without stating its
+# terms. See LICENSE-DATA.md for the meaning of the entries.
+version = 1
+
+SPDX-PackageName = "QuadAtlas.jl"
+SPDX-PackageSupplier = "Simon Praetorius"
+SPDX-PackageDownloadLocation = "https://github.com/spraetor/QuadAtlas.jl"
+
+# --- Project files -----------------------------------------------------------------------
+
+[[annotations]]
+path = [
+  ".github/**",
+  ".gitignore",
+  "**/Project.toml",
+  "CITATION.bib",
+  "LICENSE-DATA.md",
+  "README.md",
+  "REUSE.toml",
+  "docs/src/**",
+  "ext/julia.templ.jl",
+  "references.bib",
+  "rules/schema/*.json",
+  "test/golden/rules.tsv",
+]
+SPDX-FileCopyrightText = "2025 Simon Praetorius and contributors"
+SPDX-License-Identifier = "MIT"
+
+# The license is stated in the file itself.
+[[annotations]]
+path = "ext/dune.templ.hh"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "DUNE Project contributors"
+SPDX-License-Identifier = "LicenseRef-GPL-2.0-only-with-DUNE-exception"
+
+# --- Rules from the tables of a publication ----------------------------------------------
+
+[[annotations]]
+path = [
+  "rules/compact/Gat88/**",
+  "rules/compact/Gun75/**",
+  "rules/compact/LJ75/**",
+  "rules/compact/TWB05/**",
+  "rules/compact/XG10/**",
+  "rules/compact/ZCL09/**",
+]
+SPDX-FileCopyrightText = "2025 Simon Praetorius and contributors"
+SPDX-License-Identifier = "LicenseRef-DataTermsPending"
+
+# --- Rules from a source with a license --------------------------------------------------
+
+[[annotations]]
+path = [
+  "rules/compact/WV15/**",
+  "test/data/v1/WV15_*.yml",
+  "test/data/v1-expanded/WV15_*.yml",
+]
+SPDX-FileCopyrightText = [
+  "2015 F. D. Witherden and P. E. Vincent",
+  "2025 Simon Praetorius and contributors",
+]
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-DataTermsPending"
+SPDX-FileComment = "Rules from https://doi.org/10.1016/j.camwa.2015.03.017 (CC BY 4.0), converted to the format of this database, some of them refined to higher precision."
+
+# --- Generated code: the terms of the template and of the rules in it --------------------
+
+[[annotations]]
+path = "generated/julia/**"
+SPDX-FileCopyrightText = [
+  "2015 F. D. Witherden and P. E. Vincent",
+  "2025 Simon Praetorius and contributors",
+]
+SPDX-License-Identifier = "MIT AND LicenseRef-DataTermsPending AND CC-BY-4.0"
+
+[[annotations]]
+path = "generated/dune/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+  "2015 F. D. Witherden and P. E. Vincent",
+  "2025 Simon Praetorius and contributors",
+  "DUNE Project contributors",
+]
+SPDX-License-Identifier = "LicenseRef-GPL-2.0-only-with-DUNE-exception AND LicenseRef-DataTermsPending AND CC-BY-4.0"

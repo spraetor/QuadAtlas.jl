@@ -1,0 +1,11 @@
+*.jl.*.cov
+*.jl.cov
+*.jl.mem
+/Manifest.toml
+/Manifest-v*.toml
+/docs/Manifest.toml
+/docs/build/
+/rules/data/
+/rules/external/
+/test/export/Manifest.toml
+/rules/Manifest.toml

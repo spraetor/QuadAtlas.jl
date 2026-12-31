@@ -1,0 +1,17 @@
+schema: 2
+source:
+  reference: 'WV15'
+domain: 'quadrilateral'
+degree: 1
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '0'
+digits: 1
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'zero2'
+    weight: '1e+00'

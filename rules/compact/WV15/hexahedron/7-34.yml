@@ -1,0 +1,27 @@
+schema: 2
+source:
+  reference: 'WV15'
+domain: 'hexahedron'
+degree: 7
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.7e-33'
+digits: 35
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'symm_r00'
+    parameters: ['9.88086161188676548604597295946557e-01']
+    weight: '2.5016236372945875869469813298446e-02'
+  - kind: 'symm_rrr'
+    parameters: ['4.07955167358319366330809162515206e-01']
+    weight: '5.7144232008731592871140238481506e-02'
+  - kind: 'symm_rrr'
+    parameters: ['7.81102821004118506651368147159287e-01']
+    weight: '1.9224517508244836760408479374409375e-02'
+  - kind: 'symm_rr0'
+    parameters: ['8.48052275684038727796220857594078e-01']
+    weight: '1.9912715468876108977565948113500125e-02'

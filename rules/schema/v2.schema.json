@@ -1,0 +1,1476 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Compact quadrature rule, version 2",
+  "description": "See docs/src/format.md.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 2
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/key"
+        },
+        "original": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "locator": {
+          "type": "string",
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+        }
+      },
+      "required": [
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "domain": {
+      "enum": [
+        "point",
+        "line",
+        "triangle",
+        "quadrilateral",
+        "tetrahedron",
+        "hexahedron",
+        "prism",
+        "pyramid"
+      ]
+    },
+    "degree": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "family": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "gauss",
+          "gauss-lobatto",
+          "hierarchical-gauss-lobatto",
+          "interpolation",
+          "mass-lumping",
+          "analytic"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "published",
+        "refined",
+        "corrected",
+        "broken"
+      ]
+    },
+    "quality": {
+      "enum": [
+        "PI",
+        "PB",
+        "PO",
+        "NI",
+        "NB",
+        "NO"
+      ]
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "basis": {
+          "const": "orthonormal-modal"
+        },
+        "metric": {
+          "const": "max-abs-moment-residual"
+        },
+        "value": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "pattern": "^[^-]"
+            }
+          ]
+        }
+      },
+      "required": [
+        "basis",
+        "metric",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "note": {
+      "type": "string",
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+    },
+    "digits": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "orbit_basis": {
+      "const": "FEQR-v1"
+    },
+    "weight_convention": {
+      "const": "unit-measure"
+    },
+    "orbits": {
+      "type": "array",
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema",
+    "source",
+    "domain",
+    "degree",
+    "status",
+    "quality",
+    "verification",
+    "digits",
+    "orbit_basis",
+    "weight_convention",
+    "orbits"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "corrected",
+              "broken"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "note"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "point"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "orbits": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/point.zero0"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "line"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "orbits": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/line.zero1"
+                },
+                {
+                  "$ref": "#/$defs/line.symm_r"
+                },
+                {
+                  "$ref": "#/$defs/line.plain"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "triangle"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "orbits": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/triangle.s3"
+                },
+                {
+                  "$ref": "#/$defs/triangle.s21"
+                },
+                {
+                  "$ref": "#/$defs/triangle.s111"
+                },
+                {
+                  "$ref": "#/$defs/triangle.a3"
+                },
+                {
+                  "$ref": "#/$defs/triangle.m12"
+                },
+                {
+                  "$ref": "#/$defs/triangle.m13"
+                },
+                {
+                  "$ref": "#/$defs/triangle.m23"
+                },
+                {
+                  "$ref": "#/$defs/triangle.plain"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "quadrilateral"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "orbits": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/quadrilateral.zero2"
+                },
+                {
+                  "$ref": "#/$defs/quadrilateral.d4_a0"
+                },
+                {
+                  "$ref": "#/$defs/quadrilateral.d4_aa"
+                },
+                {
+                  "$ref": "#/$defs/quadrilateral.d4_ab"
+                },
+                {
+                  "$ref": "#/$defs/quadrilateral.plain"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "tetrahedron"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "orbits": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/tetrahedron.s4"
+                },
+                {
+                  "$ref": "#/$defs/tetrahedron.s31"
+                },
+                {
+                  "$ref": "#/$defs/tetrahedron.s22"
+                },
+                {
+                  "$ref": "#/$defs/tetrahedron.s211"
+                },
+                {
+                  "$ref": "#/$defs/tetrahedron.s1111"
+                },
+                {
+                  "$ref": "#/$defs/tetrahedron.plain"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "hexahedron"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "orbits": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/hexahedron.zero3"
+                },
+                {
+                  "$ref": "#/$defs/hexahedron.symm_r00"
+                },
+                {
+                  "$ref": "#/$defs/hexahedron.symm_rrr"
+                },
+                {
+                  "$ref": "#/$defs/hexahedron.symm_rr0"
+                },
+                {
+                  "$ref": "#/$defs/hexahedron.symm_rs0"
+                },
+                {
+                  "$ref": "#/$defs/hexahedron.symm_rrs"
+                },
+                {
+                  "$ref": "#/$defs/hexahedron.symm_rst"
+                },
+                {
+                  "$ref": "#/$defs/hexahedron.plain"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "prism"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "orbits": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/prism.s3"
+                },
+                {
+                  "$ref": "#/$defs/prism.s3_pm"
+                },
+                {
+                  "$ref": "#/$defs/prism.s21"
+                },
+                {
+                  "$ref": "#/$defs/prism.s21_pm"
+                },
+                {
+                  "$ref": "#/$defs/prism.s111"
+                },
+                {
+                  "$ref": "#/$defs/prism.s111_pm"
+                },
+                {
+                  "$ref": "#/$defs/prism.plain"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "pyramid"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "orbits": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/pyramid.zero2_z"
+                },
+                {
+                  "$ref": "#/$defs/pyramid.d4_a0_z"
+                },
+                {
+                  "$ref": "#/$defs/pyramid.d4_aa_z"
+                },
+                {
+                  "$ref": "#/$defs/pyramid.d4_ab_z"
+                },
+                {
+                  "$ref": "#/$defs/pyramid.plain"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "Either all orbits have a weight or none of them.",
+      "anyOf": [
+        {
+          "properties": {
+            "orbits": {
+              "items": {
+                "required": [
+                  "weight"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "orbits": {
+              "items": {
+                "properties": {
+                  "weight": false
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "number": {
+      "type": "string",
+      "pattern": "^(0|-?[1-9](\\.[0-9]*[1-9])?e[+-][0-9]{2,})$"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9:_-]*$"
+    },
+    "point.zero0": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "zero0"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "line.zero1": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "zero1"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "line.symm_r": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "symm_r"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "line.plain": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "plain"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "triangle.s3": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s3"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "triangle.s21": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s21"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "triangle.s111": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s111"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "triangle.a3": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "a3"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "triangle.m12": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "m12"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "triangle.m13": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "m13"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "triangle.m23": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "m23"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "triangle.plain": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "plain"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "quadrilateral.zero2": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "zero2"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "quadrilateral.d4_a0": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "d4_a0"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "quadrilateral.d4_aa": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "d4_aa"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "quadrilateral.d4_ab": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "d4_ab"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "quadrilateral.plain": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "plain"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "tetrahedron.s4": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s4"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "tetrahedron.s31": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s31"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "tetrahedron.s22": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s22"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "tetrahedron.s211": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s211"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "tetrahedron.s1111": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s1111"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "tetrahedron.plain": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "plain"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "hexahedron.zero3": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "zero3"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "hexahedron.symm_r00": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "symm_r00"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "hexahedron.symm_rrr": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "symm_rrr"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "hexahedron.symm_rr0": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "symm_rr0"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "hexahedron.symm_rs0": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "symm_rs0"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "hexahedron.symm_rrs": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "symm_rrs"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "hexahedron.symm_rst": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "symm_rst"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "hexahedron.plain": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "plain"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "prism.s3": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s3"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "prism.s3_pm": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s3_pm"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "prism.s21": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s21"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "prism.s21_pm": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s21_pm"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "prism.s111": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s111"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "prism.s111_pm": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "s111_pm"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "prism.plain": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "plain"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "pyramid.zero2_z": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "zero2_z"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "pyramid.d4_a0_z": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "d4_a0_z"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "pyramid.d4_aa_z": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "d4_aa_z"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "pyramid.d4_ab_z": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "d4_ab_z"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "pyramid.plain": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "plain"
+        },
+        "weight": {
+          "$ref": "#/$defs/number"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

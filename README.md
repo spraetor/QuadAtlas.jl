@@ -1,0 +1,278 @@
+# QuadAtlas
+
+[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://spraetor.github.io/QuadAtlas.jl/stable/)
+[![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://spraetor.github.io/QuadAtlas.jl/dev/)
+[![Build Status](https://github.com/spraetor/QuadAtlas.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/spraetor/QuadAtlas.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[![Coverage](https://codecov.io/gh/spraetor/QuadAtlas.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/spraetor/QuadAtlas.jl)
+
+This julia package allows to transform compact quadrature rules, given in terms of symmetric orbits of points inside reference domains, like simplices and cubes, into full sets of quadrature points and weights. Additionally, the package provides utilities to improve the accuracy of given quadrature rules, by running an optimizer with high floating point accuracy, starting from the given set of points as initial condition.
+
+## Installation
+`QuadAtlas` is not yet registered. It can be installed directly from GitHub.
+The package was named `FiniteElementQuadratureRules` before.
+
+```julia
+using Pkg
+
+Pkg.add(url="https://github.com/spraetor/QuadAtlas.jl")
+```
+
+## Optional Export Extension
+Template-based exporters and bibliography-aware helpers are provided through an optional
+package extension. That keeps the core package free of `Bib*` and template-engine
+dependencies.
+
+To use the export helpers, install the optional dependencies and load them together with
+`QuadAtlas`:
+
+```julia
+using Pkg
+Pkg.add(url="https://github.com/spraetor/BibFormatter.jl")
+Pkg.add("BibInternal")
+Pkg.add("BibParser")
+Pkg.add("OteraEngine")
+Pkg.add(url="https://github.com/spraetor/QuadAtlas.jl")
+```
+
+The package needs Julia 1.10 or later. The environments of the tools in this repository (`rules/`,
+`test/export/`) need Julia 1.11 or later.
+
+## Main workflow for FE library developers
+The main purpose of this repository is to help finite-element library developers maintain quadrature-rule tables in their own code base:
+
+1. Read compact rules from `rules/compact/...`.
+2. Expand them to full coordinates and weights.
+3. Transform those rules to the reference-element convention used by your FE library.
+4. Generate library-specific source/header files from a template.
+
+The package includes generator templates for DUNE (`ext/dune.templ.hh`) and Julia (`ext/julia.templ.jl`).
+
+## Expand compact rules
+A compact rule encodes symmetric orbits plus orbit parameters. Expanding it yields explicit quadrature coordinates and weights. The format of the rule files is described in
+[docs/src/format.md](docs/src/format.md).
+
+Example:
+
+```julia
+using QuadAtlas
+
+root = pkgdir(QuadAtlas)   # the directory of the installed package
+file = joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml")
+record, rule = readRule(BigFloat, file)
+qr = expand(rule)
+
+writeRule("4-6.yml", RuleRecord(record, qr), qr)   # a file with all points and weights
+```
+
+## Transform to another reference-element convention
+Different FE libraries use different reference-element coordinate systems. Use `transform` to map one convention to another.
+
+Example (transforming to Dune coordinates):
+
+```julia
+using QuadAtlas
+
+root = pkgdir(QuadAtlas)
+file = joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml")
+record, rule = readRule(BigFloat, file)
+
+ref_dune = duneReferenceElement(Triangle())
+qr = expand(rule, ref_dune)   # the same as transform(expand(rule), ref_dune)
+
+writeRule("4-6-dune.yml", RuleRecord(record, qr), qr)
+@assert isempty(validateRule("4-6-dune.yml"))
+```
+
+The file has as many digits as the original one, 33 in this case. So the rule must be read as `BigFloat`:
+`writeRule` throws an error if the numbers have less precision than the digits to be written. To use a
+rule in a computation, `readRule(file)` with the default `Float64` is sufficient.
+
+### Precision
+`readRule` keeps all digits of a file. All other functions compute with the precision of the number type, for
+`BigFloat` with the current one, by default 256 bits or 77 digits. Some files have more digits (the
+field `digits`). Set the precision for all steps to write them again:
+
+```julia
+using QuadAtlas
+
+root = pkgdir(QuadAtlas)
+file = joinpath(root, "rules", "compact", "TWB05", "triangle", "25-120.yml")   # 80 digits
+
+setprecision(BigFloat, 350) do
+  record, rule = readRule(BigFloat, file)
+  qr = expand(rule, duneReferenceElement(Triangle()))
+  writeRule("25-120-dune.yml", RuleRecord(record, qr), qr)
+end
+```
+
+Rules can be used with `Float32`, `Float64`, `BigFloat` and similar types, for example those of MultiFloats.jl.
+`Float16` is possible, but then points close to the boundary and nearly equal points cannot be distinguished.
+
+## Generate FE-library specific code from templates
+The `generate` and `generate_rule_overview` helpers are provided by the optional export
+extension.
+
+Example for Dune headers:
+
+```julia
+using QuadAtlas
+using BibFormatter
+using BibInternal
+using BibParser
+using OteraEngine
+
+root = pkgdir(QuadAtlas)
+template = joinpath(root, "ext", "dune.templ.hh")
+rules = joinpath(root, "rules", "compact", "ZCL09")
+generate(template, rules, "dune"; refOut=duneReferenceElement, precision=64)
+```
+
+This creates one output file per domain in `dune/` (e.g. `triangle.hh`, `tetrahedron.hh`).
+
+Rules with the status `broken` are skipped. Every other rule is verified (sum of weights and exactness for all polynomials up to the rule's
+degree, see `quadratureAccuracy(qr)`), and the selected rules are verified again after the
+transformation to the target reference element.
+The rounded numbers of the output are verified as well. Their largest error is given by the keyword `tol`,
+by default `1e-8`. Choose it for the number type of your library and use enough digits (`precision`).
+Rules that fail are skipped and listed in a summary with the measured error. With `strict=true`, failures
+are errors and no file is written. A generated table returns a rule of at least the requested
+degree, also for degree 0. The degree of the rule is given in the output (`delivered_order` in DUNE,
+`degree` in Julia).
+
+### Rule selection for dune-geometry
+The simplex headers for dune-geometry are generated from the whole database by
+`generated/generate.jl` with the following policy:
+
+```julia
+generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
+  refOut = duneReferenceElement,
+  filter = isDUNE_rule,  # PI rules, symmetric up to a degree, see generated/generate.jl
+  precision = 64)
+```
+
+- Only rules with positive weights and all points strictly inside the element (quality `PI`)
+  are considered. Every point must be inside by a margin of `1e-12` (see
+  `boundaryMargin`): a rule with a point at distance `1e-17` from the boundary is a
+  boundary rule up to the rounding of the published data.
+- On simplices the rules must be fully symmetric (`isFullySymmetric`: invariant under all
+  permutations of the vertices), so that the result of a quadrature does not depend on
+  the numbering of the vertices of an element. The database has no fully symmetric PI
+  triangle rules of degree 25 to 49, so for triangles this is required up to degree 24
+  only (`SYMMETRIC_UP_TO`); the property list in the generated comment says
+  `"symmetric"` or `"asymmetric"`.
+- For each degree the rule with the fewest points is selected (see `default_chooser`).
+- Among rules with the same number of points, a fully symmetric rule wins; then the
+  oldest publication wins: the earliest
+  year among the original publications (`original`), falling back to the year of `reference`.
+- Remaining ties are broken by the file path, so the output is deterministic.
+- If a rule of higher degree needs at most as many points, it is used for the lower degree
+  as well (`prefer_higher_degree=true`), e.g. the 14-point degree-5 rule on the tetrahedron
+  also serves degree 4. The generated `switch` falls through to that rule.
+
+## Attribution of rules
+Each rule file names the publication its coefficients are taken from (`reference`).
+Many rules were first published in older papers and later repeated, often with more
+digits, in newer ones. The original authors are credited with the optional field `original`:
+
+```yaml
+source:
+  reference: 'WV15'          # source of the coefficients stored in this file
+  original: ['Dun85b']       # first publication(s) of this rule
+```
+
+- `original` is a list of bibtex keys from `references.bib`, because some rules were found
+  independently in several papers. A missing `original` means "not known yet".
+- Adding an original publication only changes comments in generated code, never coefficients.
+- Rules with the same orbits and the same values (after rounding) are the same rule.
+- Generated code writes `Rule from: <original>` and `Coefficients from: <reference>`, or
+  only `Source: <reference>` if no (different) original publication is known.
+- `RuleRecord(record, rule; status="refined")` keeps the source and all other information when a
+  changed rule is written again.
+
+The terms of use of the rule data are described in
+[Licensing and data provenance](#licensing-and-data-provenance).
+
+## Optional: improve rule accuracy
+Accuracy optimization is an additional feature. It is useful when a published rule has limited printed precision and you need a high-precision variant.
+
+```julia
+using QuadAtlas
+
+root = pkgdir(QuadAtlas)
+record, rule = readRule(BigFloat, joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml"))
+optimized = optimize(rule)
+```
+
+If a rule is already accurate to a few digits, `refine` is much faster: it runs a
+Gauss–Newton iteration on the moment equations with the orbit positions and weights as
+unknowns, and roughly doubles the number of correct digits per step. It works with any
+number type, e.g. `BigFloat` or `MultiFloats.Float64x4`:
+
+```julia
+using QuadAtlas
+
+root = pkgdir(QuadAtlas)
+record, rule = readRule(BigFloat, joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml"))
+refined = refine(rule)                # with weights
+quadratureAccuracy(expand(refined))   # ~1e-75
+
+record = RuleRecord(record, refined; status="refined", digits=64)
+writeRule("4-6.yml", record, refined)
+```
+
+The script `rules/refine.jl` refines rule files in place, stores them with 64 digits and
+sets the `status` to `refined`. With the environment in `rules/` it iterates in
+`Float64x4` and finishes with a few steps in 512-bit `BigFloat` (set `REFINE_BITS` to
+change it). The Jacobian is formed by finite differences, which limits the attainable
+residual to about `eps^(2/3)` of the working type, hence the extra bits.
+
+A file is only replaced if the result is still the same rule. The new numbers are written to a temporary file and
+read again. Their error must be smaller, points and weights must not change by more than the rounding of the published
+numbers, no weight changes its sign and no point moves to the boundary or outside. Published rules are only replaced with
+`--replace-published`. All other files stay unchanged, and the reason is printed:
+
+```sh
+julia --project=rules -e 'using Pkg; Pkg.instantiate()'
+julia --project=rules rules/refine.jl --dry-run rules/compact/WV15/triangle/9-19.yml   # changes no file
+julia --project=rules rules/refine.jl --replace-published rules/compact/WV15/triangle/9-19.yml
+```
+
+Some publications list a fully symmetric rule as plain points. Refining such
+a rule as a set of general points ends at some exact rule close to the rounded data, not
+at the symmetric one. `rules/symmetrize.jl` therefore first rewrites a triangle rule in
+the orbits S3, S21 and S111 if every point belongs to a complete orbit with equal weights
+(rules that are not fully symmetric are left unchanged); refine it afterwards:
+
+```sh
+julia --project=rules rules/symmetrize.jl <file>.yml
+julia --project=rules rules/refine.jl <file>.yml
+```
+
+All checks (`quadratureAccuracy`, `testQuadratureRule`, `getWeights`, `optimize`, `refine`)
+use an orthonormal basis of all polynomials up to the rule's degree, so they are valid for
+rules without full symmetry as well. The accuracy of an exact rule is a small multiple of the
+precision of its number type, also for high degrees. The field
+`verification` of the rule files contains this accuracy. The script `rules/validate.jl` checks
+rule files:
+
+```sh
+julia --project=rules rules/validate.jl rules/compact/WV15
+```
+
+## Licensing and data provenance
+- **Code:** [MIT License](LICENSE). The DUNE template and the headers generated from it
+  carry their own license notice.
+- **Rule data:** the terms of the project's own rights in the rule data are being clarified. CC0 1.0 is
+  intended. Rights of others in the sources are a separate question: the rules from `WV15` are under
+  CC BY 4.0, and rules from sources without known terms of reuse are not included.
+  [`LICENSE-DATA.md`](LICENSE-DATA.md) lists the terms by source.
+
+The repository follows the [REUSE specification](https://reuse.software): the terms of
+each file are given in its header or in `REUSE.toml`. Check them with `reuse lint`.
+
+If you use the rules in scientific work, please cite the original publication and the
+source of the coefficients, see [Attribution of rules](#attribution-of-rules).
+
+## Use of AI tools
+The AI tools Claude (Anthropic) and Codex (OpenAI) were used in the development of this package, for code, tests,
+documentation and the scripts that convert and check the rules.

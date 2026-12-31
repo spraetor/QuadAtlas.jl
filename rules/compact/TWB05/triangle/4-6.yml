@@ -1,0 +1,23 @@
+schema: 2
+source:
+  reference: 'TWB05'
+  original: ['LJ75']
+domain: 'triangle'
+degree: 4
+status: 'refined'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '2e-65'
+note: 'symmetry orbits detected from the published points; refined in 512-bit BigFloat'
+digits: 65
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's21'
+    parameters: ['9.1576213509770743459571463402201507854325295899828968801366830528e-02']
+    weight: '1.0995174365532186763832632490021052896306064753676524764338491939e-01'
+  - kind: 's21'
+    parameters: ['4.4594849091596488631832925388305198839905746639736916154779929694e-01']
+    weight: '2.2338158967801146569500700843312280437027268579656808568994841395e-01'

@@ -1,0 +1,33 @@
+schema: 2
+source:
+  reference: 'WV15'
+domain: 'pyramid'
+degree: 5
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.9e-33'
+digits: 35
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'zero2_z'
+    parameters: ['4.59715761565013385861642653779208e-01']
+    weight: '6.843536990914009551890585961455175e-02'
+  - kind: 'zero2_z'
+    parameters: ['-3.99197958372461985933851395907123e-01']
+    weight: '1.6939711449272402271150106887240075e-01'
+  - kind: 'zero2_z'
+    parameters: ['-9.99999987016455692414600173555902e-01']
+    weight: '5.8704535828574539327951143665011875e-02'
+  - kind: 'd4_a0_z'
+    parameters: ['7.06526031546324574207225629747921e-01', '-7.5e-01']
+    weight: '7.644129314812021739678442878492175e-02'
+  - kind: 'd4_aa_z'
+    parameters: ['7.05117122778827601810793857979483e-01', '-8.77776185875954071084643572524169e-01']
+    weight: '3.9670901579645466203326448039319375e-02'
+  - kind: 'd4_aa_z'
+    parameters: ['4.32882864103540976850007909098151e-01', '-1.5279732576055038842025517341027e-01']
+    weight: '5.9753550214624652010299605137768e-02'

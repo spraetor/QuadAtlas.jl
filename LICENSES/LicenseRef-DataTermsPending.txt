@@ -1,0 +1,5 @@
+This is not a license.
+
+This identifier marks rule data for which the terms of the project's own rights are being
+clarified. It grants no permission. A dedication to the public domain with CC0 1.0 is
+intended. LICENSE-DATA.md describes the current state.
