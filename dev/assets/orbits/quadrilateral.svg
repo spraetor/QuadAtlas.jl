@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176.00" height="176.00" viewBox="0 0 176.00 176.00" role="img">
+  <title>Reference quadrilateral</title>
+  <line x1="28.00" y1="28.00" x2="28.00" y2="148.00" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="28.00" y1="148.00" x2="148.00" y2="148.00" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="148.00" y1="148.00" x2="148.00" y2="28.00" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="148.00" y1="28.00" x2="28.00" y2="28.00" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="18.81" y="157.19" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">1</text>
+  <text x="157.19" y="157.19" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">2</text>
+  <text x="18.81" y="18.81" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">3</text>
+  <text x="157.19" y="18.81" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">4</text>
+</svg>

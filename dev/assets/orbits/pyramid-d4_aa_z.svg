@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="227.27" height="206.35" viewBox="0 0 227.27 206.35" role="img">
+  <title>Orbit d4_aa_z in a pyramid, parameters 0.45, -0.5</title>
+  <line x1="16.00" y1="171.13" x2="72.19" y2="123.56" stroke="#808080" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <line x1="72.19" y1="123.56" x2="211.27" y2="142.78" stroke="#808080" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <line x1="72.19" y1="123.56" x2="113.63" y2="16.00" stroke="#808080" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <line x1="16.00" y1="171.13" x2="155.08" y2="190.35" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="16.00" y1="171.13" x2="113.63" y2="16.00" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="155.08" y1="190.35" x2="211.27" y2="142.78" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="155.08" y1="190.35" x2="113.63" y2="16.00" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="211.27" y1="142.78" x2="113.63" y2="16.00" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="94.98" y1="106.69" x2="69.70" y2="128.09" stroke="#3b82c4" stroke-width="0.8" stroke-linecap="round"/>
+  <line x1="69.70" y1="128.09" x2="132.28" y2="136.74" stroke="#3b82c4" stroke-width="0.8" stroke-linecap="round"/>
+  <line x1="157.57" y1="115.34" x2="94.98" y2="106.69" stroke="#3b82c4" stroke-width="0.8" stroke-linecap="round"/>
+  <line x1="132.28" y1="136.74" x2="157.57" y2="115.34" stroke="#3b82c4" stroke-width="0.8" stroke-linecap="round"/>
+  <circle cx="94.98" cy="106.69" r="3.5" fill="#3b82c4" stroke="#3b82c4" stroke-width="1.2"/>
+  <circle cx="157.57" cy="115.34" r="3.5" fill="#3b82c4" stroke="#3b82c4" stroke-width="1.2"/>
+  <circle cx="69.70" cy="128.09" r="3.5" fill="#3b82c4" stroke="#3b82c4" stroke-width="1.2"/>
+  <circle cx="132.28" cy="136.74" r="3.5" fill="#3b82c4" stroke="#3b82c4" stroke-width="1.2"/>
+</svg>

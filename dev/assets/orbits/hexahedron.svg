@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="251.27" height="263.74" viewBox="0 0 251.27 263.74" role="img">
+  <title>Reference hexahedron</title>
+  <line x1="28.00" y1="216.52" x2="84.19" y2="168.95" stroke="#808080" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <line x1="84.19" y1="168.95" x2="223.27" y2="188.17" stroke="#808080" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <line x1="84.19" y1="168.95" x2="84.19" y2="28.00" stroke="#808080" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <line x1="28.00" y1="216.52" x2="167.08" y2="235.74" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="28.00" y1="216.52" x2="28.00" y2="75.57" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="167.08" y1="235.74" x2="223.27" y2="188.17" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="167.08" y1="235.74" x2="167.08" y2="94.79" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="223.27" y1="188.17" x2="223.27" y2="47.22" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="28.00" y1="75.57" x2="167.08" y2="94.79" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="28.00" y1="75.57" x2="84.19" y2="28.00" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="167.08" y1="94.79" x2="223.27" y2="47.22" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="84.19" y1="28.00" x2="223.27" y2="47.22" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="18.20" y="225.06" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">1</text>
+  <text x="170.70" y="248.22" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">2</text>
+  <text x="87.82" y="181.44" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">3</text>
+  <text x="235.06" y="193.64" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">4</text>
+  <text x="16.21" y="70.10" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">5</text>
+  <text x="163.45" y="82.30" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">6</text>
+  <text x="80.57" y="15.52" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">7</text>
+  <text x="233.07" y="38.68" fill="#808080" font-family="sans-serif" font-size="13" text-anchor="middle" dominant-baseline="central">8</text>
+</svg>
