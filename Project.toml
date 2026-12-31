@@ -21,7 +21,7 @@ QuadAtlasExportExt = ["BibFormatter", "BibInternal", "BibParser", "OteraEngine"]
 
 [compat]
 BibFormatter = "0.1.0"
-BibInternal = "0.3.7"
+BibInternal = "0.3.7, 0.4"
 BibParser = "0.2.3, 0.3"
 LinearAlgebra = "1"
 NonlinearSolve = "4.16.0"
