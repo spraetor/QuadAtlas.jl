@@ -156,8 +156,8 @@ generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
   boundary rule up to the rounding of the published data.
 - On simplices the rules must be fully symmetric (`isFullySymmetric`: invariant under all
   permutations of the vertices), so that the result of a quadrature does not depend on
-  the numbering of the vertices of an element. The database has no fully symmetric PI
-  triangle rules of degree 25 to 49, so for triangles this is required up to degree 24
+  the numbering of the vertices of an element. The database has only few fully symmetric PI
+  triangle rules of degree 25 to 49 (25 and 30), so for triangles this is required up to degree 24
   only (`SYMMETRIC_UP_TO`); the property list in the generated comment says
   `"symmetric"` or `"asymmetric"`.
 - For each degree the rule with the fewest points is selected (see `default_chooser`).
@@ -181,9 +181,18 @@ source:
 ```
 
 - `original` is a list of bibtex keys from `references.bib`, because some rules were found
-  independently in several papers. A missing `original` means "not known yet".
+  independently in several papers. A missing `original` means that no older publication than
+  `reference` is known.
+- The file `rules/credits.yml` contains the first known publication of every rule that is in several
+  publications, and the evidence for it. The field `original` of all files with this rule must agree with it.
 - Adding an original publication only changes comments in generated code, never coefficients.
-- Rules with the same orbits and the same values (after rounding) are the same rule.
+- Two files contain the same rule if a symmetry of the domain maps one to the other, for any order of the points.
+  The script `rules/duplicates.jl` finds them and compares the files with `rules/credits.yml`. It
+  reports missing or wrong credits and does not change any file:
+
+  ```sh
+  julia --project=rules rules/duplicates.jl          # check, --list prints all duplicates
+  ```
 - Generated code writes `Rule from: <original>` and `Coefficients from: <reference>`, or
   only `Source: <reference>` if no (different) original publication is known.
 - `RuleRecord(record, rule; status="refined")` keeps the source and all other information when a

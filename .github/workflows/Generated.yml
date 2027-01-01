@@ -12,6 +12,8 @@ on:
       - 'ext/**'
       - 'generated/**'
       - 'rules/validate.jl'
+      - 'rules/duplicates.jl'
+      - 'rules/credits.yml'
       - 'rules/roots.jl'
       - 'references.bib'
       - 'Project.toml'
@@ -25,6 +27,8 @@ on:
       - 'ext/**'
       - 'generated/**'
       - 'rules/validate.jl'
+      - 'rules/duplicates.jl'
+      - 'rules/credits.yml'
       - 'rules/roots.jl'
       - 'references.bib'
       - 'Project.toml'
@@ -52,6 +56,8 @@ jobs:
       - uses: julia-actions/julia-buildpkg@v1
       - name: Check format, quality and accuracy of all rules
         run: julia --project=. --color=yes rules/validate.jl
+      - name: Check duplicates and credits
+        run: julia --project=. --color=yes rules/duplicates.jl
   generated:
     name: Check that generated/ is up to date
     runs-on: ubuntu-latest

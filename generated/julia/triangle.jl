@@ -928,7 +928,8 @@ function TriangleQuadRule(::Type{T}, degree::Val{ 13 }) where {T<:Real}
     parse(T, "1.9181362007086525445190180332221782772240744788350816211719378580e-02"),
   ])
 end
-# Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined from 33 digits, largest change 1.3e-33]
+# Rule from: D. A. Dunavant. High degree efficient symmetrical gaussian quadrature rules for the triangle. International Journal for Numerical Methods in Engineering, 21:1129-1148, 1985.
+# Coefficients from: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined from 33 digits, largest change 1.3e-33]
 function TriangleQuadRule(::Type{T}, degree::Val{ 14 }) where {T<:Real}
   TriangleQuadRule(14,
   #= points =# [

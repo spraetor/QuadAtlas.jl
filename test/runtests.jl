@@ -13,6 +13,7 @@ using Test
     include("database.jl")
     include("diagnostics.jl")
     include("domain.jl")
+    include("duplicates.jl")
     include("frames.jl")
     include("geometry.jl")
     include("golden.jl")

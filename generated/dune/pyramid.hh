@@ -161,7 +161,8 @@ namespace Dune {
         break;
       case 4:
         // dim = 3, order = 4, npoints = 10, properties = ["positive", "inside"]
-        // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined from 33 digits, largest change 4.6e-34]
+        // Rule from: E. J. Kubatko, B. A. Yeager, and A. L. Maggi. New computationally efficient quadrature formulas for pyramidal elements. Finite Elements in Analysis and Design, 65:63-75, 2013.
+        // Coefficients from: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined from 33 digits, largest change 4.6e-34]
         this->delivered_order = 4;
         this->resize(10);
         (*this)[0] = {

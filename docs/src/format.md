@@ -100,7 +100,7 @@ a file can contain more digits than are correct. The accuracy of the rule is in 
 | Field | Type | Required | Meaning |
 |:---|:---|:---|:---|
 | `reference` | string | yes | key in `references.bib` of the publication from which the numbers are taken |
-| `original` | list of strings | no | keys of the publications in which the rule was first published. If missing, this is not known, or it is the `reference` |
+| `original` | list of strings | no | keys of the publications in which the rule was first published. If missing, no older publication than `reference` is known. Must agree with `rules/credits.yml` |
 | `locator` | string in one line | no | the place in the reference, for example a table, or the name in a data set |
 
 ## Family

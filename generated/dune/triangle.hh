@@ -1348,7 +1348,8 @@ namespace Dune {
         break;
       case 14:
         // dim = 2, order = 14, npoints = 42, properties = ["positive", "inside", "symmetric"]
-        // Source: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined from 33 digits, largest change 1.3e-33]
+        // Rule from: D. A. Dunavant. High degree efficient symmetrical gaussian quadrature rules for the triangle. International Journal for Numerical Methods in Engineering, 21:1129-1148, 1985.
+        // Coefficients from: F. D. Witherden and P. E. Vincent. On the identification of symmetric quadrature rules for finite element methods. Computers & Mathematics with Applications, 69, 2015.  [refined from 33 digits, largest change 1.3e-33]
         this->delivered_order = 14;
         this->resize(42);
         (*this)[0] = {
