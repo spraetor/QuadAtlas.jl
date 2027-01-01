@@ -8,6 +8,7 @@ using Test
     include("atlas.jl")
     include("positional.jl")
     include("conical.jl")
+    include("coverage.jl")
     include("barycentriccoordinates.jl")
     include("bases.jl")
     include("compactrule.jl")

@@ -156,6 +156,22 @@ julia --project=rules rules/index.jl --check       # the index of the rules
 5. Update the index with `julia --project=rules rules/index.jl`, and the fingerprints of the tests with `julia --project=. test/golden/make_golden.jl`.
 6. Run the checks above, and generate the files in `generated/` again.
 
+## Rules in a release
+A release has the files of this repository, the same as the installed package. For these files, the following is required:
+
+- Each rule is from a source with the decision `allowed` or `allowed-with-conditions` in the [Source inventory](@ref). This holds for `rules/`, `generated/`
+  and the data of the tests. Sources under review are in another repository.
+- The conditions of a source are met: its copyright notice and license are in `LICENSE-DATA.md`.
+- A rule with the status `broken` is never selected, unless you ask for this status.
+- If a source must be removed, its rules are removed from all these places. Generated files name the source of each rule, so they can be found.
+
+`rules/sources.jl` checks the first two points in the workflow. `rules/coverage.jl` lists the degrees that have no rule any more, or need more points. Compare
+with the last release before a new one:
+
+```sh
+julia --project=rules rules/coverage.jl <tag of the last release> HEAD
+```
+
 ## Attribution of rules
 Each rule file names the publication its coefficients are taken from (`reference`).
 Many rules were first published in older papers and later repeated, often with more
