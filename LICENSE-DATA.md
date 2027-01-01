@@ -58,7 +58,8 @@ refer to [`references.bib`](references.bib). To cite the database itself, use
 - Prefer the original publication to a collection of rules, and take the values from its
   tables, or compute them independently.
 - Do not add papers, supplements or other files of a source to the repository, unless
-  their license permits it. Keep them in the ignored directory `rules/data/`.
+  their license permits it. Keep them in the ignored directory `rules/data/`, together with
+  the scripts that convert them.
 - Do not import a whole collection before its license, its origin and possible database
   rights are clear.
 - Add an entry for the source to `REUSE.toml` and to the table above. Do not add rules if you do
