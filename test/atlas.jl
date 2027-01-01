@@ -33,6 +33,9 @@ end
   @test info.amplification == 1
   @test (info.accuracy, info.digits, string(info.status), info.reference) == (record.accuracy, record.digits, record.status, record.reference)
   @test occursin("5-7: triangle, degree 5, 7 points, PI, symmetric", sprint(show, info))
+  @test sprint(show, ATLAS) == "RuleAtlas with $(length(ATLAS)) rules" && eltype(ATLAS) == RuleInfo
+  @test domain(info) == Triangle() && QuadAtlas.domaintype(info) == Triangle
+  @test length(Set([info, RuleAtlas()[info.id]])) == 1   # equal infos have the same hash
   @test last(readRule(info)) isa CompactQuadratureRule{Triangle,Float64}
   @test last(readRule(BigFloat, info)) isa CompactQuadratureRule{Triangle,BigFloat}
   @test last(readRule(BigFloat, ATLAS, info.id)) isa CompactQuadratureRule{Triangle,BigFloat}
