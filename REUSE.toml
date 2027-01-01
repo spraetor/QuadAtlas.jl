@@ -42,6 +42,7 @@ SPDX-License-Identifier = "LicenseRef-GPL-2.0-only-with-DUNE-exception"
 path = [
   "rules/compact/Gat88/**",
   "rules/compact/Gun75/**",
+  "rules/compact/Hil77/**",
   "rules/compact/LJ75/**",
   "rules/compact/TWB05/**",
   "rules/compact/Tay08/**",

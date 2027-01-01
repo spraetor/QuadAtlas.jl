@@ -25,7 +25,7 @@ coefficients were taken are a separate question, see below.
 
 | Source | Rules | Origin of the coefficients | Terms of the origin | Marked as |
 |---|---|---|---|---|
-| `Gat88`, `Gun75`, `LJ75`, `TWB05`, `Tay08`, `WX03`, `XG10`, `ZCL09` | 57 | Tables of the article | – | `LicenseRef-DataTermsPending` |
+| `Gat88`, `Gun75`, `Hil77`, `LJ75`, `TWB05`, `Tay08`, `WX03`, `XG10`, `ZCL09` | 59 | Tables of the article | – | `LicenseRef-DataTermsPending` |
 | `WV15` | 65 | [Article](https://doi.org/10.1016/j.camwa.2015.03.017) and its supplement | CC BY 4.0 | `CC-BY-4.0 AND LicenseRef-DataTermsPending` |
 
 - **`CC-BY-4.0`**: credit F. D. Witherden and P. E. Vincent if you share these rules.
@@ -56,6 +56,7 @@ refer to [`references.bib`](references.bib). To cite the database itself, use
 
 - Prefer the original publication to a collection of rules, and take the values from its
   tables, or compute them independently.
+- Run `rules/duplicates.jl`. If the rule is already in the database, add its first publication to `rules/credits.yml`.
 - Do not add papers, supplements or other files of a source to the repository, unless
   their license permits it. Keep them in the ignored directory `rules/data/`, together with
   the scripts that convert them.
