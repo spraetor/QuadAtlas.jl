@@ -141,3 +141,32 @@ function _to_canonical(ref::ReferenceElement, ::Type{T}) where {T<:Real}
 end
 
 volumeFactor(::typeof(identity)) = 1
+
+"""
+    ReferenceElement(domain::AbstractDomain)
+    ReferenceElement(domain::AbstractDomain, corners::AbstractVector)
+
+The reference element of this package, or the one with the given `corners`, for example that of another finite element library. The corners must be an affine
+image of the vertices of `ReferenceElement(domain)` in the same order. The facets are numbered as in this package, and the volume is computed.
+
+# Example
+```jldoctest
+julia> ref = ReferenceElement(Triangle(), [[0, 1], [0, 0], [1, 0]]);
+
+julia> volume(ref)
+1//2
+```
+"""
+function ReferenceElement(Ω::AbstractDomain, corners::AbstractVector)
+  ref, d = ReferenceElement(Ω), dimension(Ω)
+  length(corners) == length(ref.coordinates) ||
+    throw(DimensionMismatch("A $(nameof(typeof(Ω))) has $(length(ref.coordinates)) vertices, got $(length(corners))."))
+  all(x -> length(x) == d, corners) || throw(DimensionMismatch("The vertices of a $(nameof(typeof(Ω))) must have $d coordinates."))
+  T = d == 0 ? Int : mapreduce(eltype, promote_type, corners)
+  coords = [SVector{d,T}(x) for x in corners]
+  AffineMap(float(T), ref, coords)   # throws if they are not an affine image
+  S = T <: Union{Integer,Rational} ? Rational{Int} : T
+  idx = _frame_vertices(Ω)
+  scale(v) = d == 0 ? one(S) : abs(det(_edges(S, v, idx, Val(d), Val(d))))
+  return ReferenceElement(typeof(Ω), coords, ref.facets, scale(coords) / scale(ref.coordinates) * S(ref.volume))
+end

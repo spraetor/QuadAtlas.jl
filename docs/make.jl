@@ -33,9 +33,9 @@ makedocs(;
     ),
     pages=[
         "Home" => "index.md",
-        "Symmetry orbits" => "orbits.md",
-        "File format" => "format.md",
-        "Database" => [
+        "Tutorial" => "tutorial.md",
+        "Generate code" => "generate.md",
+        "Rules" => [
             "Overview" => "rules/index.md",
             "Point" => "rules/point.md",
             "Line" => "rules/line.md",
@@ -45,6 +45,11 @@ makedocs(;
             "Hexahedron" => "rules/hexahedron.md",
             "Prism" => "rules/prism.md",
             "Pyramid" => "rules/pyramid.md",
+        ],
+        "Work on the database" => [
+            "Guide" => "database.md",
+            "File format" => "format.md",
+            "Symmetry orbits" => "orbits.md",
         ],
         "Bibliography" => "bibliography.md",
         "API" => "api.md",

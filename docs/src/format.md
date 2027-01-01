@@ -68,7 +68,7 @@ Each entry of `orbits` is one symmetry orbit:
 
 | Field | Type | Required | Meaning |
 |:---|:---|:---|:---|
-| `kind` | string | yes | name of the orbit in the catalog, see [Symmetry orbits](@ref) |
+| `kind` | string | yes | name of the orbit in the catalog, see [Symmetry orbits](orbits.md) |
 | `parameters` | list of numbers | if the kind has parameters | the parameters of the orbit, in the order of the catalog |
 | `weight` | number | for all orbits or for none | the weight of each point of the orbit |
 

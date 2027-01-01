@@ -10,7 +10,7 @@ include("readme_blocks.jl")
 @testset "README examples" begin
   # Not executed: the installation and examples with the extension (see test/export/runtests.jl)
   examples = filter(code -> !occursin(r"Pkg\.add|using OteraEngine", code), readme_examples())
-  @test length(examples) == 12
+  @test length(examples) == 7
   @testset "Example $i" for (i, code) in enumerate(examples)
     mktempdir() do dir
       cd(dir) do
