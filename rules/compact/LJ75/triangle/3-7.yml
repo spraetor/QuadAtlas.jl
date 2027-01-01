@@ -1,0 +1,25 @@
+schema: 2
+source:
+  reference: 'LJ75'
+  locator: 'Table 4, rule 32'
+domain: 'triangle'
+degree: 3
+family: ['analytic']
+status: 'published'
+quality: 'PB'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '2.6e-64'
+digits: 64
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '4.5e-01'
+  - kind: 's21'
+    parameters: ['0']
+    weight: '5e-02'
+  - kind: 's21'
+    parameters: ['5e-01']
+    weight: '1.333333333333333333333333333333333333333333333333333333333333333e-01'

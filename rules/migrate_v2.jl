@@ -70,7 +70,7 @@ function new_status(path, record, rule, accuracy)
   digits = get(SOURCE_DIGITS, record.reference, typemax(Int) - 4)
   more_digits = any(p -> parse(BigFloat, _format_number(p, digits)) != p, digits > 100 ? BigFloat[] : orbitParameters(rule))
   was_refined |= more_digits && accuracy < exp10(-Float64(digits + 4))
-  was_refined |= record.reference == "Gun75"   # the import script solves the moment equations
+  was_refined |= record.reference == "Gun75"   # the old import script solved the moment equations
   return was_refined ? "refined" : "published", note
 end
 

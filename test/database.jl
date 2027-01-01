@@ -5,8 +5,8 @@ using QuadAtlas
 using Test
 include(joinpath(@__DIR__, "..", "rules", "roots.jl"))
 
-# `rules/compact` contains only rule files of version 2. Scripts belong to `rules/import/<Key>/`,
-# papers and other source material do not belong into the repository. The same holds for the rules in
+# `rules/compact` contains only rule files of version 2. The numbers of the sources, papers and the
+# scripts that convert them are not in the repository, but in the ignored directory `rules/data/<Key>/`. The same holds for the rules in
 # `rules/external/compact`, if they are available.
 @testset "Files of the database" for root in rule_roots()
   files = [joinpath(dir, f) for (dir, _, fs) in walkdir(root) for f in fs]

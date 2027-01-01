@@ -2,15 +2,16 @@ schema: 2
 source:
   reference: 'LJ75'
   original: ['Str71']
+  locator: 'Table 4, rule 31'
 domain: 'triangle'
 degree: 3
-status: 'refined'
+family: ['analytic']
+status: 'published'
 quality: 'NI'
 verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
   value: '1e-64'
-note: 'refined from 16 digits, largest change 3.3e-34'
 digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'

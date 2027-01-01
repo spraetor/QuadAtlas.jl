@@ -1,6 +1,7 @@
 schema: 2
 source:
   reference: 'LJ75'
+  locator: 'Table 4, rule 41'
 domain: 'triangle'
 degree: 4
 status: 'refined'
@@ -9,6 +10,7 @@ verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
   value: '9.1e-64'
+note: 'refined from 16 digits, largest change 3.4e-17'
 digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
