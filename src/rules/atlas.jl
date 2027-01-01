@@ -364,3 +364,80 @@ function findRules(atlas::RuleAtlas; domain=:any, degree=:any, reference=:any, q
 end
 
 findRules(atlas::RuleAtlas, domain; criteria...) = findRules(atlas; domain, criteria...)
+
+# The best of the rules, which all have at least the requested degree. See `findRule`
+function _best_rule(rules::AbstractVector{RuleInfo}, degree::Integer, symmetric, by)
+  candidates = filter(info -> info.degree >= degree, rules)
+  if symmetric === :prefer
+    symmetric_degrees = Set(info.degree for info in candidates if info.symmetric === true)
+    only_symmetric = degree in symmetric_degrees
+    filter!(info -> info.symmetric === true || !(only_symmetric || info.degree in symmetric_degrees), candidates)
+  end
+  isempty(candidates) && return nothing
+  first_key, second_key = _sort_key(by), _sort_key((:inside, :positive, :symmetric, :year, :id))
+  return argmin(info -> (first_key(info)..., info.npoints, -info.degree, second_key(info)...), candidates)
+end
+
+function _check_selection(domain, criteria)
+  Symbol(domain) === :any && throw(ArgumentError("A single domain is needed."))
+  for name in (:degree, :domain)
+    haskey(criteria, name) && throw(ArgumentError("The criterion `$name` is not possible here, it is given by the arguments."))
+  end
+end
+
+const _SingleDomain = Union{AbstractDomain,Symbol,AbstractString}
+
+"""
+    findRule(atlas::RuleAtlas, domain, degree::Integer; criteria...)
+
+The best rule on the domain that is exact at least for the given degree, as a [`RuleInfo`](@ref), or `nothing` if there is no such rule. The criteria are those
+of [`findRules`](@ref). Without them, the weights can be negative and the points outside of the domain. Use `quality=:PI` for finite elements.
+
+The best rule is the one with the fewest points. It can have a higher degree than requested, see `info.degree`. If several rules have the same number of
+points, the one with the highest degree is used, and then the order is the one of `findRules`. With `by`, other properties are compared first. For example,
+`by=:degree` gives the rule of the lowest possible degree.
+
+# Symmetry
+- `symmetric=:prefer` (default): if there is a symmetric rule of the requested degree, the result is symmetric, also if an asymmetric rule has fewer points. If there
+  is none, the rule with the fewest points is used. An asymmetric rule is never used if there is a symmetric one of the same degree.
+- `symmetric=true`: the result is always symmetric, if necessary with a higher degree and more points
+- `symmetric=:any`: the rule with the fewest points
+
+# Example
+```julia
+atlas = RuleAtlas()
+findRule(atlas, Triangle(), 12; quality=:PI)
+findRule(atlas, Quadrilateral(), 10; quality=:PI)                   # 22 points, asymmetric
+findRule(atlas, Quadrilateral(), 10; quality=:PI, symmetric=true)   # 28 points, degree 11
+```
+"""
+function findRule(atlas::RuleAtlas, domain::_SingleDomain, degree::Integer; symmetric=:prefer, by=(), criteria...)
+  _check_selection(domain, criteria)
+  return _best_rule(findRules(atlas, domain; symmetric, criteria...), degree, symmetric, by)
+end
+
+"""
+    selectRules(atlas::RuleAtlas, domain; degrees, criteria...)
+
+The best rule for each of the degrees, as a vector of pairs `degree => info`. Each rule is the result of [`findRule`](@ref) with the same criteria, so it
+can have a higher degree, and the same rule can be there for several degrees. Degrees without a rule are left out. By default, `degrees` are all from 1 to the highest
+degree of a rule with these properties.
+
+The result can be changed or combined with that for other domains, and is the input of [`generate`](@ref).
+
+# Example
+```julia
+atlas = RuleAtlas()
+rules = selectRules(atlas, Triangle(); degrees=1:20, quality=:PI, symmetric=true)
+for (degree, info) in rules
+  println(degree, ": ", info)
+end
+```
+"""
+function selectRules(atlas::RuleAtlas, domain::_SingleDomain; degrees=nothing, symmetric=:prefer, by=(), criteria...)
+  _check_selection(domain, criteria)
+  rules = findRules(atlas, domain; symmetric, criteria...)
+  degrees = something(degrees, 1:maximum(info -> info.degree, rules; init=0))
+  selected = [Int(degree) => _best_rule(rules, degree, symmetric, by) for degree in degrees]
+  return Pair{Int,RuleInfo}[degree => info for (degree, info) in selected if !isnothing(info)]
+end

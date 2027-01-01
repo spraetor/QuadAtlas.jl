@@ -8,10 +8,9 @@ include("readme_blocks.jl")
 # Run the examples as they are in the README, in an empty directory. So they cannot depend on the
 # directory of the repository.
 @testset "README examples" begin
-  # Not executed: the installation, examples with the extension (see test/export/runtests.jl), and the
-  # part of generated/generate.jl
-  examples = filter(code -> !occursin(r"Pkg\.add|using OteraEngine|isDUNE_rule", code), readme_examples())
-  @test length(examples) == 10
+  # Not executed: the installation and examples with the extension (see test/export/runtests.jl)
+  examples = filter(code -> !occursin(r"Pkg\.add|using OteraEngine", code), readme_examples())
+  @test length(examples) == 12
   @testset "Example $i" for (i, code) in enumerate(examples)
     mktempdir() do dir
       cd(dir) do

@@ -12,9 +12,6 @@ end
  The terms of use of a quadrature rule depend on its source, which is given in the
  comment above the rule. Please cite these publications. For the terms by source, see
  the file LICENSE-DATA.md in https://github.com/spraetor/QuadAtlas.jl
-{%- for line in notices %}
-{% if !isempty(line) %} {{ line }}{% end %}
-{%- end %}
 ==#
 
 {{ domain }}QuadRule(degree::Val{d}) where d = {{ domain }}QuadRule(Float64, degree)
@@ -31,6 +28,7 @@ end
 {%- else %}
 {%- let coordinates = rule["coordinates"], weights = rule["weights"] %}
 
+# {{ rule["comment"] }}
 {%- if isempty(rule["original"]) %}
 # Source: {{ rule["reference"] }}{% if !isnothing(rule["note"]) %}  [{{ rule["note"] }}]{% end %}
 {%- else %}
@@ -40,7 +38,7 @@ end
 # Coefficients from: {{ rule["reference"] }}{% if !isnothing(rule["note"]) %}  [{{ rule["note"] }}]{% end %}
 {%- end %}
 function {{ domain }}QuadRule(::Type{T}, degree::Val{ {{ degree }} }) where {T<:Real}
-  {{ domain }}QuadRule({{ degree }},
+  {{ domain }}QuadRule({{ rule["degree"] }},
   #= points =# [
   {%- for p in coordinates %}
     {%- let len = length(p) %}

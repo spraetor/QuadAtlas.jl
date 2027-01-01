@@ -36,8 +36,8 @@ uses it. The script `rules/sources.jl` compares it with the rule files, this pag
 | `WHZ26` | 124 | [Repository](https://github.com/OptimalDesignLab/SummationByParts.jl) named in the [article](https://doi.org/10.1016/j.cam.2025.116782) | MIT | `MIT AND LicenseRef-DataTermsPending` |
 
 - **`CC-BY-4.0`**: credit F. D. Witherden and P. E. Vincent if you share these rules.
-- **`MIT`** for the rules of `WHZ26`: include the copyright notice and the license text below if you share these rules. The generated files with
-  these rules contain it.
+- **`MIT`** for the rules of `WHZ26`: include the copyright notice and the license text below if you share these rule files. The generated files name the publication of
+  each rule.
 - Generated code combines rules from several sources. The comment above each rule names
   its source, and the terms of that source apply to the rule.
 

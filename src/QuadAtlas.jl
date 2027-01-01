@@ -18,14 +18,6 @@ _transform(::Type{T}, x::Real) where {T<:Real} = Base.convert(T,x)
 _transform(::Type{A}, x::AbstractArray{S,N}) where {S<:Real, N, T<:Real, A<:AbstractArray{T,N}} = Base.convert(A,x)
 
 
-# Function which are available in the QuadAtlasExportExt
-# extension, when BibFormatter, BibInternal, BibParser, and OteraEngine are
-# loaded.
-function default_chooser end
-function generate end
-function generate_rule_overview end
-
-
 include("domain.jl")
 include("referenceelement.jl")
 include("domains/named_frames.jl")
@@ -63,15 +55,16 @@ include("io/schema_v2.jl")
 include("io/files.jl")
 include("rules/credits.jl")
 include("rules/atlas.jl")
+include("export.jl")
 
 export AbstractCube, AbstractDomain, AbstractGeometry, AbstractSimplex, AffineGeometry, AffineMap,
   AbstractPolySet, CompactQuadratureRule,
   Hexahedron, JacobiPolySet, LegacyCompactWeights, Line,
   ModalPolySet, MonomialPolySet, MultiLinearGeometry, OrbitBlock, OrbitKind, Point, Prism, Pyramid, QuadratureRule,
   Quadrilateral, ReferenceElement, RefineResult, RuleAtlas, RuleFormatError, RuleInfo, RuleRecord, Tetrahedron, Triangle, UnitMeasureWeights, WeightConvention
-export isFullySymmetric, barycentricCoordinates, boundaryMargin, boundaryTolerance, canonical, cartesianCoordinates, catalogName, compact, coordinates, ctype, decodeWeight, default_chooser, diagnostics, dimension, domain, domaintype, duneReferenceElement, eachorbit, efficiency, encodeWeight, expand, frameMap,
-  detectSymmetryOrbits, facets, findRules, generate, generate_rule_overview, getCompactWeights, getOrbitWeights, getProperties, getQuality, getWeights, hasWeights, integrate, isConverged, isInside, isPositive, isPI,
-  lebesgueConstant, legacyOrbitKinds, multiplicity, nparams, optimize, orbitCatalog, orbitCoordinates, orbitCoordinateType, orbitKind, orbitName, orbitParameters, orbitWeights, refine, position, quadratureAccuracy, readRule, region, ruleText, symmetryResidual, testQuadratureRule, testWeights, transform, validateRule,
+export isFullySymmetric, barycentricCoordinates, boundaryMargin, boundaryTolerance, canonical, cartesianCoordinates, catalogName, compact, coordinates, ctype, decodeWeight, diagnostics, dimension, domain, domaintype, duneReferenceElement, eachorbit, efficiency, encodeWeight, expand, frameMap,
+  detectSymmetryOrbits, facets, findRule, findRules, generate, generate_rule_overview, getCompactWeights, getOrbitWeights, getProperties, getQuality, getWeights, hasWeights, integrate, isConverged, isInside, isPositive, isPI,
+  lebesgueConstant, legacyOrbitKinds, multiplicity, nparams, optimize, orbitCatalog, orbitCoordinates, orbitCoordinateType, orbitKind, orbitName, orbitParameters, orbitWeights, refine, position, quadratureAccuracy, readRule, region, ruleText, selectRules, symmetryResidual, testQuadratureRule, testWeights, transform, validateRule,
   vertices, volume, volumeFactor, weightFactor, withoutWeights, withWeights, writeRule
 
 end # end module QuadAtlas

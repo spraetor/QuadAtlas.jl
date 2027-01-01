@@ -12,6 +12,9 @@ const ROOT = joinpath(@__DIR__, "..", "..")
 include(joinpath(ROOT, "test", "readme_blocks.jl"))
 include(joinpath(ROOT, "test", "conical.jl"))
 
+# The best PI rules of all domains in a directory
+pi_rules(dir; kwargs...) = (atlas = RuleAtlas(dir); mapreduce(Ω -> selectRules(atlas, Ω; quality=:PI, kwargs...), vcat, unique(info.domain for info in atlas)))
+
 @testset "Export extension" begin
   @testset "generate DUNE headers" begin
     # A small input set covering rules with and without a credit
@@ -41,28 +44,29 @@ include(joinpath(ROOT, "test", "conical.jl"))
       writeRule(file, RuleRecord(record, rule; original=["NoSuchKey99"]), rule)
 
       out_dir = joinpath(dir, "dune")
-      res = generate(joinpath(ROOT, "ext", "dune.templ.hh"), in_dir, out_dir;
-        refOut = duneReferenceElement, filter = isPI, precision = 34)
+      rules = pi_rules(in_dir)
+      @test !any(info.id == "broken_3-3" for (_, info) in rules)
+      res = generate(joinpath(ROOT, "ext", "dune.templ.hh"), rules, out_dir; refOut = duneReferenceElement, precision = 34)
 
-      @test length(res.failures) == 1
-      @test endswith(res.failures[1][1], "wrong_3-3.yml")
-      @test endswith(only(res.broken), "broken_3-3.yml")
-      @test res.failures[1][2] == :expand_polynomials
+      failure = only(res.failures)
+      @test (failure.id, failure.stage) == ("wrong_3-3", :expand_polynomials)
 
       # the files are at another place, but the rule is the same: Rad48 for the 7-point rule
-      tri = res.selected[:triangle]
-      @test [e.id for e in tri[5].original] == ["Rad48"]
+      tri = res.tables[:triangle]
+      @test tri[5].original == ["Rad48"]
       @test ismissing(tri[3])  # no degree-3 rule in the input set (degree 3 entry was broken)
 
       text = read(joinpath(out_dir, "triangle.hh"), String)
       @test occursin("// Rule from: J. Radon", text)
       @test occursin("// Coefficients from:", text)
+      @test occursin(r"// dim = 2, degree = 5, npoints = 7, quality = PI, symmetric = true, accuracy = \d\.\de-\d+\n", text)
       @test occursin("// Source: K. Gatermann", text)   # the source is the first publication
       @test occursin("Rule from: A. H. Stroud", text)
       @test occursin("// Rule from: NoSuchKey99", read(joinpath(out_dir, "tetrahedron.hh"), String))
-      for D in ("triangle", "tetrahedron", "hexahedron", "quadrilateral")
+      for D in ("triangle", "tetrahedron", "quadrilateral")
         @test isfile(joinpath(out_dir, D * ".hh"))
       end
+      @test length(readdir(out_dir)) == 3   # no file for the cube, its rule is not PI
     end
   end
 
@@ -100,19 +104,54 @@ include(joinpath(ROOT, "test", "conical.jl"))
       record, rule = readRule(BigFloat, joinpath(in_dir, "WV15_tetrahedron_5-14.yml"))
       rule = CompactQuadratureRule(rule.domain, 4, eachorbit(rule))
       writeRule(joinpath(in_dir, "degree_4-14.yml"), RuleRecord(record, rule), rule)
-      res = generate(joinpath(ROOT, "ext", "dune.templ.hh"), in_dir, joinpath(dir, "out");
-        refOut = duneReferenceElement, filter = isPI, precision = 34)
-      tet = res.selected[:tetrahedron]
+      run(rules, out) = generate(joinpath(ROOT, "ext", "dune.templ.hh"), rules, joinpath(dir, out); refOut = duneReferenceElement, precision = 34)
+      tet = run(pi_rules(in_dir), "out").tables[:tetrahedron]
       @test ismissing(tet[4])
-      @test tet[5].qr.degree == 5
-      @test tet[3].qr.degree == 3
+      @test tet[5].degree == 5
+      @test tet[3].degree == 3
       text = read(joinpath(dir, "out", "tetrahedron.hh"), String)
       # case 4 falls through to case 5
       @test occursin(r"case 4:\s*case 5:", text)
 
-      res = generate(joinpath(ROOT, "ext", "dune.templ.hh"), in_dir, joinpath(dir, "out2");
-        refOut = duneReferenceElement, filter = isPI, precision = 34, prefer_higher_degree = false)
-      @test res.selected[:tetrahedron][4].qr.degree == 4
+      @test run(pi_rules(in_dir; by=:degree), "out2").tables[:tetrahedron][4].degree == 4
+    end
+  end
+
+  # A selection can be written by hand. The table has exactly the selected rules, also if a rule of higher degree is used for a lower one.
+  @testset "Tables of a selection" begin
+    atlas = RuleAtlas()
+    a, b, c = (atlas["WV15/triangle/$name"] for name in ("2-3", "4-6", "5-7"))
+    template = joinpath(ROOT, "ext", "julia.templ.jl")
+    mktempdir() do dir
+      run(rules; kwargs...) = redirect_stdout(() -> generate(template, rules, dir; kwargs...), devnull)
+      table = run([a, c]).tables[:triangle]
+      @test isequal(table, [missing, a, missing, missing, c])
+      table = run([1 => c, 2 => a, 4 => b, 5 => c]).tables[:triangle]
+      @test isequal(table, [c, a, missing, b, c])
+      m = Module()
+      Base.include(m, joinpath(dir, "triangle.jl"))
+      rule(degree) = Base.invokelatest(Base.invokelatest(getglobal, m, :TriangleQuadRule), degree)
+      @test [(r.degree, length(r.weights)) for r in rule.(1:5)] == [(5, 7), (2, 3), (4, 6), (4, 6), (5, 7)]
+
+      @test_throws "only degree 2" run([3 => a])
+      @test_throws "Two rules are selected for degree 2" run([2 => a, 2 => b])
+      @test_throws "its domain is not in" run([a]; domains=[Tetrahedron()])
+      @test_throws "selectRules" run(["5-7"])
+      write(joinpath(dir, "tetrahedron.jl"), "old")
+      run([a])
+      @test read(joinpath(dir, "tetrahedron.jl"), String) == "old"
+      @test isempty(run([a]; domains=[Triangle(), Tetrahedron()]).tables[:tetrahedron])
+      @test occursin("There is no quadrature rule", read(joinpath(dir, "tetrahedron.jl"), String))
+
+      # the result is the same as that of `findRule` for each degree
+      for symmetric in (:prefer, true, :any), Ω in (Quadrilateral(), Hexahedron())
+        rules = selectRules(atlas, Ω; quality=:PI, symmetric)
+        run(rules)
+        m = Module()
+        Base.include(m, joinpath(dir, string(Symbol(Ω)) * ".jl"))
+        constructor = Base.invokelatest(getglobal, m, Symbol(nameof(typeof(Ω)), "QuadRule"))
+        @test all(((degree, info),) -> length(Base.invokelatest(constructor, degree).weights) == info.npoints, rules)
+      end
     end
   end
 
@@ -131,16 +170,17 @@ include(joinpath(ROOT, "test", "conical.jl"))
       out_dir = mkpath(joinpath(dir, "out"))
       file = joinpath(out_dir, "triangle.jl")
       write(file, "old")
-      run(; kwargs...) = quiet(() -> generate(template, in_dir, out_dir; filter=isPI, kwargs...))
+      rules = pi_rules(in_dir)
+      run(; kwargs...) = quiet(() -> generate(template, rules, out_dir; kwargs...))
 
       # with 2 digits, the sum of the weights is 1.98 instead of 2. Existing files are not changed.
-      @test_throws r"5-7.yml: output_weights, error 1.00e-02, source WV15" run(precision=1, strict=true)
+      @test_throws r"5-7: output_weights, error 1.00e-02, source WV15" run(precision=1, strict=true)
       @test readdir(out_dir) == ["triangle.jl"] && read(file, String) == "old"
 
       res = run(precision=1)
       failure = only(res.failures)
       @test failure.stage == :output_weights && failure.error ≈ 0.01 && failure.reference == "WV15"
-      @test all(ismissing, res.selected[:triangle])
+      @test isempty(res.tables[:triangle])
       @test !occursin("parse(T", read(file, String)) && !any(endswith(".tmp"), readdir(out_dir))
 
       # the limit depends on the target
@@ -150,18 +190,13 @@ include(joinpath(ROOT, "test", "conical.jl"))
       @test_throws ArgumentError run(precision=100)
     end
 
-    # The filter must accept the rounded rule. If it does not, the next rule is used.
+    # The properties of the rounded rule must be those of the selection
     mktempdir() do dir
-      in_dir = rule_dir(dir, "WV15/triangle/5-7.yml", "WV15/triangle/6-12.yml")
-      record, rule = readRule(BigFloat, joinpath(in_dir, "WV15_triangle_6-12.yml"))
-      rule5 = CompactQuadratureRule(rule.domain, 5, eachorbit(rule))   # a second rule of degree 5
-      writeRule(joinpath(in_dir, "second.yml"), RuleRecord(record, rule5), rule5)
-      rounded(qr) = all(w -> parse(BigFloat, QuadAtlas._format_number(w, 21)) == w, qr.weights)
-      res = quiet(() -> generate(template, in_dir, joinpath(dir, "out"); precision=20, prefer_higher_degree=false,
-        filter = qr -> !(length(qr) == 7 && rounded(qr))))
-      @test (only(res.failures).stage, only(res.failures).error) == (:output_filter, nothing)
-      @test endswith(only(res.failures).path, "5-7.yml")
-      @test length(res.selected[:triangle][5].qr) == 12
+      info = RuleAtlas()["WV15/triangle/5-7"]
+      changed(; values...) = RuleInfo((get(values, name, getfield(info, name)) for name in fieldnames(RuleInfo))...)
+      stage(info) = only(quiet(() -> generate(template, [info], joinpath(dir, "out"))).failures).stage
+      @test stage(changed(quality=:PB)) == :output_quality
+      @test stage(changed(symmetric=false)) == :output_symmetry
     end
   end
 
@@ -172,47 +207,11 @@ include(joinpath(ROOT, "test", "conical.jl"))
       file = joinpath(in_dir, "midpoint.yml")
       writeRule(file, RuleRecord(rule; reference="TEST", digits=5), rule)
       @test isempty(validateRule(file))
-      run(; kwargs...) = quiet(() -> generate(joinpath(ROOT, "ext", "julia.templ.jl"), in_dir, joinpath(dir, "out"); kwargs...))
+      rules = collect(RuleAtlas(in_dir))
+      run(; kwargs...) = quiet(() -> generate(joinpath(ROOT, "ext", "julia.templ.jl"), rules, joinpath(dir, "out"); kwargs...))
       failure = only(run().failures)
-      @test failure.path == file && failure.stage == :degree_zero
-      @test_throws r"midpoint.yml: degree_zero" run(strict=true)
-    end
-  end
-
-  @testset "Highest degree" begin
-    mktempdir() do dir
-      in_dir = mkpath(joinpath(dir, "rules"))
-      for domain in ("triangle", "tetrahedron"), name in ("2-" * (domain == "triangle" ? "3" : "4"), domain == "triangle" ? "4-6" : "5-14")
-        cp(joinpath(ROOT, "rules", "compact", "WV15", domain, name * ".yml"), joinpath(in_dir, "$domain-$name.yml"))
-      end
-      res = quiet(() -> generate(joinpath(ROOT, "ext", "julia.templ.jl"), in_dir, joinpath(dir, "out"); highest_degree=Dict(:triangle => 3)))
-      @test length(res.selected[:triangle]) == 2 && length(res.selected[:tetrahedron]) == 5
-    end
-  end
-
-  # The license texts of the sources are in the files with their rules, and only there
-  @testset "Notices of the sources" begin
-    mktempdir() do dir
-      in_dir = mkpath(joinpath(dir, "rules"))
-      cp(joinpath(ROOT, "rules", "compact", "WV15", "triangle", "5-7.yml"), joinpath(in_dir, "a.yml"))
-      cp(joinpath(ROOT, "rules", "compact", "LJ75", "triangle", "2-3.yml"), joinpath(in_dir, "b.yml"))
-      cp(joinpath(ROOT, "rules", "compact", "WV15", "tetrahedron", "5-14.yml"), joinpath(in_dir, "c.yml"))
-      notices = Dict("WV15" => "First line\n\nlast line\n", "WX03" => "not used")
-      for (template, triangle) in ("dune.templ.hh" => "   *\n   * First line\n   *\n   * last line\n   ****", "julia.templ.jl" => "\n\n First line\n\n last line\n==#")
-        quiet(() -> generate(joinpath(ROOT, "ext", template), in_dir, joinpath(dir, "out"); notices))
-        text(domain) = read(joinpath(dir, "out", domain * last(splitext(template))), String)
-        @test occursin(triangle, text("triangle")) && occursin("First line", text("tetrahedron"))
-        @test !occursin("First line", text("hexahedron")) && !occursin("not used", text("triangle"))
-      end
-    end
-
-    sources = QuadAtlas.load_file(joinpath(ROOT, "rules", "sources.yml"))
-    for source in sources, domain in ("triangle", "tetrahedron", "pyramid"), file in ("dune/$domain.hh", "julia/$domain.jl")
-      haskey(source, "notice") || continue
-      text = read(joinpath(ROOT, "generated", file), String)
-      name = Dict("WV15" => "P. E. Vincent. On", "WHZ26" => "D. W. Zingg. Very")[source["key"]]
-      lines = filter(!isempty, split(source["notice"], '\n'))
-      @test occursin(name, text) == all(line -> occursin(line, text), lines)
+      @test failure.id == "midpoint" && failure.stage == :degree_zero
+      @test_throws r"midpoint: degree_zero" run(strict=true)
     end
   end
 
@@ -261,28 +260,6 @@ include(joinpath(ROOT, "test", "conical.jl"))
       cd(() -> quiet(() -> include_string(Module(), code, "README.md")), dir)
       @test isfile(joinpath(dir, "dune", "triangle.hh"))
     end
-  end
-
-  @testset "default_chooser" begin
-    e(id, year) = BibInternal.Entry(id, Dict("_type" => "article", "year" => string(year), "title" => "t", "journal" => "j", "author" => "A. B"))
-    file = joinpath(ROOT, "rules", "compact", "WV15", "triangle", "5-7.yml")
-    qr = expand(last(readRule(BigFloat, file)))
-    a = (qr = qr, reference = e("WV15", 2015), original = [e("Rad48", 1948)], note = nothing, path = "b")
-    b = (qr = qr, reference = e("Pap15", 2015), original = BibInternal.Entry[], note = nothing, path = "a")
-    c = (qr = qr, reference = e("LJ75", 1975), original = BibInternal.Entry[], note = nothing, path = "c")
-    @test default_chooser(a, b)
-    @test !default_chooser(b, a)
-    @test default_chooser(a, c)
-    @test default_chooser(c, b)
-    @test sort([b, c, a]; lt = default_chooser) == [a, c, b]
-    # the location of the database does not matter
-    @test default_chooser((; c..., path = "z/A/triangle/1.yml"), (; c..., path = "b/B/triangle/1.yml"))
-
-    # full symmetry wins over an older publication
-    s = (qr = qr, reference = e("WV15", 2015), original = BibInternal.Entry[], note = nothing, symmetric = true, path = "d")
-    n = (qr = qr, reference = e("Rad48", 1948), original = BibInternal.Entry[], note = nothing, symmetric = false, path = "a")
-    @test default_chooser(s, n)
-    @test !default_chooser(n, s)
   end
 
   @testset "isFullySymmetric" begin
