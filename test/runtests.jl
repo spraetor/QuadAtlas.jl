@@ -30,6 +30,7 @@ using Test
     include("rules.jl")
     include("rulefiles.jl")
     include("rulescripts.jl")
+    include("sources.jl")
     include("symmetryorbits.jl")
     include("weights.jl")
 end

@@ -139,6 +139,34 @@ The script `rules/duplicates.jl` compares all rules and checks the credits. A ru
 If a rule has no credit, no publication older than its source is known. The field `original` is for files outside of
 the database, and the script does not accept it there.
 
+## Source inventory
+
+The file `rules/sources.yml` has one entry for each source of the database. It describes from which material the numbers are taken, and the
+decision of the project to use them. This is not a license of the source, see `LICENSE-DATA.md`.
+
+| Field | Required | Meaning |
+|:---|:---|:---|
+| `key` | yes | key in `references.bib`, and the name of the directory with the rules |
+| `rules` | yes | number of rules in the database |
+| `kind` | yes | `article`, `supplement`, `ancillary` (files of a preprint) or `repository` |
+| `doi`, `url`, `version` | `doi` or `url` | where the material is, and which version was used. The `doi` is that of `references.bib` |
+| `locator` | yes | the place of the rules in the material. A rule file can have a more precise `locator` |
+| `scope` | yes | which part of the material is used |
+| `files`, `sha256` | yes | the local copies of the material, and their checksum. The copies are not published |
+| `coefficients` | yes | `source` if the numbers, also as start values of a refinement, are from this source, or `own-computation` |
+| `processing` | yes | what was done with the numbers |
+| `terms` | yes | SPDX identifier of the license of the material, or `null` if no terms of reuse were found |
+| `evidence` | yes | links to the terms |
+| `marked_as` | with rules | the license expression of the rule files in `REUSE.toml` |
+| `decision` | yes | `allowed`, `allowed-with-conditions`, `pending` or `excluded` |
+| `conditions` | with conditions | what must be done if the rules are shared |
+| `basis`, `reviewer`, `date` | yes | reason of the decision, who decided, and when |
+| `exceptions` | no | list of `rule`, `decision` and `basis` for single rules with another decision |
+
+The public database only contains rules that are `allowed` or `allowed-with-conditions`. The script `rules/sources.jl` checks this, and compares the
+inventory with the rule files, `REUSE.toml` and `LICENSE-DATA.md`. If the files or the number of rules of a source have changed, the
+source must be reviewed again.
+
 ## Family
 
 Additional information on the construction or the purpose of a rule:
