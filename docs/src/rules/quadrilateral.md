@@ -24,7 +24,9 @@ The column *Orbits* contains the number of orbits of each kind, see
 | 5 | 8 | `1.1e-64` | PI | 4.6e-02 … 2.0e-01 | 1.2e-01 | 0.88 | yes | refined |  | 1 d4_a0, 1 d4_aa |  | [WV15](@cite) (refined from 33 digits, largest change 1.4e-34) |
 | 7 | 12 | `1.9e-64` | PI | 5.9e-02 … 1.3e-01 | 7.4e-02 | 1.00 | yes | refined |  | 1 d4_a0, 2 d4_aa |  | [WV15](@cite) (refined from 33 digits, largest change 4.8e-34) |
 | 9 | 20 | `9.9e-65` | PI | 1.1e-02 … 1.1e-01 | 6.0e-02 | 0.92 | yes | refined |  | 1 d4_a0, 2 d4_aa, 1 d4_ab |  | [WV15](@cite) (refined from 33 digits, largest change 4.2e-34) |
+| 10 | 22 | `1.8e-64` | PI | 8.3e-03 … 1.0e-01 | 1.5e-02 | 1.00 | no | refined |  | 22 plain |  | [Tay08](@cite) (refined from 17 digits, largest change 7.4e-16) |
 | 11 | 28 | `2.9e-64` | PI | 1.1e-02 … 6.9e-02 | 4.8e-02 | 0.93 | yes | refined |  | 1 d4_a0, 2 d4_aa, 2 d4_ab |  | [WV15](@cite) (refined from 33 digits, largest change 4.9e-34) |
+| 12 | 31 | `3.0e-64` | PI | 5.4e-03 … 6.8e-02 | 3.7e-03 | 0.98 | no | refined |  | 31 plain |  | [Tay08](@cite) (refined from 17 digits, largest change 3.3e-16) |
 | 13 | 37 | `3.8e-64` | PI | 8.4e-03 … 7.5e-02 | 1.7e-02 | 0.95 | yes | refined |  | 1 zero2, 2 d4_a0, 3 d4_aa, 2 d4_ab |  | [WV15](@cite) (refined from 33 digits, largest change 4.8e-34) |
 | 15 | 48 | `2.7e-64` | PI | 1.5e-03 … 4.5e-02 | 1.9e-02 | 0.94 | yes | refined |  | 2 d4_a0, 2 d4_aa, 4 d4_ab |  | [WV15](@cite) (refined from 33 digits, largest change 4.8e-34) |
 | 17 | 60 | `4.0e-64` | PI | 1.9e-03 … 3.6e-02 | 1.3e-02 | 0.95 | yes | refined |  | 2 d4_a0, 5 d4_aa, 4 d4_ab |  | [WV15](@cite) (refined from 33 digits, largest change 4.8e-34) |

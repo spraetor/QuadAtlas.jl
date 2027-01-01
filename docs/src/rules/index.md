@@ -14,6 +14,6 @@ Per-domain rule overviews:
 - [Point](point.md): 0 rules
 - [Prism](prism.md): 10 rules
 - [Pyramid](pyramid.md): 10 rules
-- [Quadrilateral](quadrilateral.md): 11 rules
+- [Quadrilateral](quadrilateral.md): 13 rules
 - [Tetrahedron](tetrahedron.md): 11 rules
-- [Triangle](triangle.md): 62 rules
+- [Triangle](triangle.md): 65 rules

@@ -55,11 +55,14 @@ The column *Orbits* contains the number of orbits of each kind, see
 | 9 | 21 | `7.5e-65` | PI | 2.6e-02 … 9.4e-02 | 3.0e-02 | 0.87 | yes | refined |  | 3 s21, 2 s111 |  | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat) |
 | 9 | 22 | `8.8e-64` | PB | 3.5e-04 … 1.1e-01 | 0 | 0.83 | yes | refined |  | 1 s3, 5 s21, 1 s111 |  | [LJ75](@cite) (refined from 16 digits, largest change 3.6e-16) |
 | 10 | 24 | `3.2e-65` | PI | 9.6e-03 … 8.3e-02 | 2.2e-02 | 0.92 | no | refined |  | 10 m13, 4 plain |  | [XG10](@cite) (refined in 512-bit BigFloat) |
+| 10 | 24 | `3.5e-64` | PB | 1.1e-02 … 9.5e-02 | 0 | 0.92 | no | refined |  | 24 plain |  | [Tay08](@cite) (refined from 17 digits, largest change 3.2e-16) |
 | 10 | 25 | `3.4e-64` | PI | 1.3e-02 … 8.2e-02 | 2.8e-02 | 0.88 | yes | refined |  | 1 s3, 2 s21, 3 s111 |  | [WV15](@cite) (refined from 33 digits, largest change 3.9e-34) |
+| 11 | 27 | `4.5e-64` | PI | 1.1e-02 … 6.8e-02 | 2.5e-03 | 0.96 | no | refined |  | 27 plain |  | [Tay08](@cite) (refined from 17 digits, largest change 9.3e-15) |
 | 11 | 27 | `7.5e-64` | PO | 9.3e-04 … 7.7e-02 | -6.9e-02 | 0.96 | yes | refined |  | 5 s21, 2 s111 |  | [LJ75](@cite) (refined from 16 digits, largest change 1.8e-14) |
 | 11 | 28 | `1.1e-63` | PB | 5.7e-03 … 8.7e-02 | 0 | 0.93 | no | refined |  | 12 m12, 4 plain |  | [TWB05](@cite) (refined from 13 digits, largest change 2.3e-13) |
 | 11 | 28 | `1.2e-63` | PB | 7.4e-03 … 8.8e-02 | 0 | 0.93 | yes | refined |  | 1 s3, 5 s21, 2 s111 |  | [LJ75](@cite) (refined from 16 digits, largest change 1.0e-14) |
 | 11 | 28 | `1.9e-65` | PI | 1.0e-02 … 8.6e-02 | 7.3e-03 | 0.93 | yes | refined |  | 1 s3, 5 s21, 2 s111 |  | [WV15](@cite) (refined in 512-bit BigFloat) |
+| 12 | 32 | `4.9e-64` | PB | 4.9e-03 … 7.5e-02 | 0 | 0.95 | no | refined |  | 32 plain |  | [Tay08](@cite) (refined from 17 digits, largest change 1.1e-15) |
 | 12 | 33 | `4.8e-65` | PI | 7.9e-03 … 6.3e-02 | 2.1e-02 | 0.92 | yes | refined |  | 5 s21, 3 s111 |  | [WV15](@cite) (refined in 512-bit BigFloat) |
 | 13 | 36 | `4.1e-65` | PI | 8.3e-03 … 5.2e-02 | 3.4e-03 | 0.97 | no | refined |  | 36 plain |  | [TWB05](@cite) (refined in 256-bit BigFloat) |
 | 13 | 37 | `8.3e-64` | PI | 6.1e-03 … 6.8e-02 | 5.1e-03 | 0.95 | yes | refined |  | 1 s3, 4 s21, 4 s111 |  | [WV15](@cite) (refined from 33 digits, largest change 2.1e-33) |
