@@ -179,6 +179,43 @@ include(joinpath(ROOT, "test", "conical.jl"))
     end
   end
 
+  @testset "Highest degree" begin
+    mktempdir() do dir
+      in_dir = mkpath(joinpath(dir, "rules"))
+      for domain in ("triangle", "tetrahedron"), name in ("2-" * (domain == "triangle" ? "3" : "4"), domain == "triangle" ? "4-6" : "5-14")
+        cp(joinpath(ROOT, "rules", "compact", "WV15", domain, name * ".yml"), joinpath(in_dir, "$domain-$name.yml"))
+      end
+      res = quiet(() -> generate(joinpath(ROOT, "ext", "julia.templ.jl"), in_dir, joinpath(dir, "out"); highest_degree=Dict(:triangle => 3)))
+      @test length(res.selected[:triangle]) == 2 && length(res.selected[:tetrahedron]) == 5
+    end
+  end
+
+  # The license texts of the sources are in the files with their rules, and only there
+  @testset "Notices of the sources" begin
+    mktempdir() do dir
+      in_dir = mkpath(joinpath(dir, "rules"))
+      cp(joinpath(ROOT, "rules", "compact", "WV15", "triangle", "5-7.yml"), joinpath(in_dir, "a.yml"))
+      cp(joinpath(ROOT, "rules", "compact", "LJ75", "triangle", "2-3.yml"), joinpath(in_dir, "b.yml"))
+      cp(joinpath(ROOT, "rules", "compact", "WV15", "tetrahedron", "5-14.yml"), joinpath(in_dir, "c.yml"))
+      notices = Dict("WV15" => "First line\n\nlast line\n", "WX03" => "not used")
+      for (template, triangle) in ("dune.templ.hh" => "   *\n   * First line\n   *\n   * last line\n   ****", "julia.templ.jl" => "\n\n First line\n\n last line\n==#")
+        quiet(() -> generate(joinpath(ROOT, "ext", template), in_dir, joinpath(dir, "out"); notices))
+        text(domain) = read(joinpath(dir, "out", domain * last(splitext(template))), String)
+        @test occursin(triangle, text("triangle")) && occursin("First line", text("tetrahedron"))
+        @test !occursin("First line", text("hexahedron")) && !occursin("not used", text("triangle"))
+      end
+    end
+
+    sources = QuadAtlas.load_file(joinpath(ROOT, "rules", "sources.yml"))
+    for source in sources, domain in ("triangle", "tetrahedron", "pyramid"), file in ("dune/$domain.hh", "julia/$domain.jl")
+      haskey(source, "notice") || continue
+      text = read(joinpath(ROOT, "generated", file), String)
+      name = Dict("WV15" => "P. E. Vincent. On", "WHZ26" => "D. W. Zingg. Very")[source["key"]]
+      lines = filter(!isempty, split(source["notice"], '\n'))
+      @test occursin(name, text) == all(line -> occursin(line, text), lines)
+    end
+  end
+
   # Load the file of each domain in its own module. The requested and the delivered degree can be different.
   @testset "Load the generated Julia files: $(nameof(Ω))" for Ω in Base.uniontypes(QuadAtlas.AllDomains)
     m = Module()
@@ -195,8 +232,8 @@ include(joinpath(ROOT, "test", "conical.jl"))
       T == Float64 || continue
       qr = QuadratureRule(Ω(), r.degree, r.points, r.weights)
       @test testWeights(qr; tol=1e-13) && testQuadratureRule(qr; tol=1e-12) && isPI(qr)
-      # see SYMMETRIC_UP_TO in generated/generate.jl. Only a few triangle rules of high degree are not symmetric.
-      Ω <: Union{Tetrahedron,Quadrilateral,Hexahedron} && @test isFullySymmetric(qr)
+      # see SYMMETRIC_DOMAINS in generated/generate.jl
+      Ω <: Union{Triangle,Tetrahedron,Quadrilateral,Hexahedron} && @test isFullySymmetric(qr)
     end
     highest >= 0 && @test rule(1).weights == rule(Val(1)).weights == rule(Float64, 0).weights
     @test_throws ArgumentError rule(highest + 1)

@@ -20,7 +20,7 @@ const SOURCE_FILES = joinpath(@__DIR__, "data")
 const DECISIONS = ("pending", "allowed", "allowed-with-conditions", "excluded")
 const REQUIRED_FIELDS = ("key", "rules", "kind", "locator", "scope", "files", "sha256", "coefficients", "processing", "terms", "evidence",
   "decision", "basis", "reviewer", "date")
-const OPTIONAL_FIELDS = ("doi", "url", "version", "marked_as", "conditions", "exceptions")
+const OPTIONAL_FIELDS = ("doi", "url", "version", "marked_as", "conditions", "notice", "exceptions")
 const KINDS = ("article", "supplement", "ancillary", "repository")
 
 isallowed(decision) = decision in ("allowed", "allowed-with-conditions")
@@ -66,6 +66,7 @@ function check_entry(source, dois)
   decision in DECISIONS || push!(problems, "unknown decision $decision")
   decision == "allowed-with-conditions" && isempty(something(get(source, "conditions", nothing), [])) &&
     push!(problems, "the conditions are missing")
+  decision == "allowed-with-conditions" && !(haskey(source, "notice") && text("notice")) && push!(problems, "the notice is missing")
   decision == "allowed-with-conditions" && isnothing(source["terms"]) && push!(problems, "conditions, but no terms")
   source["rules"] == 0 || haskey(source, "marked_as") || push!(problems, "marked_as is missing")
   for exception in get(source, "exceptions", [])

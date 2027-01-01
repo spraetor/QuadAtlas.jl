@@ -69,7 +69,13 @@ jobs:
       - uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
       - name: Check format, quality and accuracy of all rules
-        run: julia --project=. --color=yes rules/validate.jl
+        # The two directories at the same time, because the rules with many points take long
+        run: |
+          status=0
+          julia --project=. --color=yes rules/validate.jl rules/compact & pid=$!
+          julia --project=. --color=yes rules/validate.jl rules/published || status=1
+          wait $pid || status=1
+          exit $status
       - name: Check duplicates and credits
         run: julia --project=. --color=yes rules/duplicates.jl
       - name: Compare with the published numbers

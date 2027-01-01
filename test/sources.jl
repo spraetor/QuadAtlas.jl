@@ -17,6 +17,7 @@ include(joinpath(@__DIR__, "..", "rules", "sources.jl"))
   @test isempty(entry_problems())
   @test entry_problems("decision" => "maybe") == ["unknown decision maybe"]
   @test entry_problems("conditions" => []) == ["the conditions are missing"]
+  @test entry_problems("notice" => "") == ["the notice is missing"]
   @test entry_problems("terms" => nothing) == ["conditions, but no terms"]
   @test entry_problems("doi" => "10.1/1") == ["the doi is not the one in references.bib"]
   @test entry_problems("key" => "Unknown") == ["not in references.bib"]

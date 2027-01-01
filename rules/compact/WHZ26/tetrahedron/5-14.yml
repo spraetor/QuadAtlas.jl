@@ -1,0 +1,25 @@
+schema: 2
+source:
+  reference: 'WHZ26'
+  locator: 'pi_quadrature_data/high_precision/tet/compact/tet_q5_n14_cmp.dat'
+domain: 'tetrahedron'
+degree: 5
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.5e-63'
+digits: 64
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's31'
+    parameters: ['9.273525031089122640232391373703060524520335376054576302841333523e-02']
+    weight: '7.349304311636194954371020548632750352309128874065191022496719266e-02'
+  - kind: 's31'
+    parameters: ['3.108859192633006097973457337634578329926174134397483791027517499e-01']
+    weight: '1.126879257180158507991856523332863338104677940836629167501113138e-01'
+  - kind: 's22'
+    parameters: ['4.544962958743503505081194737206605609343675783809439756985401566e-01']
+    weight: '4.254602077708146643806942812025744177762727811712344868328099571e-02'

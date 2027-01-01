@@ -77,7 +77,11 @@ Keyword arguments:
   also used for degree 4.
 - `precision`: number of digits after the decimal point, by default 32. The precision of `BigFloat` must be
   sufficient for them
+- `highest_degree`: a dictionary from domains, for example `:triangle`, to the highest degree that is exported. Rules of a higher
+  degree are ignored, without any verification
 - `extra_fields`: a dictionary with further fields of `rule` in the templates
+- `notices`: a dictionary from bibtex keys to the text that must be included with the rules of this source, for example the license.
+  The templates receive the lines of the texts for all sources of a file as `notices`
 
 Returns a `NamedTuple` with the fields `broken` (paths of the rules with this status), `failures`
 (vector of named tuples `(path, stage, error, reference)`, where `stage` is for example
@@ -96,7 +100,9 @@ function generate(
   prefer_higher_degree::Bool = true,
   precision::Integer = 32,
   tol::Real = BROKEN_RULE_ACCURACY,
-  extra_fields::AbstractDict = Dict()
+  highest_degree::AbstractDict{Symbol,<:Integer} = Dict{Symbol,Int}(),
+  extra_fields::AbstractDict = Dict(),
+  notices::AbstractDict{<:AbstractString,<:AbstractString} = Dict{String,String}()
 )
   precision + 1 <= Base.precision(BigFloat) * log10(2) ||
     throw(ArgumentError("BigFloat has $(Base.precision(BigFloat)) bits. This is not enough for $precision digits after the decimal point, use `setprecision`."))
@@ -144,6 +150,7 @@ function generate(
       path = joinpath(root, file)
       println("Parsing '$(path)'")
       record, rule = readRule(BigFloat, path)
+      rule.degree <= get(highest_degree, Symbol(rule.domain), typemax(Int)) || continue
       if record.status == "broken"
         push!(broken, path)
         continue
@@ -229,6 +236,7 @@ function generate(
       :region => uppercasefirst(region(domain)),
       :maxdegree => maxdegree[D],
       :rules => rules,
+      :notices => _notice_lines(notices, rules),
     )
 
     extension = Filesystem.splitext(template)[end]
@@ -246,6 +254,12 @@ function generate(
   _print_generate_summary(broken, failures, missing_keys)
 
   return (broken = broken, failures = failures, selected = selected)
+end
+
+# The lines of the notices for the sources of the rules, sorted by source, with an empty line before each notice
+function _notice_lines(notices, rules)
+  keys = sort!(unique(rule["reference_key"] for rule in skipmissing(rules)))
+  return String[line for key in keys if haskey(notices, key) for line in ["", split(chomp(notices[key]), '\n')...]]
 end
 
 # Replace the rule selected for degree `d` by nothing (`missing`) if a rule selected for

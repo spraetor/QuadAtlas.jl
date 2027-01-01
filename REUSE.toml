@@ -78,12 +78,19 @@ SPDX-FileCopyrightText = [
 SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-DataTermsPending"
 SPDX-FileComment = "Rules from https://doi.org/10.1016/j.camwa.2015.03.017 (CC BY 4.0), converted to the format of this database, some of them refined to higher precision."
 
+[[annotations]]
+path = ["rules/compact/WHZ26/**", "rules/published/WHZ26/**"]
+SPDX-FileCopyrightText = ["2015 Jason Hicken", "2025 Simon Praetorius and contributors"]
+SPDX-License-Identifier = "MIT AND LicenseRef-DataTermsPending"
+SPDX-FileComment = "Rules from https://github.com/OptimalDesignLab/SummationByParts.jl (MIT), converted to the format of this database, some of them refined to higher precision."
+
 # --- Generated code: the terms of the template and of the rules in it --------------------
 
 [[annotations]]
 path = "generated/julia/**"
 SPDX-FileCopyrightText = [
   "2015 F. D. Witherden and P. E. Vincent",
+  "2015 Jason Hicken",
   "2025 Simon Praetorius and contributors",
 ]
 SPDX-License-Identifier = "MIT AND LicenseRef-DataTermsPending AND CC-BY-4.0"
@@ -93,6 +100,7 @@ path = "generated/dune/**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = [
   "2015 F. D. Witherden and P. E. Vincent",
+  "2015 Jason Hicken",
   "2025 Simon Praetorius and contributors",
   "DUNE Project contributors",
 ]

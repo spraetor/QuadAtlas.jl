@@ -160,6 +160,7 @@ decision of the project to use them. This is not a license of the source, see `L
 | `marked_as` | with rules | the license expression of the rule files in `REUSE.toml` |
 | `decision` | yes | `allowed`, `allowed-with-conditions`, `pending` or `excluded` |
 | `conditions` | with conditions | what must be done if the rules are shared |
+| `notice` | with conditions | the text that must be included with the rules. It is written to the generated files with rules of this source |
 | `basis`, `reviewer`, `date` | yes | reason of the decision, who decided, and when |
 | `exceptions` | no | list of `rule`, `decision` and `basis` for single rules with another decision |
 

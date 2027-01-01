@@ -146,7 +146,7 @@ The simplex headers for dune-geometry are generated from the whole database by
 ```julia
 generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
   refOut = duneReferenceElement,
-  filter = isDUNE_rule,  # PI rules, symmetric up to a degree, see generated/generate.jl
+  filter = isDUNE_rule,  # symmetric PI rules, see generated/generate.jl
   precision = 64)
 ```
 
@@ -156,10 +156,10 @@ generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
   boundary rule up to the rounding of the published data.
 - On simplices, squares and cubes the rules must be fully symmetric (`isFullySymmetric`: invariant under all
   symmetries of the element), so that the result of a quadrature does not depend on
-  the numbering of the vertices of an element. The database has only few fully symmetric PI
-  triangle rules of degree 25 to 49 (25 and 30), so for triangles this is required up to degree 24
-  only (`SYMMETRIC_UP_TO`); the property list in the generated comment says
+  the numbering of the vertices of an element. The property list in the generated comment says
   `"symmetric"` or `"asymmetric"`.
+- The files contain rules up to degree 50 on the triangle and 21 on the tetrahedron (`HIGHEST_DEGREE`), to limit their size. The database
+  has rules up to degree 84 and 40.
 - For each degree the rule with the fewest points is selected (see `default_chooser`).
 - Among rules with the same number of points, a fully symmetric rule wins; then the
   oldest publication wins: the earliest
@@ -300,7 +300,7 @@ julia --project=rules rules/validate.jl rules/compact/WV15
   carry their own license notice.
 - **Rule data:** the terms of the project's own rights in the rule data are being clarified. CC0 1.0 is
   intended. Rights of others in the sources are a separate question: the rules from `WV15` are under
-  CC BY 4.0, and rules from sources without known terms of reuse are not included.
+  CC BY 4.0, those from `WHZ26` under the MIT License of their authors, and rules from sources without known terms of reuse are not included.
   [`LICENSE-DATA.md`](LICENSE-DATA.md) lists the terms by source, and [`rules/sources.yml`](rules/sources.yml) the material used and the
   decision for each source.
 
