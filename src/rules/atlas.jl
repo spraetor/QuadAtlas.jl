@@ -62,7 +62,7 @@ Base.hash(info::RuleInfo, h::UInt) = hash(info.id, hash(info.file, h))
 function Base.show(io::IO, info::RuleInfo)
   symmetry = ismissing(info.symmetric) ? "" : info.symmetric ? ", symmetric" : ", asymmetric"
   broken = info.status === :broken ? ", broken" : ""
-  print(io, "RuleInfo(", info.id, ": ", Symbol(info.domain), ", degree ", info.degree, ", ", info.npoints, " points, ", info.quality, symmetry, broken, ")")
+  print(io, "RuleInfo(", info.id, ": ", Symbol(info.domain), ", degree ", info.degree, ", ", info.npoints, info.npoints == 1 ? " point, " : " points, ", info.quality, symmetry, broken, ")")
 end
 
 

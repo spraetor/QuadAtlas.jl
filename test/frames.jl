@@ -62,6 +62,11 @@ end
   @test_throws ArgumentError frameMap(ref, quad([[0,0], [1,0], [0,1], [1,1]], 2.0))
   @test_throws ArgumentError frameMap(ref, quad([[0,0], [1,0], [0,1], [1,1]], 1.0; facets=[[1,2], [2,3], [3,4], [4,1]]))
   @test_throws ArgumentError frameMap(ref, ReferenceElement(Triangle()))
+  # only the corners are given
+  @test_throws ArgumentError ReferenceElement(Quadrilateral(), [[0,0], [1,0], [0,1], [1,2]])
+  @test_throws ArgumentError ReferenceElement(Triangle(), [[0,0], [1,0], [2,0]])
+  @test_throws DimensionMismatch ReferenceElement(Triangle(), [[0,0], [1,0]])
+  @test_throws DimensionMismatch ReferenceElement(Triangle(), [[0,0,0], [1,0,0], [0,1,0]])
   @test_throws DimensionMismatch AffineMap(Float64, ref, [[0,0], [1,0], [0,1]])
 
   # the same error in both elements
@@ -93,6 +98,12 @@ end
 @testset "Number types with low precision ($T)" for T in (Float16, Float32)
   for Ω in FRAME_DOMAINS
     ref, dune = ReferenceElement(Ω), duneReferenceElement(Ω)
+    for element in (ref, dune)
+      made = ReferenceElement(Ω, coordinates(element))
+      @test volume(made) == volume(element) && facets(made) == facets(element) && coordinates(made) == coordinates(element)
+      made = ReferenceElement(Ω, [Float64.(x) for x in coordinates(element)])
+      @test volume(made) ≈ volume(element) && (Ω == Point() || volume(made) isa Float64)
+    end
     center = SVector{dimension(Ω),T}(sum(coordinates(ref)) / length(coordinates(ref)))
     qr = QuadratureRule(Ω, 0, [center], [T(volume(ref))])
     qr1 = transform(qr, dune)

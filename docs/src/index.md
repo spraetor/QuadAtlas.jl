@@ -4,91 +4,30 @@ CurrentModule = QuadAtlas
 
 # QuadAtlas
 
-This julia package allows to transform compact quadrature rules, given in terms of symmetric orbits of points inside reference domains, like simplices and cubes, into full sets of quadrature points and weights. Additionally, the package provides utilities to improve the accuracy of given quadrature rules, by running an optimizer with high floating point accuracy, starting from the given set of points as initial condition.
+QuadAtlas is a database of quadrature rules for the reference elements of finite element methods, with functions to search, transform, verify and refine them, and to
+write them as source code for a library.
 
-## Main workflow for FE library developers
-The primary goal is to support finite-element library developers who maintain stored quadrature rules:
-
-1. read compact rules from `rules/compact/...`,
-2. expand to full coordinates and weights,
-3. transform coordinates/weights to the target reference-element convention,
-4. generate library-specific code from a template.
-
-The package includes a template for DUNE in `ext/dune.templ.hh`.
-
-## Expand compact rules
-A compact rule describes symmetric orbits and orbit parameters. Expansion yields explicit quadrature coordinates and weights.
-
-Example:
-
-```julia
+```@example
 using QuadAtlas
-
-root = pkgdir(QuadAtlas)   # the directory of the installed package
-file = joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml")
-record, rule = readRule(BigFloat, file)
-qr = expand(rule)
-
-writeRule("4-6.yml", RuleRecord(record, qr), qr)   # a file with all points and weights
+atlas = RuleAtlas()
+findRule(atlas, Triangle(), 5; quality=:PI)
 ```
 
-## Transform to another reference-element convention
-Finite-element libraries may define different reference-element coordinates for the same topological domain. Use `transform` to map rules between conventions.
+## Where to start
+- You need **a rule for your computation**: read the [tutorial](tutorial.md).
+- You maintain **the tables of a finite element library**: see [Generate code](generate.md).
+- You want to **look at the rules**: the [overview](rules/index.md) has one table for each domain.
+- You want to **add or improve rules**: see [Work on the database](database.md), the [file format](format.md) and the [symmetry orbits](orbits.md).
+- All functions are in the [API reference](api.md).
 
-Example (to Dune triangle convention):
-
-```julia
-using QuadAtlas
-
-root = pkgdir(QuadAtlas)
-file = joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml")
-record, rule = readRule(BigFloat, file)
-
-ref_dune = duneReferenceElement(Triangle())
-qr = expand(rule, ref_dune)   # the same as transform(expand(rule), ref_dune)
-
-writeRule("4-6-dune.yml", RuleRecord(record, qr), qr)
-@assert isempty(validateRule("4-6-dune.yml"))
-```
-
-## Generate library-specific code from templates
-The export-oriented generators are provided by an optional package extension. To activate
-it, install and load the optional dependencies:
-
-```julia
-using Pkg
-Pkg.add(url="https://github.com/spraetor/BibFormatter.jl")
-Pkg.add("BibInternal")
-Pkg.add("BibParser")
-Pkg.add("OteraEngine")
-```
-
-Example (Dune):
-
-```julia
-using QuadAtlas
-using BibFormatter
-using BibInternal
-using BibParser
-using OteraEngine
-
-root = pkgdir(QuadAtlas)
-template = joinpath(root, "ext", "dune.templ.hh")
-rules = selectRules(RuleAtlas(), Triangle(); degrees=1:10, quality=:PI, symmetric=true)
-generate(template, rules, "dune"; refOut=duneReferenceElement, precision=64)
-```
-
-## Optional: optimize rule accuracy
-Published coefficients have a limited number of digits. `refine` computes them to the full precision of the number type:
-
-```julia
-using QuadAtlas
-
-root = pkgdir(QuadAtlas)
-record, rule = readRule(BigFloat, joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml"))
-result = refine(rule)
-result.status   # :converged
-refined = result.rule
-```
-
-For less accurate rules, `optimize` uses the solvers of NonlinearSolve.jl. It is available after `using NonlinearSolve`.
+## Terms
+- A **compact rule** ([`CompactQuadratureRule`](@ref)) is a list of symmetry orbits. Each orbit has a few parameters and one weight. The weights are relative to
+  the volume of the element: for a rule, the sum over all points is 1. This is the form in the database.
+- A **rule** ([`QuadratureRule`](@ref)) has all points and weights on a certain reference element. The sum of its weights is the volume of this element.
+  [`expand`](@ref) makes it from a compact rule.
+- A **record** ([`RuleRecord`](@ref)) has the information of a rule file that is not part of the rule itself: its source, status, quality and accuracy.
+- An **info** ([`RuleInfo`](@ref)) has the properties of a rule that are used in a search.
+- The **degree** is the total degree on all domains: a rule of degree ``p`` integrates all polynomials ``x^a y^b z^c`` with ``a+b+c \le p`` exactly, also on
+  squares and cubes.
+- The **quality** has two letters. `P`: all weights are positive, `N`: some are not. `I`: all points are strictly inside of the element, `B`: some are on its
+  boundary, `O`: some are outside. So `PI` rules have positive weights and only interior points.
