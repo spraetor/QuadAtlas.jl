@@ -1,6 +1,7 @@
 schema: 2
 source:
   reference: 'LJ75'
+  original: ['Cow73']
   locator: 'Table 4, rule 41'
 domain: 'triangle'
 degree: 4

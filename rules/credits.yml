@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2025 Simon Praetorius and contributors
+# SPDX-License-Identifier: MIT
+
+# The first known publication of rules that are in several publications, or that are older than the source of our file.
+#
+# rule:      one file with this rule. The credit holds for all files with the same rule, see duplicates.jl
+# first:     keys of references.bib. More than one, if the rule was found independently
+# evidence:  how we know this. "Oldest source in the database" means that an older publication can exist
+
+- rule: 'WV15/triangle/1-1'
+  first: ['Str71']
+  evidence: 'Standard rule, credited to the book of Stroud. Not compared with the book'
+- rule: 'LJ75/triangle/2-3'
+  first: ['Str71']
+  evidence: 'Hil77, p. 800: both formulas (8b) are in the book of Stroud. LC94, Table 1, names Hammer and Stroud (1956) for degree 2'
+- rule: 'TWB05/triangle/2-3'
+  first: ['Str71']
+  evidence: 'Hil77, p. 800: both formulas (8b) are in the book of Stroud. LC94, Table 1, names Hammer and Stroud (1956) for degree 2'
+- rule: 'LJ75/triangle/3-4'
+  first: ['HS56']
+  evidence: 'LC94, Table 1. Not compared with the article. Hil77, p. 801: also in the book of Stroud'
+- rule: 'LJ75/triangle/4-6'
+  first: ['Cow73']
+  evidence: 'LC94, Table 1: rule of degree 4 with 6 points. Not compared with the article'
+- rule: 'LJ75/triangle/5-7'
+  first: ['Rad48']
+  evidence: 'LJ75, Section 6, and LC94, Table 1: rule of Radon'
+- rule: 'LJ75/triangle/6-12'
+  first: ['Cow73']
+  evidence: 'LJ75, Section 6: coincides with a rule of Cowper. Not compared with his article'
+- rule: 'LJ75/triangle/7-13'
+  first: ['Cow73']
+  evidence: 'LJ75, Section 6: coincides with a rule of Cowper. Not compared with his article'
+- rule: 'LJ75/triangle/8-16'
+  first: ['LJ75']
+  evidence: 'Oldest source in the database. Dun85b has the same rule'
+- rule: 'LJ75/triangle/9-19'
+  first: ['LJ75']
+  evidence: 'Oldest source in the database. Dun85b has the same rule'
+- rule: 'WV15/triangle/14-42'
+  first: ['Dun85b']
+  evidence: 'All coordinates are in the table of Dun85b'
+- rule: 'WV15/tetrahedron/1-1'
+  first: ['Str71']
+  evidence: 'Standard rule, credited to the book of Stroud. Not compared with the book'
+- rule: 'WV15/tetrahedron/2-4'
+  first: ['Str71']
+  evidence: 'Standard rule, credited to the book of Stroud. Not compared with the book'
+- rule: 'WV15/pyramid/4-10'
+  first: ['KYM13b']
+  evidence: 'The coordinates are in the appendix of KYM13b'

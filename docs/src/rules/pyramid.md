@@ -22,7 +22,7 @@ The column *Orbits* contains the number of orbits of each kind, see
 | 1 | 1 | `0` | PI | 1.0e+00 … 1.0e+00 | 5.0e-01 | 1.00 | – | refined |  | 1 zero2_z |  | [WV15](@cite) (refined from 33 digits, largest change 1.2e-33) |
 | 2 | 5 | `9.3e-65` | PI | 1.9e-01 … 2.3e-01 | 1.4e-01 | 0.50 | – | refined |  | 1 zero2_z, 1 d4_a0_z |  | [WV15](@cite) (refined from 33 digits, largest change 2.8e-34) |
 | 3 | 6 | `1.7e-64` | PI | 1.1e-01 … 2.5e-01 | 1.1e-08 | 0.83 | – | refined |  | 2 zero2_z, 1 d4_aa_z |  | [WV15](@cite) (refined from 33 digits, largest change 3.3e-34) |
-| 4 | 10 | `2.1e-64` | PI | 6.4e-02 … 2.1e-01 | 2.7e-02 | 0.88 | – | refined |  | 2 zero2_z, 1 d4_a0_z, 1 d4_aa_z |  | [WV15](@cite) (refined from 33 digits, largest change 4.6e-34) |
+| 4 | 10 | `2.1e-64` | PI | 6.4e-02 … 2.1e-01 | 2.7e-02 | 0.88 | – | refined |  | 2 zero2_z, 1 d4_a0_z, 1 d4_aa_z | [KYM13b](@cite) | [WV15](@cite) (refined from 33 digits, largest change 4.6e-34) |
 | 5 | 15 | `2.7e-64` | PI | 4.0e-02 … 1.7e-01 | 1.3e-08 | 0.93 | – | refined |  | 3 zero2_z, 1 d4_a0_z, 2 d4_aa_z |  | [WV15](@cite) (refined from 33 digits, largest change 4.3e-34) |
 | 6 | 24 | `2.0e-64` | PB | 4.3e-03 … 1.2e-01 | 0 | 0.88 | – | refined |  | 4 zero2_z, 2 d4_a0_z, 3 d4_aa_z |  | [WV15](@cite) (refined from 33 digits, largest change 4.2e-34) |
 | 7 | 31 | `2.1e-64` | PI | 1.3e-02 … 1.0e-01 | 1.8e-10 | 0.97 | – | refined |  | 3 zero2_z, 2 d4_a0_z, 5 d4_aa_z |  | [WV15](@cite) (refined from 33 digits, largest change 4.8e-34) |

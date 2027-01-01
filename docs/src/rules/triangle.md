@@ -20,15 +20,17 @@ The column *Orbits* contains the number of orbits of each kind, see
 | Degree | Points | Accuracy | Quality | Weights | Margin | E | Symmetric | Status | Family | Orbits | Original | Reference |
 | ---: | ---: | ---: | :---: | :---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- | :--- |
 | 1 | 1 | `0` | PI | 1.0e+00 … 1.0e+00 | 3.3e-01 | 1.00 | yes | published |  | 1 s3 | [Str71](@cite) | [WV15](@cite) |
-| 2 | 3 | `1.0e-64` | PB | 3.3e-01 … 3.3e-01 | 0 | 0.67 | yes | published | analytic | 1 s21 |  | [LJ75](@cite) |
+| 2 | 3 | `1.0e-64` | PB | 3.3e-01 … 3.3e-01 | 0 | 0.67 | yes | published | analytic | 1 s21 | [Str71](@cite) | [LJ75](@cite) |
 | 2 | 3 | `3.8e-64` | PI | 3.3e-01 … 3.3e-01 | 1.7e-01 | 0.67 | yes | refined |  | 1 s21 | [Str71](@cite) | [TWB05](@cite) |
 | 2 | 3 | `3.8e-64` | PI | 3.3e-01 … 3.3e-01 | 1.7e-01 | 0.67 | yes | refined |  | 1 s21 | [Str71](@cite) | [WV15](@cite) (refined from 33 digits, largest change 3.3e-34) |
 | 2 | 4 | `2.9e-65` | PB | 8.3e-02 … 7.5e-01 | 0 | 0.50 | yes | published | analytic | 1 s3, 1 s21 |  | [LJ75](@cite) |
-| 3 | 4 | `1.0e-64` | NI | -5.6e-01 … 5.2e-01 | 2.0e-01 | 0.83 | yes | published | analytic | 1 s3, 1 s21 | [Str71](@cite) | [LJ75](@cite) |
+| 3 | 4 | `1.0e-64` | NI | -5.6e-01 … 5.2e-01 | 2.0e-01 | 0.83 | yes | published | analytic | 1 s3, 1 s21 | [HS56](@cite) | [LJ75](@cite) |
+| 3 | 4 | `1.4e-64` | PB | 1.3e-01 … 3.8e-01 | 0 | 0.83 | no | refined |  | 1 m23, 2 plain |  | [Hil77](@cite) (refined from 9 digits, largest change 1.3e-09) |
+| 3 | 4 | `1.8e-64` | PI | 1.8e-01 … 3.2e-01 | 7.5e-02 | 0.83 | no | refined |  | 2 m23 |  | [Hil77](@cite) (refined from 9 digits, largest change 1.7e-09) |
 | 3 | 7 | `2.6e-64` | PB | 5.0e-02 … 4.5e-01 | 0 | 0.48 | yes | published | analytic | 1 s3, 2 s21 |  | [LJ75](@cite) |
-| 4 | 6 | `2.0e-65` | PI | 1.1e-01 … 2.2e-01 | 9.2e-02 | 0.83 | yes | refined |  | 2 s21 | [LJ75](@cite) | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat) |
-| 4 | 6 | `9.1e-64` | PI | 1.1e-01 … 2.2e-01 | 9.2e-02 | 0.83 | yes | refined |  | 2 s21 |  | [LJ75](@cite) (refined from 16 digits, largest change 3.4e-17) |
-| 4 | 6 | `9.1e-64` | PI | 1.1e-01 … 2.2e-01 | 9.2e-02 | 0.83 | yes | refined |  | 2 s21 | [LJ75](@cite) | [WV15](@cite) (refined from 33 digits, largest change 4.7e-34) |
+| 4 | 6 | `2.0e-65` | PI | 1.1e-01 … 2.2e-01 | 9.2e-02 | 0.83 | yes | refined |  | 2 s21 | [Cow73](@cite) | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat) |
+| 4 | 6 | `9.1e-64` | PI | 1.1e-01 … 2.2e-01 | 9.2e-02 | 0.83 | yes | refined |  | 2 s21 | [Cow73](@cite) | [LJ75](@cite) (refined from 16 digits, largest change 3.4e-17) |
+| 4 | 6 | `9.1e-64` | PI | 1.1e-01 … 2.2e-01 | 9.2e-02 | 0.83 | yes | refined |  | 2 s21 | [Cow73](@cite) | [WV15](@cite) (refined from 33 digits, largest change 4.7e-34) |
 | 4 | 9 | `3.9e-64` | PB | 2.1e-02 … 2.5e-01 | 0 | 0.56 | yes | published | analytic | 3 s21 |  | [LJ75](@cite) |
 | 4 | 10 | `3.6e-64` | NB | -1.7e-02 … 4.5e-01 | 0 | 0.50 | yes | published | analytic | 1 s3, 1 s21, 1 s111 |  | [LJ75](@cite) |
 | 5 | 7 | `8.1e-64` | PI | 1.3e-01 … 2.3e-01 | 6.0e-02 | 1.00 | yes | published | analytic | 1 s3, 2 s21 | [Rad48](@cite) | [LJ75](@cite) |
@@ -68,7 +70,7 @@ The column *Orbits* contains the number of orbits of each kind, see
 | 12 | 33 | `4.8e-65` | PI | 7.9e-03 … 6.3e-02 | 2.1e-02 | 0.92 | yes | refined |  | 5 s21, 3 s111 |  | [WV15](@cite) (refined in 512-bit BigFloat) |
 | 13 | 36 | `4.1e-65` | PI | 8.3e-03 … 5.2e-02 | 3.4e-03 | 0.97 | no | refined |  | 36 plain |  | [TWB05](@cite) (refined in 256-bit BigFloat) |
 | 13 | 37 | `8.3e-64` | PI | 6.1e-03 … 6.8e-02 | 5.1e-03 | 0.95 | yes | refined |  | 1 s3, 4 s21, 4 s111 |  | [WV15](@cite) (refined from 33 digits, largest change 2.1e-33) |
-| 14 | 42 | `9.1e-64` | PI | 4.9e-03 … 5.2e-02 | 1.3e-03 | 0.95 | yes | refined |  | 6 s21, 4 s111 |  | [WV15](@cite) (refined from 33 digits, largest change 1.3e-33) |
+| 14 | 42 | `9.1e-64` | PI | 4.9e-03 … 5.2e-02 | 1.3e-03 | 0.95 | yes | refined |  | 6 s21, 4 s111 | [Dun85b](@cite) | [WV15](@cite) (refined from 33 digits, largest change 1.3e-33) |
 | 14 | 45 | `7.4e-65` | PI | 7.0e-04 … 5.2e-02 | 2.4e-03 | 0.89 | yes | refined |  | 5 s21, 5 s111 |  | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat) |
 | 14 | 46 | `1.2e-63` | PI | 1.7e-03 … 5.9e-02 | 7.1e-03 | 0.87 | yes | refined |  | 1 s3, 7 s21, 4 s111 |  | [ZCL09](@cite) (refined from 33 digits, largest change 4.8e-35) |
 | 15 | 49 | `6.3e-65` | PI | 3.0e-03 … 4.7e-02 | 9.1e-03 | 0.93 | yes | refined |  | 1 s3, 6 s21, 5 s111 |  | [WV15](@cite) (refined in 512-bit BigFloat) |
