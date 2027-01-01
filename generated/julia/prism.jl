@@ -12,6 +12,9 @@ end
  The terms of use of a quadrature rule depend on its source, which is given in the
  comment above the rule. Please cite these publications. For the terms by source, see
  the file LICENSE-DATA.md in https://github.com/spraetor/QuadAtlas.jl
+
+ WV15: the rules of F. D. Witherden and P. E. Vincent, https://doi.org/10.1016/j.camwa.2015.03.017, are licensed under CC BY 4.0,
+ https://creativecommons.org/licenses/by/4.0/. They were converted to another format, and most of them were refined to higher precision.
 ==#
 
 PrismQuadRule(degree::Val{d}) where d = PrismQuadRule(Float64, degree)

@@ -49,3 +49,15 @@
 - rule: 'WV15/pyramid/4-10'
   first: ['KYM13b']
   evidence: 'The coordinates are in the appendix of KYM13b'
+- rule: 'WV15/triangle/20-79'
+  first: ['WV15']
+  evidence: 'Oldest source in the database. WHZ26 has the same rule'
+- rule: 'WV15/tetrahedron/5-14'
+  first: ['WV15']
+  evidence: 'Oldest source in the database'
+- rule: 'WV15/tetrahedron/6-24'
+  first: ['WV15']
+  evidence: 'Oldest source in the database'
+- rule: 'WV15/tetrahedron/7-35'
+  first: ['WV15']
+  evidence: 'Oldest source in the database'

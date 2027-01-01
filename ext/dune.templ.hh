@@ -23,6 +23,9 @@ namespace Dune {
    * given in the comment above the rule. Please cite these publications.
    * For the terms by source, see the file LICENSE-DATA.md in
    * https://github.com/spraetor/QuadAtlas.jl
+  {%- for line in notices %}
+   *{% if !isempty(line) %} {{ line }}{% end %}
+  {%- end %}
    *************************************************************/
 
   /** \brief Quadrature rules for {{ domain }}

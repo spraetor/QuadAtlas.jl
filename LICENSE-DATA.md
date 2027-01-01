@@ -19,7 +19,7 @@ refinement, in the same format. The terms below hold for both directories.
 It is being clarified who holds the project's own rights in the rule data and in their
 compilation, and under which terms they will be available. A dedication to the public
 domain with CC0 1.0 is intended, but this is not a dedication yet. The files are marked
-with `LicenseRef-DataTermsPending`. The MIT License covers only the code.
+with `LicenseRef-DataTermsPending`. The MIT License of this project covers only the code.
 
 Rights that others may hold in the publications, supplements or software from which the
 coefficients were taken are a separate question, see below.
@@ -33,10 +33,36 @@ uses it. The script `rules/sources.jl` compares it with the rule files, this pag
 |---|---|---|---|---|
 | `Gat88`, `Gun75`, `Hil77`, `LJ75`, `TWB05`, `Tay08`, `WX03`, `XG10`, `ZCL09` | 59 | Tables of the article | – | `LicenseRef-DataTermsPending` |
 | `WV15` | 65 | [Article](https://doi.org/10.1016/j.camwa.2015.03.017) and its supplement | CC BY 4.0 | `CC-BY-4.0 AND LicenseRef-DataTermsPending` |
+| `WHZ26` | 124 | [Repository](https://github.com/OptimalDesignLab/SummationByParts.jl) named in the [article](https://doi.org/10.1016/j.cam.2025.116782) | MIT | `MIT AND LicenseRef-DataTermsPending` |
 
 - **`CC-BY-4.0`**: credit F. D. Witherden and P. E. Vincent if you share these rules.
+- **`MIT`** for the rules of `WHZ26`: include the copyright notice and the license text below if you share these rules. The generated files with
+  these rules contain it.
 - Generated code combines rules from several sources. The comment above each rule names
   its source, and the terms of that source apply to the rule.
+
+### License of the rules of `WHZ26`
+
+> Copyright (c) 2015: Jason Hicken.
+>
+> Permission is hereby granted, free of charge, to any person obtaining
+> a copy of this software and associated documentation files (the
+> "Software"), to deal in the Software without restriction, including
+> without limitation the rights to use, copy, modify, merge, publish,
+> distribute, sublicense, and/or sell copies of the Software, and to
+> permit persons to whom the Software is furnished to do so, subject to
+> the following conditions:
+>
+> The above copyright notice and this permission notice shall be
+> included in all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+> EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+> MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+> IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+> CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+> TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+> SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Rules under review
 

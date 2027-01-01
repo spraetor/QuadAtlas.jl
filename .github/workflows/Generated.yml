@@ -1,8 +1,12 @@
 name: Generated
 # Checks all files of the rule database, regenerates generated/ and compares it with the tracked
-# files. This is slow (about 30 min: every rule is verified in BigFloat), so it only
-# runs when something that can change the generated output has changed, or by hand.
+# files. It only runs when something that can change the generated output has changed, every week, or by hand.
+#
+# The verification of the rules with the most points takes long. They are verified if their file has changed, and all of them if
+# the code in src/ has changed, every week, and by hand. All other checks are always for all rules.
 on:
+  schedule:
+    - cron: '17 3 * * 1'
   push:
     branches:
       - main
@@ -26,6 +30,7 @@ on:
       - 'Project.toml'
       - 'test/export/Project.toml'
       - 'test/golden/check_generated.jl'
+      - 'test/orbitdetection.jl'
       - '.github/workflows/Generated.yml'
   pull_request:
     paths:
@@ -48,6 +53,7 @@ on:
       - 'Project.toml'
       - 'test/export/Project.toml'
       - 'test/golden/check_generated.jl'
+      - 'test/orbitdetection.jl'
       - '.github/workflows/Generated.yml'
   workflow_dispatch:
 concurrency:
@@ -63,13 +69,42 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2   # to compare with the first parent: the base of the pull request, or the previous state of main
+      - name: Find out which large rules are verified
+        id: scope
+        run: |
+          changed=$(git diff --name-only HEAD^1 --)
+          options="--changed=HEAD^1"; large=0
+          if grep -q '^rules/compact/' <<< "$changed"; then large=1; fi
+          if [[ "$EVENT" != push && "$EVENT" != pull_request ]] || grep -qE '^(src/|Project.toml|rules/(validate|roots).jl)' <<< "$changed"; then
+            options=""; large=1
+          fi
+          echo "options=$options" >> "$GITHUB_OUTPUT"
+          echo "large=$large" >> "$GITHUB_OUTPUT"
+        env:
+          EVENT: ${{ github.event_name }}
       - uses: julia-actions/setup-julia@v3
         with:
           version: '1'
       - uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
       - name: Check format, quality and accuracy of all rules
-        run: julia --project=. --color=yes rules/validate.jl
+        # Four processes, because the rules with many points take long
+        run: |
+          status=0; pids=()
+          for k in 1 2 3 4; do
+            julia --project=. --color=yes rules/validate.jl $OPTIONS --part=$k/4 rules/compact rules/published & pids+=($!)
+          done
+          for pid in "${pids[@]}"; do wait $pid || status=1; done
+          exit $status
+        env:
+          OPTIONS: ${{ steps.scope.outputs.options }}
+      - name: Orbit detection for all rules
+        if: steps.scope.outputs.large == '1'
+        run: julia --project=. --color=yes test/orbitdetection.jl
+        env:
+          QUADATLAS_LARGE_RULES: 1
       - name: Check duplicates and credits
         run: julia --project=. --color=yes rules/duplicates.jl
       - name: Compare with the published numbers

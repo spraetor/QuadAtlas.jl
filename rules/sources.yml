@@ -184,6 +184,54 @@
   marked_as: 'CC-BY-4.0 AND LicenseRef-DataTermsPending'
   decision: 'allowed-with-conditions'
   conditions: ['name the authors', 'link to the license', 'state the changes']
+  notice: |
+    WV15: the rules of F. D. Witherden and P. E. Vincent, https://doi.org/10.1016/j.camwa.2015.03.017, are licensed under CC BY 4.0,
+    https://creativecommons.org/licenses/by/4.0/. They were converted to another format, and most of them were refined to higher precision.
   basis: 'The article is published under CC BY 4.0, and the supplement is a part of it'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
+
+- key: 'WHZ26'
+  rules: 124
+  kind: 'repository'
+  doi: '10.1016/j.cam.2025.116782'
+  url: 'https://github.com/OptimalDesignLab/SummationByParts.jl'
+  version: 'commit ed2a9bc64f of 2026-12-14'
+  locator: 'pi_quadrature_data/high_precision/<domain>/compact, and pi_quadrature_data/<domain>/compact for triangle 80, 82, 83 and 84'
+  scope: 'all rules of Tables 1 and 2 of the article. The line-LG rules of the same directory are not used'
+  files: ['WHZ26/pi_quadrature_data']
+  sha256: 'ba8bfa965cc0fd884e45f8a450bbb4976adf744efeeae4ea3374ba291bc45991'
+  coefficients: 'source'
+  processing: 'converted, rules with less than 64 correct digits refined'
+  terms: 'MIT'
+  evidence: ['https://github.com/OptimalDesignLab/SummationByParts.jl/blob/ed2a9bc64f/LICENSE.md', 'https://api.crossref.org/works/10.1016/j.cam.2025.116782']
+  marked_as: 'MIT AND LicenseRef-DataTermsPending'
+  decision: 'allowed-with-conditions'
+  conditions: ['include the copyright notice and the text of the MIT License']
+  notice: |
+    WHZ26: the rules of Z. A. Worku, J. E. Hicken and D. W. Zingg, https://doi.org/10.1016/j.cam.2025.116782, are from
+    https://github.com/OptimalDesignLab/SummationByParts.jl, with the following license:
+
+    Copyright (c) 2015: Jason Hicken.
+
+    Permission is hereby granted, free of charge, to any person obtaining
+    a copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be
+    included in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+  basis: 'The article names this directory of the repository as its supplement, and the repository has the MIT License. The article is published under CC BY 4.0'
   reviewer: 'maintainer'
   date: '2027-01-01'

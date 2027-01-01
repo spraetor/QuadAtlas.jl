@@ -6,7 +6,7 @@
 #   julia --project=rules rules/compare_published.jl
 #
 # For each rule, there must be a published one with the same name, orbits and orientation. A refined rule must be the published one up to the
-# rounding of the printed digits. If the printed rule is less accurate than its digits, a change of 100 times its error is allowed. In rules
+# rounding of the printed digits, or of the digits in our file if the source has more. If the printed rule is less accurate than its digits, a change of 100 times its error is allowed. In rules
 # with the status `corrected`, only the points are compared. The exit code is 1 if there are problems. No file is changed.
 
 using QuadAtlas
@@ -24,7 +24,7 @@ function published_difference(record, rule, published_record, published)
   difference = record.status == "corrected" ? change.points : max(change.points, change.weights)
   # the error of a broken rule does not tell anything about the accuracy of its points
   error = published_record.status == "broken" ? 0 : published_record.accuracy
-  limit = max(rounding_change(published_digits(published_record)), ERROR_FACTOR * error)
+  limit = max(rounding_change(published_digits(published_record)), rounding_change(record.digits), ERROR_FACTOR * error)
   difference <= limit || return "the difference $(_number(difference)) is larger than $(_number(limit))"
   return nothing
 end

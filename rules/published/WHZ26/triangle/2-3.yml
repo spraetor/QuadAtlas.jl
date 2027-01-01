@@ -1,0 +1,19 @@
+schema: 2
+source:
+  reference: 'WHZ26'
+  locator: 'pi_quadrature_data/high_precision/tri/compact/tri_q2_n3_cmp.dat'
+domain: 'triangle'
+degree: 2
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '3.8e-127'
+digits: 127
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's21'
+    parameters: ['1.666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667e-01']
+    weight: '3.333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333e-01'

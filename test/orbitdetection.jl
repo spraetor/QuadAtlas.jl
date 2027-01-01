@@ -9,10 +9,13 @@ include(joinpath(@__DIR__, "..", "rules", "roots.jl"))
 # result must describe the same rule with at most as many orbits as are stored. It can have
 # fewer orbits, if a rule has more symmetry than the stored orbits show. Such rules are
 # reported, but they are not an error.
+#
+# Large rules are only tested with QUADATLAS_LARGE_RULES=1, see .github/workflows/Generated.yml.
+const LARGE_RULES = get(ENV, "QUADATLAS_LARGE_RULES", "0") == "1"
 @testset "Orbit detection for all rules ($T)" for T in (Float64, BigFloat), root in rule_roots()
   failed, larger = String[], String[]
   for (dir, _, fs) in walkdir(root), f in fs
-    endswith(f, ".yml") || continue
+    endswith(f, ".yml") && (LARGE_RULES || !is_large_rule(joinpath(dir, f))) || continue
     file = relpath(joinpath(dir, f), root)
     cqr = last(readRule(T, joinpath(dir, f)))
     qr = expand(cqr)

@@ -30,12 +30,17 @@ function quadratureAccuracy(qr::QuadratureRule{Ω,T}; metric::Symbol=:maxabs, ba
   qr = canonical(qr)
   B = _basis(basis, T, domain(qr), qr.degree)
   scale = sqrt(T(volume(qr.ref)))
-  # one row of terms `wⱼ φᵢ(xⱼ)` for each basis function
-  terms = evaluate(B, qr.points) .* transpose(qr.weights ./ scale)
-  errors = abs.(vec(sum(terms; dims=2)) .- moments(B) ./ scale)
+  # The sums of the terms `wⱼ φᵢ(xⱼ)` for each basis function. The matrix of all terms can need several GB, so use blocks of points.
+  total, total_abs = zeros(T, length(B)), zeros(T, length(B))
+  for block in Iterators.partition(eachindex(qr.points), 64)
+    terms = evaluate(B, qr.points[block]) .* transpose(qr.weights[block] ./ scale)
+    total .+= vec(sum(terms; dims=2))
+    metric == :scaled && (total_abs .+= vec(sum(abs, terms; dims=2)))
+  end
+  errors = abs.(total .- moments(B) ./ scale)
   metric == :l2 && return norm(errors)
   if metric == :scaled
-    errors ./= max.(one(T), vec(sum(abs, terms; dims=2)))
+    errors ./= max.(one(T), total_abs)
   end
   return maximum(errors)
 end

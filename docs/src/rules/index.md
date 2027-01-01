@@ -15,5 +15,5 @@ Per-domain rule overviews:
 - [Prism](prism.md): 10 rules
 - [Pyramid](pyramid.md): 10 rules
 - [Quadrilateral](quadrilateral.md): 13 rules
-- [Tetrahedron](tetrahedron.md): 11 rules
-- [Triangle](triangle.md): 64 rules in 73 files
+- [Tetrahedron](tetrahedron.md): 46 rules in 51 files
+- [Triangle](triangle.md): 139 rules in 157 files

@@ -1,0 +1,19 @@
+schema: 2
+source:
+  reference: 'WHZ26'
+  locator: 'pi_quadrature_data/high_precision/tet/compact/tet_q2_n4_cmp.dat'
+domain: 'tetrahedron'
+degree: 2
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '4.5e-64'
+digits: 64
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's31'
+    parameters: ['1.381966011250105151795413165634361882279690820194237137864551377e-01']
+    weight: '2.5e-01'
