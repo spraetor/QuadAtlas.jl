@@ -4,7 +4,7 @@
 using QuadAtlas
 using Test
 include(joinpath(@__DIR__, "..", "generate_common.jl"))
-include(joinpath(@__DIR__, "..", "..", "docs", "generate_rule_overview.jl"))
+using QuadAtlas: region, _format_accuracy, _format_orbits, _format_source
 
 @testset "QuadAtlasExportExt.jl" begin
     include("common.jl")

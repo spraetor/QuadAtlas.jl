@@ -53,11 +53,11 @@ Modules = [QuadAtlas]
 Pages = ["solve/refine.jl", "solve/optimize.jl"]
 ```
 
-## Generate code
+## Generate code and the overview
 
 ```@autodocs
 Modules = [QuadAtlas]
-Pages = ["export.jl"]
+Pages = ["export.jl", "overview.jl"]
 ```
 
 ## Kinds of orbits

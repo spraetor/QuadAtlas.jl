@@ -1,12 +1,10 @@
 # SPDX-FileCopyrightText: 2025 Simon Praetorius and contributors
 # SPDX-License-Identifier: MIT
 
-using QuadAtlas
-using Base: Filesystem
-using Printf: @sprintf
-using QuadAtlas: RuleEntry, _credit_table, _default_credits, _entry_id, _first_publications, _group_rules, _publication_years
+# The overview of all rules in the documentation: one Markdown page for each domain
 
-_domain_symbol(::Type{D}) where {D} = Symbol(D)
+using Printf: @sprintf
+
 _domain_name(::Type{D}) where {D} = uppercasefirst(string(Symbol(D)))
 _domain_filename(::Type{D}) where {D} = lowercase(string(Symbol(D))) * ".md"
 
@@ -26,9 +24,9 @@ function _format_source(record::RuleRecord)
   return "$(_format_rule_reference(record.reference)) ($(_markdown_escape(note)))"
 end
 
-_format_number(x) = @sprintf("%.1e", x)
+_short_number(x) = @sprintf("%.1e", x)
 # A point with this distance to the boundary is on the boundary, see the format of the rule files.
-_format_margin(x) = abs(x) <= 1e-12 ? "0" : _format_number(x)
+_format_margin(x) = abs(x) <= 1e-12 ? "0" : _short_number(x)
 _format_symmetry(x) = isnothing(x) ? "–" : x <= 1e-10 ? "yes" : "no"
 
 # The number of orbits of each kind, for example "1 s3, 2 s21"
@@ -111,7 +109,7 @@ function _overview_entry(group, credits, year)
     points = length(group[1].points),
     accuracy = _format_accuracy(accuracy),
     quality = group[i].record.quality,
-    weights = "$(_format_number(values.min_weight)) … $(_format_number(values.max_weight))",
+    weights = "$(_short_number(values.min_weight)) … $(_short_number(values.max_weight))",
     margin = _format_margin(values.margin),
     efficiency = @sprintf("%.2f", values.efficiency),
     symmetric = _format_symmetry(values.symmetry),
@@ -139,13 +137,13 @@ function generate_rule_overview(
   credits::AbstractVector{<:AbstractString} = _default_credits(),
   bib::AbstractString = joinpath(@__DIR__, "..", "references.bib"),
 )
-  Filesystem.mkpath(out_dir)
+  mkpath(out_dir)
   credit_table = _credit_table(credits)
-  years = Filesystem.isfile(bib) ? _publication_years(bib) : Dict{String,Union{Int,Nothing}}()
+  years = isfile(bib) ? _publication_years(bib) : Dict{String,Union{Int,Nothing}}()
   year(key) = something(get(years, key, nothing), typemax(Int))
 
   files = RuleEntry[]
-  for dir in (in_dir isa AbstractString ? [in_dir] : in_dir), (root, _, names) in Filesystem.walkdir(dir)
+  for dir in (in_dir isa AbstractString ? [in_dir] : in_dir), (root, _, names) in walkdir(dir)
     for name in sort!(filter(endswith(".yml"), names))
       path = joinpath(root, name)
       println("Parsing '$(path)'")
@@ -155,8 +153,8 @@ function generate_rule_overview(
 
   entries = Dict{Symbol, Vector{NamedTuple}}()
   file_counts = Dict{Symbol, Int}()
-  for Domain in Base.uniontypes(QuadAtlas.AllDomains)
-    D = _domain_symbol(Domain)
+  for Domain in Base.uniontypes(AllDomains)
+    D = Symbol(Domain)
     of_domain = filter(entry -> entry.domain isa Domain, files)
     file_counts[D] = length(of_domain)
     groups, _ = _group_rules(of_domain)
@@ -165,8 +163,8 @@ function generate_rule_overview(
   end
 
   generated = String[]
-  for Domain in Base.uniontypes(QuadAtlas.AllDomains)
-    D = _domain_symbol(Domain)
+  for Domain in Base.uniontypes(AllDomains)
+    D = Symbol(Domain)
     out_file = joinpath(out_dir, _domain_filename(Domain))
     _write_domain_page(out_file, _domain_name(Domain), entries[D])
     push!(generated, out_file)
@@ -178,8 +176,8 @@ function generate_rule_overview(
     println(io)
     println(io, "Per-domain rule overviews:")
     println(io)
-    for Domain in Base.uniontypes(QuadAtlas.AllDomains)
-      D = _domain_symbol(Domain)
+    for Domain in Base.uniontypes(AllDomains)
+      D = Symbol(Domain)
       count = length(entries[D])
       filename = _domain_filename(Domain)
       print(io, "- [", _domain_name(Domain), "](", filename, "): ", count, " rule", count == 1 ? "" : "s")

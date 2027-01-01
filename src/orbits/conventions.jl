@@ -61,6 +61,8 @@ canonical reference element of `domain`. This is the inverse of [`encodeWeight`]
 
 # Example
 ```jldoctest
+julia> using QuadAtlas: LegacyCompactWeights, decodeWeight
+
 julia> decodeWeight(LegacyCompactWeights(), Triangle(), 0.25)
 0.5
 ```

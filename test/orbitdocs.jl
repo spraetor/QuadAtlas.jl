@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 using QuadAtlas
+using QuadAtlas: catalogName
 using Test
 
 module OrbitFigures

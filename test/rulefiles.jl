@@ -95,6 +95,16 @@ end
   end
 end
 
+# Both types of files have the same common fields. Only the values of the weight convention are different.
+@testset "Common fields of the JSON schemas" begin
+  compact, expanded = (JSON.parsefile(joinpath(RULES_ROOT, "schema", "$name.schema.json")) for name in ("v2", "v2-expanded"))
+  common = intersect(keys(compact["properties"]), keys(expanded["properties"]))
+  @test issetequal(setdiff(keys(compact["properties"]), common), ["orbit_basis", "orbits"])
+  @test issetequal(setdiff(keys(expanded["properties"]), common), ["frame", "points"])
+  @test all(compact["properties"][key] == expanded["properties"][key] for key in common if key != "weight_convention")
+  @test all(compact["\$defs"][key] == expanded["\$defs"][key] for key in keys(expanded["\$defs"]) if haskey(compact["\$defs"], key))
+end
+
 # Changes of the fields that both types of files have. The validator, the JSON schema and the reader must
 # agree. Only the relation of the error and the status is not in the JSON schemas.
 @testset "Common fields in both types of files" begin

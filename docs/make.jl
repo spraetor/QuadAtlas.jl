@@ -6,7 +6,6 @@ using Documenter
 using DocumenterCitations
 
 include(joinpath(@__DIR__, "keylabels.jl"))
-include(joinpath(@__DIR__, "generate_rule_overview.jl"))
 include(joinpath(@__DIR__, "orbit_figures.jl"))
 
 generate_rule_overview(

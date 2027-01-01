@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2025 Simon Praetorius and contributors
 # SPDX-License-Identifier: MIT
 
+using QuadAtlas: JacobiPolySet
+
 using StaticArrays: @SVector
 isdefined(@__MODULE__, :positional_rule) || include("positional.jl")
 
