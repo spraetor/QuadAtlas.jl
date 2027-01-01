@@ -2,6 +2,7 @@ schema: 2
 source:
   reference: 'ZCL09'
   original: ['LJ75']
+  locator: 'Section 4.1'
 domain: 'triangle'
 degree: 8
 status: 'refined'
@@ -10,7 +11,7 @@ verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
   value: '7.5e-64'
-note: 'refined from 33 digits, largest change 1.4e-33'
+note: 'refined from 33 digits, largest change 4.9e-35'
 digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
