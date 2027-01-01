@@ -54,7 +54,8 @@ function TriangleQuadRule(::Type{T}, degree::Val{ 2 }) where {T<:Real}
   ])
 end
 TriangleQuadRule(::Type{T}, ::Val{ 3 }) where T = TriangleQuadRule(T, Val{ 4 }())
-# Source: J. N. Lyness and D. Jespersen. Moderate degree symmetric quadrature rules for the triangle. J. Inst. Math. Appl., 15(1):19-32, 1975.  [refined from 16 digits, largest change 3.4e-17]
+# Rule from: G. R. Cowper. Gaussian quadrature formulas for triangles. International Journal for Numerical Methods in Engineering, 7(3):405-408, 1973.
+# Coefficients from: J. N. Lyness and D. Jespersen. Moderate degree symmetric quadrature rules for the triangle. J. Inst. Math. Appl., 15(1):19-32, 1975.  [refined from 16 digits, largest change 3.4e-17]
 function TriangleQuadRule(::Type{T}, degree::Val{ 4 }) where {T<:Real}
   TriangleQuadRule(4,
   #= points =# [

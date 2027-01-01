@@ -98,7 +98,8 @@ namespace Dune {
       case 3:
       case 4:
         // dim = 2, order = 4, npoints = 6, properties = ["positive", "inside", "symmetric"]
-        // Source: J. N. Lyness and D. Jespersen. Moderate degree symmetric quadrature rules for the triangle. J. Inst. Math. Appl., 15(1):19-32, 1975.  [refined from 16 digits, largest change 3.4e-17]
+        // Rule from: G. R. Cowper. Gaussian quadrature formulas for triangles. International Journal for Numerical Methods in Engineering, 7(3):405-408, 1973.
+        // Coefficients from: J. N. Lyness and D. Jespersen. Moderate degree symmetric quadrature rules for the triangle. J. Inst. Math. Appl., 15(1):19-32, 1975.  [refined from 16 digits, largest change 3.4e-17]
         this->delivered_order = 4;
         this->resize(6);
         (*this)[0] = {

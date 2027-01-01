@@ -17,11 +17,11 @@
   first: ['Str71']
   evidence: 'Hil77, p. 800: both formulas (8b) are in the book of Stroud. LC94, Table 1, names Hammer and Stroud (1956) for degree 2'
 - rule: 'LJ75/triangle/3-4'
-  first: ['Str71']
-  evidence: 'Hil77, p. 801: formula (8e) is in the book of Stroud. LC94, Table 1, names Hammer and Stroud (1956)'
+  first: ['HS56']
+  evidence: 'LC94, Table 1. Not compared with the article. Hil77, p. 801: also in the book of Stroud'
 - rule: 'LJ75/triangle/4-6'
-  first: ['LJ75']
-  evidence: 'Oldest source in the database. LC94, Table 1, names Cow73 for a rule of this size'
+  first: ['Cow73']
+  evidence: 'LC94, Table 1: rule of degree 4 with 6 points. Not compared with the article'
 - rule: 'LJ75/triangle/5-7'
   first: ['Rad48']
   evidence: 'LJ75, Section 6, and LC94, Table 1: rule of Radon'
