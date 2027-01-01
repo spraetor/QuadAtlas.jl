@@ -3,11 +3,12 @@
 
 # Check rule files of version 2:
 #
-#   julia --project=rules rules/validate.jl [--no-verify] [--changed=<commit>] [files or directories]
+#   julia --project=rules rules/validate.jl [--no-verify] [--changed=<commit>] [--part=<k>/<n>] [files or directories]
 #
 # Without arguments, all files in rules/compact, rules/published and, if available, rules/external are checked. With --no-verify, the quality and the
 # accuracy are not computed. With --changed, they are not computed for large rules (see `is_large_rule`) whose files are the same as in this
-# commit of the repository. This is for the workflow: these rules were verified when they were added. The exit code is 1 if there are problems.
+# commit of the repository. This is for the workflow: these rules were verified when they were added. With
+# --part=2/4, only the second of four parts of the files is checked, to use several processes. The exit code is 1 if there are problems.
 
 using QuadAtlas
 include("roots.jl")
@@ -32,13 +33,25 @@ end
 # Whether the quality and accuracy of a file are computed. `changed` is a set of paths, or `nothing` for all files
 needs_verification(file, changed) = isnothing(changed) || !is_large_rule(file) || realpath(file) in changed
 
+# Part `k` of `n` with the text "k/n". Files that are close to each other have a similar size, so they are in different parts.
+function part_of(files, text)
+  m = match(r"^(\d+)/(\d+)$", text)
+  isnothing(m) && error("--part must be of the form 2/4")
+  k, n = parse.(Int, m.captures)
+  1 <= k <= n || error("there is no part $text")
+  return files[k:n:end]
+end
+
 function main(args)
   options, paths = filter(startswith("--"), args), filter(!startswith("--"), args)
-  unknown = filter(option -> option != "--no-verify" && !startswith(option, "--changed="), options)
+  unknown = filter(option -> option != "--no-verify" && !startswith(option, r"--(changed|part)="), options)
   isempty(unknown) || error("unknown option $(join(unknown, ", "))")
   commits = [chopprefix(option, "--changed=") for option in options if startswith(option, "--changed=")]
   changed = isempty(commits) ? nothing : changed_files(only(commits))
   files = rule_files(isempty(paths) ? [rule_roots(); PUBLISHED_RULES] : paths)
+  for option in options
+    startswith(option, "--part=") && (files = part_of(files, chopprefix(option, "--part=")))
+  end
   failed = skipped = 0
   for file in files
     verify = !("--no-verify" in options) && needs_verification(file, changed)

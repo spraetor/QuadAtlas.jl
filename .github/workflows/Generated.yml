@@ -90,12 +90,13 @@ jobs:
       - uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
       - name: Check format, quality and accuracy of all rules
-        # The two directories at the same time, because the rules with many points take long
+        # Four processes, because the rules with many points take long
         run: |
-          status=0
-          julia --project=. --color=yes rules/validate.jl $OPTIONS rules/compact & pid=$!
-          julia --project=. --color=yes rules/validate.jl $OPTIONS rules/published || status=1
-          wait $pid || status=1
+          status=0; pids=()
+          for k in 1 2 3 4; do
+            julia --project=. --color=yes rules/validate.jl $OPTIONS --part=$k/4 rules/compact rules/published & pids+=($!)
+          done
+          for pid in "${pids[@]}"; do wait $pid || status=1; done
           exit $status
         env:
           OPTIONS: ${{ steps.scope.outputs.options }}

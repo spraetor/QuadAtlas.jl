@@ -23,6 +23,12 @@ include(joinpath(@__DIR__, "..", "rules", "validate.jl"))
   @test quiet(small) && quiet("--no-verify", large)
   @test_throws "unknown option --other" quiet("--other", small)
 
+  # the parts contain each file once
+  @test sort!(reduce(vcat, [part_of(1:10, "$k/4") for k in 1:4])) == 1:10 && part_of(1:10, "2/4") == [2, 6, 10]
+  @test isempty(part_of([1], "2/2"))
+  @test_throws "no part 5/4" part_of(1:10, "5/4")
+  @test_throws "of the form" part_of(1:10, "5")
+
   # a wrong accuracy is found, but not with --no-verify
   mktempdir() do dir
     wrong = joinpath(mkpath(joinpath(dir, "triangle")), "5-7.yml")
