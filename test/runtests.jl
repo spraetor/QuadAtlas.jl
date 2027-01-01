@@ -32,6 +32,7 @@ using Test
     include("rulescripts.jl")
     include("sources.jl")
     include("symmetryorbits.jl")
+    include("validate.jl")
     include("weights.jl")
 end
 

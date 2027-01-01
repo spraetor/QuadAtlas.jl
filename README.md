@@ -295,6 +295,9 @@ rule files:
 julia --project=rules rules/validate.jl rules/compact/WV15
 ```
 
+The accuracy of the rules with the most points takes long, about 20 minutes for all files. In the workflow on GitHub, they are only computed if their
+file or the code of the package has changed, and once a week. With `--changed=main`, the script does the same.
+
 ## Licensing and data provenance
 - **Code:** [MIT License](LICENSE). The DUNE template and the headers generated from it
   carry their own license notice.
