@@ -25,7 +25,7 @@ coefficients were taken are a separate question, see below.
 
 | Source | Rules | Origin of the coefficients | Terms of the origin | Marked as |
 |---|---|---|---|---|
-| `Gat88`, `Gun75`, `LJ75`, `TWB05`, `XG10`, `ZCL09` | 46 | Tables of the article | – | `LicenseRef-DataTermsPending` |
+| `Gat88`, `Gun75`, `LJ75`, `TWB05`, `Tay08`, `XG10`, `ZCL09` | 51 | Tables of the article | – | `LicenseRef-DataTermsPending` |
 | `WV15` | 65 | [Article](https://doi.org/10.1016/j.camwa.2015.03.017) and its supplement | CC BY 4.0 | `CC-BY-4.0 AND LicenseRef-DataTermsPending` |
 
 - **`CC-BY-4.0`**: credit F. D. Witherden and P. E. Vincent if you share these rules.

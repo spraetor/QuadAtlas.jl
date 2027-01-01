@@ -8,7 +8,7 @@ using QuadAtlas
 using Printf: @sprintf
 
 # The largest number of digits printed in the source, if this is less than in our files.
-const SOURCE_DIGITS = Dict("Gat88" => 16, "Gun75" => 12, "LJ75" => 16, "LL24" => 16, "Pap15" => 16, "Pap16" => 17, "TWB05" => 13)
+const SOURCE_DIGITS = Dict("Gat88" => 16, "Gun75" => 12, "LJ75" => 16, "LL24" => 16, "Pap15" => 16, "Pap16" => 17, "Tay08" => 17, "TWB05" => 13)
 
 # The number of digits that were taken from the source, if the source has more. The field `digits` can be a bit larger,
 # because the weights were converted to another convention.

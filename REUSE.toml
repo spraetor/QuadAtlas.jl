@@ -44,6 +44,7 @@ path = [
   "rules/compact/Gun75/**",
   "rules/compact/LJ75/**",
   "rules/compact/TWB05/**",
+  "rules/compact/Tay08/**",
   "rules/compact/XG10/**",
   "rules/compact/ZCL09/**",
 ]
