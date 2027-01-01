@@ -74,7 +74,7 @@ using OteraEngine
 
 root = pkgdir(QuadAtlas)
 template = joinpath(root, "ext", "dune.templ.hh")
-rules = joinpath(root, "rules", "compact", "ZCL09")
+rules = selectRules(RuleAtlas(), Triangle(); degrees=1:10, quality=:PI, symmetric=true)
 generate(template, rules, "dune"; refOut=duneReferenceElement, precision=64)
 ```
 

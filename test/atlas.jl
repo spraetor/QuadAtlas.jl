@@ -125,4 +125,47 @@ end
   @test_throws "not known for the domain prism" findRules(ATLAS, Prism(); symmetric=true)
   @test !isempty(findRules(ATLAS, Prism()))
 end
+
+# the same definition as in the documentation of `findRule`, but not optimized
+@testset "The best rule of a degree" begin
+  for Ω in (Triangle(), Quadrilateral(), Hexahedron(), Prism()), quality in (:PI, :any), symmetric in (:prefer, true, :any)
+    Ω == Prism() && symmetric === true && continue
+    all_rules = findRules(ATLAS, Ω; quality, symmetric)
+    highest = maximum(info.degree for info in all_rules)
+    for degree in 1:highest+1
+      info = findRule(ATLAS, Ω, degree; quality, symmetric)
+      degree > highest && (@test isnothing(info); continue)
+      possible = filter(other -> other.degree >= degree, all_rules)
+      if symmetric === :prefer && any(other -> other.degree == degree && other.symmetric === true, possible)
+        @test info.symmetric === true
+        filter!(other -> other.symmetric === true, possible)
+      elseif symmetric === :prefer
+        filter!(other -> other.symmetric === true || !any(r -> r.degree == other.degree && r.symmetric === true, possible), possible)
+      end
+      @test info in possible && info.npoints == minimum(other.npoints for other in possible)
+      @test info.degree == maximum(other.degree for other in possible if other.npoints == info.npoints)
+    end
+    @test selectRules(ATLAS, Ω; quality, symmetric) == [degree => findRule(ATLAS, Ω, degree; quality, symmetric) for degree in 1:highest]
+  end
+
+  # a symmetric rule of the degree is used even if it has more points, and a gap is filled depending on `symmetric`
+  points(args...; kwargs...) = (info = findRule(ATLAS, args...; kwargs...); (info.degree, info.npoints, info.symmetric))
+  @test points(Triangle(), 7; quality=:PI) == (7, 15, true) && points(Triangle(), 7; quality=:PI, symmetric=:any) == (7, 12, false)
+  @test points(Quadrilateral(), 10; quality=:PI) == (10, 22, false) && points(Quadrilateral(), 10; quality=:PI, symmetric=true) == (11, 28, true)
+  @test points(Hexahedron(), 4; quality=:PI) == (5, 14, true)
+  @test findRule(ATLAS, :triangle, 5; quality=:PI) == findRule(ATLAS, Triangle(), 5; quality=:PI)
+
+  # other orders
+  @test findRule(ATLAS, Hexahedron(), 4; by=:degree, symmetric=:any).degree == minimum(info.degree for info in findRules(ATLAS, Hexahedron()) if info.degree >= 4)
+  @test findRule(ATLAS, Triangle(), 5; by=:margin).margin == maximum(info.margin for info in findRules(ATLAS, Triangle(); symmetric=true) if info.degree >= 5)
+
+  rules = selectRules(ATLAS, Triangle(); degrees=(3, 5, 1000), quality=:PI)
+  @test first.(rules) == [3, 5] && rules isa Vector{Pair{Int,RuleInfo}}
+  @test isempty(selectRules(ATLAS, Triangle(); reference="nobody"))
+  @test isnothing(findRule(ATLAS, Triangle(), 5; max_points=1))
+  @test_throws "`degree` is not possible" findRule(ATLAS, Triangle(), 5; degree=3)
+  @test_throws "`degree` is not possible" selectRules(ATLAS, Triangle(); degree=3)
+  @test_throws "not known for the domain prism" findRule(ATLAS, Prism(), 3; symmetric=true)
+  @test_throws "domain" findRule(ATLAS, :any, 3)
+end
 end

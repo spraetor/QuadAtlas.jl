@@ -14,7 +14,7 @@
 # the numbering of the vertices);
 # at most the degree `HIGHEST_DEGREE`, to limit the size of the files;
 # fewest points per degree, ties broken by symmetry and then by the oldest original
-# publication (see `default_chooser`). Every rule is verified before and after the transformation;
+# publication (see `findRule`). Every selected rule is verified before and after the transformation;
 # rules that fail are skipped and listed in the summary printed at the end.
 using QuadAtlas
 using BibFormatter, BibInternal, BibParser, OteraEngine
@@ -24,8 +24,7 @@ const ROOT = joinpath(@__DIR__, "..")
 Base.include(@__MODULE__, joinpath(ROOT, "rules", "roots.jl"))
 const EXTERNAL = get(ENV, "QUADATLAS_EXTERNAL", "0") == "1"
 EXTERNAL && length(rule_roots()) < 2 && error("The rules in $EXTERNAL_RULES are missing")
-const RULES = EXTERNAL ? rule_roots() : first(rule_roots())
-const CREDITS = EXTERNAL ? credit_files() : credit_files()[1:1]
+const ATLAS = RuleAtlas((EXTERNAL ? rule_roots() : rule_roots()[1:1])...)
 # Output directory; `test/golden/check_generated.jl` redirects it to a temporary directory.
 const OUT = get(ENV, "QUADATLAS_GENERATED_DIR", EXTERNAL ? joinpath(EXTERNAL_RULES, "generated") : @__DIR__)
 
@@ -35,18 +34,14 @@ const SYMMETRIC_DOMAINS = (:triangle, :tetrahedron, :quadrilateral, :hexahedron)
 # Rules of higher degree are only in the database. The size of the files grows with the fourth power of the degree on the tetrahedron.
 const HIGHEST_DEGREE = Dict(:triangle => 50, :tetrahedron => 21)
 
-# The texts that must be included with the rules, from the source inventory
-const NOTICES = Dict{String,String}(source["key"] => source["notice"]
-  for source in QuadAtlas.load_file(joinpath(ROOT, "rules", "sources.yml")) if haskey(source, "notice"))
-
-function isDUNE_rule(qr)
-  domain = Symbol(domaintype(qr))
-  isPI(qr) || return false
-  return !(domain in SYMMETRIC_DOMAINS) || isFullySymmetric(qr) === true
+const DOMAINS = [Ω() for Ω in Base.uniontypes(QuadAtlas.AllDomains)]
+const SELECTION = mapreduce(vcat, DOMAINS) do domain
+  name = Symbol(domain)
+  selectRules(ATLAS, domain; quality=:PI, symmetric = name in SYMMETRIC_DOMAINS ? true : :any,
+    filter = info -> info.degree <= get(HIGHEST_DEGREE, name, typemax(Int)))
 end
 
-generate(joinpath(ROOT, "ext", "dune.templ.hh"), RULES, joinpath(OUT, "dune");
-  refOut = duneReferenceElement, filter = isDUNE_rule, precision = 64, credits = CREDITS, notices = NOTICES, highest_degree = HIGHEST_DEGREE)
+generate(joinpath(ROOT, "ext", "dune.templ.hh"), SELECTION, joinpath(OUT, "dune"); domains = DOMAINS,
+  refOut = duneReferenceElement, precision = 64)
 
-generate(joinpath(ROOT, "ext", "julia.templ.jl"), RULES, joinpath(OUT, "julia");
-  filter = isDUNE_rule, precision = 64, credits = CREDITS, notices = NOTICES, highest_degree = HIGHEST_DEGREE)
+generate(joinpath(ROOT, "ext", "julia.templ.jl"), SELECTION, joinpath(OUT, "julia"); domains = DOMAINS, precision = 64)

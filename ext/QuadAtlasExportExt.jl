@@ -11,8 +11,8 @@ import BibParser
 import BibInternal
 import BibFormatter
 
-import QuadAtlas: default_chooser, generate, generate_rule_overview
-using QuadAtlas: BROKEN_RULE_ACCURACY, RuleEntry, _credit_table, _default_credits, _entry_id, _first_publications, _is_broken
+import QuadAtlas: generate, generate_rule_overview
+using QuadAtlas: BROKEN_RULE_ACCURACY, _is_broken
 
 include("generate_common.jl")
 include("generate.jl")

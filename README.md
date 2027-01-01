@@ -65,7 +65,19 @@ record, rule = readRule(info)
 record, rule = readRule(atlas, "WV15/triangle/5-7")             # by identifier, the path of the file
 ```
 
-For each degree, the symmetric rules are first, then those with fewer points. The keyword `by` changes the order, for example `by=:npoints`. All
+`findRule` gives the rule with the fewest points for a degree, and `selectRules` one for each degree:
+
+```julia
+using QuadAtlas
+
+atlas = RuleAtlas()
+findRule(atlas, Triangle(), 12; quality=:PI)                                     # can have a higher degree
+selectRules(atlas, Triangle(); degrees=1:20, quality=:PI, symmetric=true)        # pairs degree => rule
+```
+
+Both prefer symmetric rules. With `symmetric=true`, all rules are symmetric, if necessary with a higher degree.
+
+In the result of `findRules`, the symmetric rules of each degree are first, then those with fewer points. The keyword `by` changes the order, for example `by=:npoints`. All
 qualities are included if no `quality` is given, only broken rules are not. `RuleAtlas(directory)` opens your own rule files.
 
 The properties are in the file `rules/index.tsv`. Update it after a change of the rule files or credits:
@@ -149,15 +161,15 @@ using OteraEngine
 
 root = pkgdir(QuadAtlas)
 template = joinpath(root, "ext", "dune.templ.hh")
-rules = joinpath(root, "rules", "compact", "ZCL09")
+rules = selectRules(RuleAtlas(), Triangle(); degrees=1:10, quality=:PI, symmetric=true)
 generate(template, rules, "dune"; refOut=duneReferenceElement, precision=64)
 ```
 
-This creates one output file per domain in `dune/` (e.g. `triangle.hh`, `tetrahedron.hh`).
+This creates one output file per domain of the rules in `dune/`, here `triangle.hh`. Combine the results of `selectRules` for several domains, or change them, before
+they are written.
 
-Rules with the status `broken` are skipped. Every other rule is verified (sum of weights and exactness for all polynomials up to the rule's
-degree, see `quadratureAccuracy(qr)`), and the selected rules are verified again after the
-transformation to the target reference element.
+Every rule is verified (sum of weights and exactness for all polynomials up to the rule's
+degree, see `quadratureAccuracy(qr)`), and again after the transformation to the target reference element.
 The rounded numbers of the output are verified as well. Their largest error is given by the keyword `tol`,
 by default `1e-8`. Choose it for the number type of your library and use enough digits (`precision`).
 Rules that fail are skipped and listed in a summary with the measured error. With `strict=true`, failures
@@ -170,10 +182,9 @@ The simplex headers for dune-geometry are generated from the whole database by
 `generated/generate.jl` with the following policy:
 
 ```julia
-generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
-  refOut = duneReferenceElement,
-  filter = isDUNE_rule,  # symmetric PI rules, see generated/generate.jl
-  precision = 64)
+using QuadAtlas
+
+rules = selectRules(RuleAtlas(), Triangle(); degrees=1:50, quality=:PI, symmetric=true)
 ```
 
 - Only rules with positive weights and all points strictly inside the element (quality `PI`)
@@ -182,17 +193,16 @@ generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
   boundary rule up to the rounding of the published data.
 - On simplices, squares and cubes the rules must be fully symmetric (`isFullySymmetric`: invariant under all
   symmetries of the element), so that the result of a quadrature does not depend on
-  the numbering of the vertices of an element. The property list in the generated comment says
-  `"symmetric"` or `"asymmetric"`.
+  the numbering of the vertices of an element. The comment of each generated rule has its properties.
 - The files contain rules up to degree 50 on the triangle and 21 on the tetrahedron (`HIGHEST_DEGREE`), to limit their size. The database
   has rules up to degree 84 and 40.
-- For each degree the rule with the fewest points is selected (see `default_chooser`).
+- For each degree the rule with the fewest points is selected (see `findRule`).
 - Among rules with the same number of points, a fully symmetric rule wins; then the
   oldest publication wins: the earliest
   year among the first publications in `rules/credits.yml`, falling back to the year of `reference`.
 - Remaining ties are broken by the file path, so the output is deterministic.
 - If a rule of higher degree needs at most as many points, it is used for the lower degree
-  as well (`prefer_higher_degree=true`), e.g. the 14-point degree-5 rule on the tetrahedron
+  as well, e.g. the 14-point degree-5 rule on the tetrahedron
   also serves degree 4. The generated `switch` falls through to that rule.
 
 ## Published and refined rules

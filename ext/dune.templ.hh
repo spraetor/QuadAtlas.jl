@@ -23,9 +23,6 @@ namespace Dune {
    * given in the comment above the rule. Please cite these publications.
    * For the terms by source, see the file LICENSE-DATA.md in
    * https://github.com/spraetor/QuadAtlas.jl
-  {%- for line in notices %}
-   *{% if !isempty(line) %} {{ line }}{% end %}
-  {%- end %}
    *************************************************************/
 
   /** \brief Quadrature rules for {{ domain }}
@@ -65,7 +62,7 @@ namespace Dune {
       {%- if !ismissing(rule) %}
       {%- let coordinates = rule["coordinates"], weights = rule["weights"] %}
       {%- let npoints = length(coordinates) %}
-        // dim = {{ dim }}, order = {{ rule["degree"] }}, npoints = {{ npoints }}, properties = {{ rule["properties"] }}
+        // {{ rule["comment"] }}
         {%- if isempty(rule["original"]) %}
         // Source: {{ rule["reference"] }}{% if !isnothing(rule["note"]) %}  [{{ rule["note"] }}]{% end %}
         {%- else %}
