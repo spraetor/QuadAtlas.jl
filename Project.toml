@@ -4,6 +4,7 @@ version = "0.2.0-dev"
 authors = ["Simon Praetorius <simon.praetorius@tu-dresden.de> and contributors"]
 
 [deps]
+CRC32c = "8bf52ea8-c179-5cab-976a-9e18b702a9bc"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
@@ -24,6 +25,7 @@ QuadAtlasNonlinearSolveExt = "NonlinearSolve"
 BibFormatter = "0.1.0"
 BibInternal = "0.3.7, 0.4"
 BibParser = "0.2.3, 0.3"
+CRC32c = "1"
 LinearAlgebra = "1"
 NonlinearSolve = "4.16.0"
 OteraEngine = "1.1.3"

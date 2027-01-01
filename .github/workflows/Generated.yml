@@ -25,6 +25,8 @@ on:
       - 'LICENSE-DATA.md'
       - 'rules/accept.jl'
       - 'rules/credits.yml'
+      - 'rules/index.jl'
+      - 'rules/index.tsv'
       - 'rules/roots.jl'
       - 'references.bib'
       - 'Project.toml'
@@ -48,6 +50,8 @@ on:
       - 'LICENSE-DATA.md'
       - 'rules/accept.jl'
       - 'rules/credits.yml'
+      - 'rules/index.jl'
+      - 'rules/index.tsv'
       - 'rules/roots.jl'
       - 'references.bib'
       - 'Project.toml'
@@ -105,6 +109,8 @@ jobs:
         run: julia --project=. --color=yes test/orbitdetection.jl
         env:
           QUADATLAS_LARGE_RULES: 1
+      - name: Check the index of the rules
+        run: julia --project=. --color=yes rules/index.jl --check
       - name: Check duplicates and credits
         run: julia --project=. --color=yes rules/duplicates.jl
       - name: Compare with the published numbers

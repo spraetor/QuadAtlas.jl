@@ -23,6 +23,7 @@ path = [
   "docs/src/**",
   "ext/julia.templ.jl",
   "references.bib",
+  "rules/index.tsv",
   "rules/schema/*.json",
   "test/golden/rules.tsv",
 ]
