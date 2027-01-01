@@ -47,7 +47,7 @@ The column *Orbits* contains the number of orbits of each kind, see
 | 7 | 15 | `9.5e-65` | PI | 5.1e-03 … 1.3e-01 | 1.5e-08 | 0.80 | yes | refined |  | 3 s21, 1 s111 |  | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat) |
 | 7 | 16 | `2.5e-64` | PB | 4.0e-03 … 1.8e-01 | 0 | 0.75 | yes | refined |  | 1 s3, 3 s21, 1 s111 |  | [LJ75](@cite) (refined from 16 digits, largest change 2.7e-16) |
 | 8 | 16 | `7.5e-64` | PI | 2.7e-02 … 1.4e-01 | 8.4e-03 | 0.94 | yes | refined |  | 1 s3, 3 s21, 1 s111 | [LJ75](@cite) | [WV15](@cite) (refined from 33 digits, largest change 1.4e-33) |
-| 8 | 16 | `7.5e-64` | PI | 2.7e-02 … 1.4e-01 | 8.4e-03 | 0.94 | yes | refined |  | 1 s3, 3 s21, 1 s111 | [LJ75](@cite) | [ZCL09](@cite) (refined from 33 digits, largest change 1.4e-33) |
+| 8 | 16 | `7.5e-64` | PI | 2.7e-02 … 1.4e-01 | 8.4e-03 | 0.94 | yes | refined |  | 1 s3, 3 s21, 1 s111 | [LJ75](@cite) | [ZCL09](@cite) (refined from 33 digits, largest change 4.9e-35) |
 | 8 | 16 | `7.8e-64` | PI | 2.7e-02 … 1.4e-01 | 8.4e-03 | 0.94 | yes | refined |  | 1 s3, 3 s21, 1 s111 |  | [LJ75](@cite) (refined from 16 digits, largest change 9.7e-16) |
 | 8 | 16 | `8.7e-64` | NI | -2.8e-01 … 2.2e-01 | 3.4e-02 | 0.94 | yes | refined |  | 1 s3, 3 s21, 1 s111 |  | [LJ75](@cite) (refined from 16 digits, largest change 7.6e-15) |
 | 8 | 21 | `4.8e-63` | NB | -2.8e-01 … 3.5e-01 | 0 | 0.71 | yes | refined |  | 5 s21, 1 s111 |  | [LJ75](@cite) (refined from 16 digits, largest change 3.3e-14) |
@@ -70,7 +70,7 @@ The column *Orbits* contains the number of orbits of each kind, see
 | 13 | 37 | `8.3e-64` | PI | 6.1e-03 … 6.8e-02 | 5.1e-03 | 0.95 | yes | refined |  | 1 s3, 4 s21, 4 s111 |  | [WV15](@cite) (refined from 33 digits, largest change 2.1e-33) |
 | 14 | 42 | `9.1e-64` | PI | 4.9e-03 … 5.2e-02 | 1.3e-03 | 0.95 | yes | refined |  | 6 s21, 4 s111 |  | [WV15](@cite) (refined from 33 digits, largest change 1.3e-33) |
 | 14 | 45 | `7.4e-65` | PI | 7.0e-04 … 5.2e-02 | 2.4e-03 | 0.89 | yes | refined |  | 5 s21, 5 s111 |  | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat) |
-| 14 | 46 | `1.4e-63` | PI | 1.7e-03 … 5.9e-02 | 7.1e-03 | 0.87 | yes | refined |  | 1 s3, 7 s21, 4 s111 |  | [ZCL09](@cite) (refined from 33 digits, largest change 4.9e-34) |
+| 14 | 46 | `1.2e-63` | PI | 1.7e-03 … 5.9e-02 | 7.1e-03 | 0.87 | yes | refined |  | 1 s3, 7 s21, 4 s111 |  | [ZCL09](@cite) (refined from 33 digits, largest change 4.8e-35) |
 | 15 | 49 | `6.3e-65` | PI | 3.0e-03 … 4.7e-02 | 9.1e-03 | 0.93 | yes | refined |  | 1 s3, 6 s21, 5 s111 |  | [WV15](@cite) (refined in 512-bit BigFloat) |
 | 15 | 54 | `6.8e-64` | PI | 3.6e-03 … 3.3e-02 | 5.1e-03 | 0.84 | yes | refined |  | 6 s21, 6 s111 |  | [WX03](@cite) (refined from 16 digits, largest change 5.9e-17) |
 | 16 | 55 | `3.9e-64` | PB | 3.1e-04 … 4.6e-02 | 0 | 0.93 | no | refined |  | 55 plain |  | [TWB05](@cite) (refined from 13 digits, largest change 4.6e-13) |
@@ -82,7 +82,7 @@ The column *Orbits* contains the number of orbits of each kind, see
 | 20 | 78 | `3.4e-65` | PI | 1.1e-03 … 3.2e-02 | 2.4e-03 | 0.99 | no | refined |  | 78 plain |  | [TWB05](@cite) (refined in 256-bit BigFloat) |
 | 20 | 79 | `7.4e-65` | PI | 1.6e-03 … 2.8e-02 | 4.9e-03 | 0.97 | yes | refined |  | 1 s3, 8 s21, 9 s111 |  | [WV15](@cite) (refined in 512-bit BigFloat) |
 | 20 | 85 | `5.8e-64` | PI | 1.7e-03 … 2.8e-02 | 1.5e-03 | 0.91 | yes | refined |  | 1 s3, 8 s21, 10 s111 |  | [WX03](@cite) (refined from 16 digits, largest change 5.4e-17) |
-| 20 | 88 | `5.3e-64` | PI | 1.3e-03 … 2.7e-02 | 2.7e-03 | 0.88 | yes | refined |  | 1 s3, 5 s21, 12 s111 |  | [ZCL09](@cite) (refined from 33 digits, largest change 5.1e-34) |
+| 20 | 88 | `9.3e-64` | PI | 1.3e-03 … 2.7e-02 | 2.7e-03 | 0.88 | yes | refined |  | 1 s3, 5 s21, 12 s111 |  | [ZCL09](@cite) (refined from 33 digits, largest change 5.2e-35) |
 | 21 | 91 | `5.4e-65` | PI | 3.4e-04 … 2.8e-02 | 3.6e-03 | 0.93 | yes | refined |  | 1 s3, 6 s21, 12 s111 |  | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat) |
 | 23 | 105 | `4.4e-65` | PI | 3.2e-04 … 2.0e-02 | 8.5e-04 | 0.95 | no | refined |  | 105 plain |  | [TWB05](@cite) (refined in 256-bit BigFloat) |
 | 25 | 120 | `5.8e-65` | PB | 7.4e-04 … 1.9e-02 | 0 | 0.97 | no | refined |  | 120 plain |  | [TWB05](@cite) (refined in 256-bit BigFloat) |
