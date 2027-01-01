@@ -1,0 +1,330 @@
+schema: 2
+source:
+  reference: 'TWB05'
+domain: 'triangle'
+degree: 23
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.2e-12'
+digits: 16
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'plain'
+    parameters: ['8.7809303836e-03', '9.903676436772e-01']
+    weight: '3.2191491305e-04'
+  - kind: 'plain'
+    parameters: ['9.90367531422e-01', '8.7809216232e-03']
+    weight: '3.219206538e-04'
+  - kind: 'plain'
+    parameters: ['2.702927645e-03', '3.35914404439e-02']
+    weight: '5.067367855e-04'
+  - kind: 'plain'
+    parameters: ['3.35909214524e-02', '2.702894671e-03']
+    weight: '5.067376288e-04'
+  - kind: 'plain'
+    parameters: ['9.1675068606e-03', '9.1676353051e-03']
+    weight: '9.8399649675e-04'
+  - kind: 'plain'
+    parameters: ['9.675568182558e-01', '8.4737176656e-03']
+    weight: '1.6733656892e-03'
+  - kind: 'plain'
+    parameters: ['8.4737200688e-03', '9.675569435345e-01']
+    weight: '1.6733669604e-03'
+  - kind: 'plain'
+    parameters: ['7.8781948792e-03', '6.76784943862e-02']
+    weight: '2.14366616875e-03'
+  - kind: 'plain'
+    parameters: ['6.767854777e-02', '7.8781659291e-03']
+    weight: '2.14367299425e-03'
+  - kind: 'plain'
+    parameters: ['9.470266955047e-01', '4.42974541187e-02']
+    weight: '2.1501900686e-03'
+  - kind: 'plain'
+    parameters: ['4.4297475568e-02', '9.470266676487e-01']
+    weight: '2.1501924549e-03'
+  - kind: 'plain'
+    parameters: ['9.144243214882e-01', '8.1735455132e-03']
+    weight: '2.84673146025e-03'
+  - kind: 'plain'
+    parameters: ['8.1735424459e-03', '9.144244234031e-01']
+    weight: '2.8467320067e-03'
+  - kind: 'plain'
+    parameters: ['2.497452292741e-01', '3.83323243472e-01']
+    weight: '3.08219340075e-03'
+  - kind: 'plain'
+    parameters: ['3.833232646055e-01', '2.497451268005e-01']
+    weight: '3.0822378209e-03'
+  - kind: 'plain'
+    parameters: ['8.876850353557e-01', '1.035328809446e-01']
+    weight: '3.10072567955e-03'
+  - kind: 'plain'
+    parameters: ['1.035329228297e-01', '8.87684993184e-01']
+    weight: '3.1007265976e-03'
+  - kind: 'plain'
+    parameters: ['7.7255923618e-03', '1.403190991974e-01']
+    weight: '3.4818165147e-03'
+  - kind: 'plain'
+    parameters: ['1.403192425107e-01', '7.7255934624e-03']
+    weight: '3.4818165921e-03'
+  - kind: 'plain'
+    parameters: ['8.104591009652e-01', '1.809642523926e-01']
+    weight: '3.753312886e-03'
+  - kind: 'plain'
+    parameters: ['1.809643003717e-01', '8.104590515334e-01']
+    weight: '3.75331322825e-03'
+  - kind: 'plain'
+    parameters: ['8.330767948684e-01', '8.3010939677e-03']
+    weight: '3.95373841695e-03'
+  - kind: 'plain'
+    parameters: ['8.3010907126e-03', '8.330768545392e-01']
+    weight: '3.95373862425e-03'
+  - kind: 'plain'
+    parameters: ['3.48407706147e-02', '3.48406969482e-02']
+    weight: '4.01766723115e-03'
+  - kind: 'plain'
+    parameters: ['2.740287679608e-01', '7.173981847948e-01']
+    weight: '4.3981720537e-03'
+  - kind: 'plain'
+    parameters: ['7.173982224778e-01', '2.740287304386e-01']
+    weight: '4.3981724056e-03'
+  - kind: 'plain'
+    parameters: ['2.394976858234e-01', '8.1859182262e-03']
+    weight: '4.5652097858e-03'
+  - kind: 'plain'
+    parameters: ['8.1859185845e-03', '2.394975566677e-01']
+    weight: '4.56521068055e-03'
+  - kind: 'plain'
+    parameters: ['6.8836152075e-03', '4.843740892687e-01']
+    weight: '4.64108743755e-03'
+  - kind: 'plain'
+    parameters: ['4.843741485699e-01', '6.8836232949e-03']
+    weight: '4.6410907831e-03'
+  - kind: 'plain'
+    parameters: ['4.960767772741e-01', '4.960767529507e-01']
+    weight: '4.7249903089e-03'
+  - kind: 'plain'
+    parameters: ['6.112936776245e-01', '3.804323691239e-01']
+    weight: '4.7313734242e-03'
+  - kind: 'plain'
+    parameters: ['3.804323980345e-01', '6.112936466533e-01']
+    weight: '4.7313742647e-03'
+  - kind: 'plain'
+    parameters: ['7.303890713524e-01', '8.3987179701e-03']
+    weight: '4.77778861425e-03'
+  - kind: 'plain'
+    parameters: ['8.3987168639e-03', '7.303890895407e-01']
+    weight: '4.77778964215e-03'
+  - kind: 'plain'
+    parameters: ['6.128525675612e-01', '7.5475979695e-03']
+    weight: '4.8069421244e-03'
+  - kind: 'plain'
+    parameters: ['7.5475961037e-03', '6.128525484582e-01']
+    weight: '4.8069423413e-03'
+  - kind: 'plain'
+    parameters: ['7.9525316513e-03', '3.559773826721e-01']
+    weight: '4.9995762106e-03'
+  - kind: 'plain'
+    parameters: ['3.55977487046e-01', '7.9525358502e-03']
+    weight: '4.9995775925e-03'
+  - kind: 'plain'
+    parameters: ['9.110236977966e-01', '4.37233665345e-02']
+    weight: '5.01506596385e-03'
+  - kind: 'plain'
+    parameters: ['4.37233605166e-02', '9.110236807446e-01']
+    weight: '5.0150673318e-03'
+  - kind: 'plain'
+    parameters: ['3.88480061835e-02', '9.67030908282e-02']
+    weight: '6.24683380925e-03'
+  - kind: 'plain'
+    parameters: ['9.67032117936e-02', '3.88479942386e-02']
+    weight: '6.24683630625e-03'
+  - kind: 'plain'
+    parameters: ['8.73226911312e-02', '8.73226620391e-02']
+    weight: '7.00986545685e-03'
+  - kind: 'plain'
+    parameters: ['4.21445202084e-02', '8.485617789108e-01']
+    weight: '7.1668108448e-03'
+  - kind: 'plain'
+    parameters: ['8.485617974961e-01', '4.21445420915e-02']
+    weight: '7.16681360625e-03'
+  - kind: 'plain'
+    parameters: ['8.477921333864e-01', '1.067435942472e-01']
+    weight: '7.680207137e-03'
+  - kind: 'plain'
+    parameters: ['1.067435889398e-01', '8.477921328146e-01']
+    weight: '7.68020917125e-03'
+  - kind: 'plain'
+    parameters: ['1.833966521991e-01', '4.16340521608e-02']
+    weight: '9.2261912807e-03'
+  - kind: 'plain'
+    parameters: ['4.16340541167e-02', '1.83396519693e-01']
+    weight: '9.2261931573e-03'
+  - kind: 'plain'
+    parameters: ['7.61163225156e-01', '1.941599202852e-01']
+    weight: '9.79169917865e-03'
+  - kind: 'plain'
+    parameters: ['1.941599254144e-01', '7.611632153938e-01']
+    weight: '9.7917009997e-03'
+  - kind: 'plain'
+    parameters: ['7.579378747173e-01', '4.39826608586e-02']
+    weight: '9.8816375671e-03'
+  - kind: 'plain'
+    parameters: ['4.39826512395e-02', '7.579378242308e-01']
+    weight: '9.88163833385e-03'
+  - kind: 'plain'
+    parameters: ['3.69760535918e-02', '5.363186076436e-01']
+    weight: '9.94031955095e-03'
+  - kind: 'plain'
+    parameters: ['5.363187134342e-01', '3.69760780935e-02']
+    weight: '9.9403242888e-03'
+  - kind: 'plain'
+    parameters: ['1.001256948921e-01', '7.912267093545e-01']
+    weight: '1.03590919242e-02'
+  - kind: 'plain'
+    parameters: ['7.912266693524e-01', '1.001257554673e-01']
+    weight: '1.035909674465e-02'
+  - kind: 'plain'
+    parameters: ['3.79866714177e-02', '4.157413128558e-01']
+    weight: '1.0447153572e-02'
+  - kind: 'plain'
+    parameters: ['4.157414028965e-01', '3.79867061535e-02']
+    weight: '1.04471625978e-02'
+  - kind: 'plain'
+    parameters: ['6.507106491463e-01', '4.20141226713e-02']
+    weight: '1.074322869425e-02'
+  - kind: 'plain'
+    parameters: ['4.20141133438e-02', '6.507105645084e-01']
+    weight: '1.074322930035e-02'
+  - kind: 'plain'
+    parameters: ['4.25548444254e-02', '2.920626023484e-01']
+    weight: '1.11109066518e-02'
+  - kind: 'plain'
+    parameters: ['2.92062710724e-01', '4.25548546753e-02']
+    weight: '1.111090801015e-02'
+  - kind: 'plain'
+    parameters: ['5.38972953818e-01', '4.193031469005e-01']
+    weight: '1.116726527275e-02'
+  - kind: 'plain'
+    parameters: ['4.193031828489e-01', '5.38972909361e-01']
+    weight: '1.116726893695e-02'
+  - kind: 'plain'
+    parameters: ['6.5494720097e-01', '3.007352636162e-01']
+    weight: '1.12379462473e-02'
+  - kind: 'plain'
+    parameters: ['3.007352790917e-01', '6.549471812731e-01']
+    weight: '1.1237949022e-02'
+  - kind: 'plain'
+    parameters: ['3.752400771585e-01', '3.453980130752e-01']
+    weight: '1.148506979225e-02'
+  - kind: 'plain'
+    parameters: ['3.453980282786e-01', '3.752400695673e-01']
+    weight: '1.14851697219e-02'
+  - kind: 'plain'
+    parameters: ['9.94532168761e-02', '1.598308695187e-01']
+    weight: '1.16399188051e-02'
+  - kind: 'plain'
+    parameters: ['1.598309359585e-01', '9.94531960132e-02']
+    weight: '1.16399213753e-02'
+  - kind: 'plain'
+    parameters: ['1.797326661667e-01', '7.124585430924e-01']
+    weight: '1.347415998235e-02'
+  - kind: 'plain'
+    parameters: ['7.124584461943e-01', '1.79732772224e-01']
+    weight: '1.347416535535e-02'
+  - kind: 'plain'
+    parameters: ['1.066065678636e-01', '7.001701784175e-01']
+    weight: '1.40219379005e-02'
+  - kind: 'plain'
+    parameters: ['7.001701904096e-01', '1.066065855677e-01']
+    weight: '1.402193823035e-02'
+  - kind: 'plain'
+    parameters: ['9.93303629801e-02', '6.065647984796e-01']
+    weight: '1.43763135086e-02'
+  - kind: 'plain'
+    parameters: ['6.065648052521e-01', '9.93303896769e-02']
+    weight: '1.437631936355e-02'
+  - kind: 'plain'
+    parameters: ['1.023223542704e-01', '2.533381579528e-01']
+    weight: '1.494904145315e-02'
+  - kind: 'plain'
+    parameters: ['2.533382324938e-01', '1.023223826189e-01']
+    weight: '1.494904613795e-02'
+  - kind: 'plain'
+    parameters: ['6.166226715217e-01', '2.769502060575e-01']
+    weight: '1.54502179258e-02'
+  - kind: 'plain'
+    parameters: ['2.769500693109e-01', '6.166227900624e-01']
+    weight: '1.54502192978e-02'
+  - kind: 'plain'
+    parameters: ['9.04184571873e-02', '4.981522637001e-01']
+    weight: '1.57015508544e-02'
+  - kind: 'plain'
+    parameters: ['4.981522767248e-01', '9.04185045149e-02']
+    weight: '1.570155369775e-02'
+  - kind: 'plain'
+    parameters: ['9.28231860168e-02', '3.738418516908e-01']
+    weight: '1.59595776512e-02'
+  - kind: 'plain'
+    parameters: ['3.738418699229e-01', '9.2823258479e-02']
+    weight: '1.59595834189e-02'
+  - kind: 'plain'
+    parameters: ['2.521678840407e-01', '2.521680925697e-01']
+    weight: '1.60714962031e-02'
+  - kind: 'plain'
+    parameters: ['5.087500218708e-01', '3.90558054433e-01']
+    weight: '1.65197800694e-02'
+  - kind: 'plain'
+    parameters: ['3.905579116731e-01', '5.087501437661e-01']
+    weight: '1.651978159145e-02'
+  - kind: 'plain'
+    parameters: ['1.706141469096e-01', '5.266738039554e-01']
+    weight: '1.780845477945e-02'
+  - kind: 'plain'
+    parameters: ['5.266737761312e-01', '1.706142257537e-01']
+    weight: '1.78084638027e-02'
+  - kind: 'plain'
+    parameters: ['3.487581527629e-01', '2.588055084886e-01']
+    weight: '1.82870594999e-02'
+  - kind: 'plain'
+    parameters: ['2.588053596017e-01', '3.487583491703e-01']
+    weight: '1.82870757602e-02'
+  - kind: 'plain'
+    parameters: ['1.696614558053e-01', '3.013522183964e-01']
+    weight: '1.82988823495e-02'
+  - kind: 'plain'
+    parameters: ['3.013521806875e-01', '1.696615963219e-01']
+    weight: '1.829890269445e-02'
+  - kind: 'plain'
+    parameters: ['2.580202409759e-01', '4.584741774478e-01']
+    weight: '1.84972840057e-02'
+  - kind: 'plain'
+    parameters: ['4.584740860198e-01', '2.580203819011e-01']
+    weight: '1.849728875295e-02'
+  - kind: 'plain'
+    parameters: ['1.848898683498e-01', '1.848898704551e-01']
+    weight: '1.870268118935e-02'
+  - kind: 'plain'
+    parameters: ['6.130740338465e-01', '1.921611994069e-01']
+    weight: '1.877751291585e-02'
+  - kind: 'plain'
+    parameters: ['1.921611750994e-01', '6.130740398389e-01']
+    weight: '1.87775156265e-02'
+  - kind: 'plain'
+    parameters: ['4.180541160599e-01', '1.650613336416e-01']
+    weight: '1.94443846743e-02'
+  - kind: 'plain'
+    parameters: ['1.650612642036e-01', '4.180541199244e-01']
+    weight: '1.94443854171e-02'
+  - kind: 'plain'
+    parameters: ['5.159205739625e-01', '2.982719005229e-01']
+    weight: '1.96352821774e-02'
+  - kind: 'plain'
+    parameters: ['2.98271893575e-01', '5.159205534362e-01']
+    weight: '1.963529012585e-02'
+  - kind: 'plain'
+    parameters: ['4.09889460234e-01', '4.098894317792e-01']
+    weight: '1.993834399155e-02'

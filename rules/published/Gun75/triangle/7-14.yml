@@ -1,0 +1,43 @@
+schema: 2
+source:
+  reference: 'Gun75'
+  locator: 'Section 4, p. 315'
+domain: 'triangle'
+degree: 7
+status: 'published'
+quality: 'NO'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '3.1e-11'
+digits: 13
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'm23'
+    parameters: ['6.469480953314e-01', '2.90343325778e-01']
+    weight: '9.39725081828e-02'
+  - kind: 'm23'
+    parameters: ['3.363548262355e-01', '6.23760718495e-01']
+    weight: '6.93714070436e-02'
+  - kind: 'm23'
+    parameters: ['6.85531980856e-02', '8.65863389281e-01']
+    weight: '5.68708860376e-02'
+  - kind: 'm23'
+    parameters: ['2.25297908238e-01', '5.40734125182e-01']
+    weight: '1.400543787454e-01'
+  - kind: 'm23'
+    parameters: ['1.8318507794e-02', '6.37988448494e-01']
+    weight: '6.01740809442e-02'
+  - kind: 'plain'
+    parameters: ['-2.15601922542e-01', '6.07800961271e-01']
+    weight: '-2.82998620928e-03'
+  - kind: 'plain'
+    parameters: ['4.48572012116e-01', '2.75713993942e-01']
+    weight: '1.189197815964e-01'
+  - kind: 'plain'
+    parameters: ['8.855917675942e-01', '5.72041162029e-02']
+    weight: '4.29634934452e-02'
+  - kind: 'plain'
+    parameters: ['-6.04469148108e-01', '8.02234574054e-01']
+    weight: '6.01892601214e-05'

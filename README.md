@@ -169,6 +169,23 @@ generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
   as well (`prefer_higher_degree=true`), e.g. the 14-point degree-5 rule on the tetrahedron
   also serves degree 4. The generated `switch` falls through to that rule.
 
+## Published and refined rules
+The rules in `rules/compact` are refined to 64 digits where this is possible. The directory `rules/published` contains the same rules with
+the numbers of their sources, in the same format and with the same file names. Use them to compare, or to repeat the refinement:
+
+```julia
+using QuadAtlas
+
+root = pkgdir(QuadAtlas)
+name = joinpath("TWB05", "triangle", "7-15.yml")
+_, published = readRule(BigFloat, joinpath(root, "rules", "published", name))
+_, refined = readRule(BigFloat, joinpath(root, "rules", "compact", name))
+quadratureAccuracy(expand(published))                                     # 6e-13
+maximum(abs, orbitParameters(published) - orbitParameters(refined))       # 5e-14
+```
+
+The script `rules/compare_published.jl` checks that all rules are still those of their sources.
+
 ## Attribution of rules
 Each rule file names the publication its coefficients are taken from (`reference`).
 Many rules were first published in older papers and later repeated, often with more

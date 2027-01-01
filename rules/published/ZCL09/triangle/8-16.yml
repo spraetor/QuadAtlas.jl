@@ -1,0 +1,30 @@
+schema: 2
+source:
+  reference: 'ZCL09'
+  locator: 'Section 4.1'
+domain: 'triangle'
+degree: 8
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '8.7e-33'
+digits: 33
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '1.44315607677787168251091110489065e-01'
+  - kind: 's21'
+    parameters: ['1.70569307751760206622293501491465e-01']
+    weight: '1.03217370534718250281791550292129e-01'
+  - kind: 's21'
+    parameters: ['5.05472283170309754584235505965989e-02']
+    weight: '3.24584976231980803109259283417806e-02'
+  - kind: 's21'
+    parameters: ['4.59292588292723156028815514494169e-01']
+    weight: '9.50916342672846247938961043885843e-02'
+  - kind: 's111'
+    parameters: ['2.63112829634638113421785786284644e-01', '8.3947774099576053372138345392944e-03']
+    weight: '2.72303141744349942648446900739089e-02'

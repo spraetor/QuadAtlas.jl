@@ -1,0 +1,55 @@
+schema: 2
+source:
+  reference: 'XG10'
+  locator: 'Table 5'
+domain: 'hexahedron'
+degree: 5
+status: 'broken'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '4.6e-01'
+note: 'misprint in the source: the weight of the points (0.8786..., -0.0478..., 0.7016...) and its negative is printed as 1.3916991226476483 for the volume 8, correct is 0.4920399434977597'
+digits: 18
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'zero3'
+    weight: '2.10526315789473675e-01'
+  - kind: 'plain'
+    parameters: ['8.15416217922541e-01', '7.011590353030981e-01', '-3.318720618376825e-01']
+    weight: '6.97596163107048e-02'
+  - kind: 'plain'
+    parameters: ['-8.15416217922541e-01', '-7.011590353030981e-01', '3.318720618376825e-01']
+    weight: '6.97596163107048e-02'
+  - kind: 'plain'
+    parameters: ['3.354972826749644e-01', '8.137174023181656e-01', '7.014073204272666e-01']
+    weight: '6.9943484885206525e-02'
+  - kind: 'plain'
+    parameters: ['-3.354972826749644e-01', '-8.137174023181656e-01', '-7.014073204272666e-01']
+    weight: '6.9943484885206525e-02'
+  - kind: 'plain'
+    parameters: ['-7.204688849769894e-01', '3.858783453882358e-01', '7.737500597784259e-01']
+    weight: '7.29100110276965e-02'
+  - kind: 'plain'
+    parameters: ['7.204688849769894e-01', '-3.858783453882358e-01', '-7.737500597784259e-01']
+    weight: '7.29100110276965e-02'
+  - kind: 'plain'
+    parameters: ['8.786392187683029e-01', '-4.78015313848859e-02', '7.016942379029152e-01']
+    weight: '1.73962390330956037e-01'
+  - kind: 'plain'
+    parameters: ['-8.786392187683029e-01', '4.78015313848859e-02', '-7.016942379029152e-01']
+    weight: '1.73962390330956037e-01'
+  - kind: 'plain'
+    parameters: ['6.649493200879981e-01', '-8.971504092175344e-01', '1.401078571029694e-01']
+    weight: '6.12362299434248875e-02'
+  - kind: 'plain'
+    parameters: ['-6.649493200879981e-01', '8.971504092175344e-01', '-1.401078571029694e-01']
+    weight: '6.12362299434248875e-02'
+  - kind: 'plain'
+    parameters: ['-1.03664220183517e-02', '-6.588164031477778e-01', '9.124254221056255e-01']
+    weight: '5.93825070010104875e-02'
+  - kind: 'plain'
+    parameters: ['1.03664220183518e-02', '6.588164031477778e-01', '-9.124254221056255e-01']
+    weight: '5.93825070010104875e-02'

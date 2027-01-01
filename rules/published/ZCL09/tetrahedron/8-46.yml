@@ -1,0 +1,37 @@
+schema: 2
+source:
+  reference: 'ZCL09'
+  locator: 'Section 4.2'
+domain: 'tetrahedron'
+degree: 8
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.2e-32'
+digits: 33
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's31'
+    parameters: ['3.96754230703899012650713295393895e-02']
+    weight: '6.397147779902321321451420335173e-03'
+  - kind: 's31'
+    parameters: ['3.14487800698096313784160562697148e-01']
+    weight: '4.01904480209661724881611584798178e-02'
+  - kind: 's31'
+    parameters: ['1.019866930627033e-01']
+    weight: '2.43079755047703211748691087719226e-02'
+  - kind: 's31'
+    parameters: ['1.84203696949191512275946417348909e-01']
+    weight: '5.48588924136974404669241239903914e-02'
+  - kind: 's22'
+    parameters: ['6.34362877545398924051412387018983e-02']
+    weight: '3.57196122340991824649509689966176e-02'
+  - kind: 's211'
+    parameters: ['2.16901620677280048026624826249302e-02', '7.19931922039465935889434953352735e-01']
+    weight: '7.1831906978525394094511052198038e-03'
+  - kind: 's211'
+    parameters: ['2.04480080636795714241335574872745e-01', '5.8057719012880922417539817139062e-01']
+    weight: '1.63721819453191175409381397561191e-02'

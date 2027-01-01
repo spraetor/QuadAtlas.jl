@@ -1,0 +1,71 @@
+schema: 2
+source:
+  reference: 'TWB05'
+domain: 'triangle'
+degree: 21
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.1e-12'
+digits: 16
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '2.755999901735e-02'
+  - kind: 's21'
+    parameters: ['3.5524391922e-03']
+    weight: '3.3522182195e-04'
+  - kind: 's21'
+    parameters: ['4.6639743215e-02']
+    weight: '3.27177164435e-03'
+  - kind: 's21'
+    parameters: ['3.864215551955e-01']
+    weight: '1.176304901355e-02'
+  - kind: 's21'
+    parameters: ['4.3765799038485e-01']
+    weight: '2.34576234312e-02'
+  - kind: 's21'
+    parameters: ['9.549353103355e-02']
+    weight: '1.177857330755e-02'
+  - kind: 's21'
+    parameters: ['2.0093771283185e-01']
+    weight: '2.205694663685e-02'
+  - kind: 's111'
+    parameters: ['8.7898929093e-03', '3.58552797177e-02']
+    weight: '2.2736304037e-03'
+  - kind: 's111'
+    parameters: ['5.2405375935e-03', '1.082329745018e-01']
+    weight: '2.603879266e-03'
+  - kind: 's111'
+    parameters: ['8.2759241284e-03', '2.075720456946e-01']
+    weight: '4.63689207665e-03'
+  - kind: 's111'
+    parameters: ['3.14836947701e-02', '8.58119489725e-02']
+    weight: '4.79688913115e-03'
+  - kind: 's111'
+    parameters: ['9.5150760625e-03', '3.21607100555e-01']
+    weight: '5.71239045835e-03'
+  - kind: 's111'
+    parameters: ['9.9859785681e-03', '4.379999543113e-01']
+    weight: '5.8608482087e-03'
+  - kind: 's111'
+    parameters: ['4.05093994119e-02', '1.619974933734e-01']
+    weight: '9.4098577616e-03'
+  - kind: 's111'
+    parameters: ['4.79840480721e-02', '2.745425238718e-01']
+    weight: '1.34123103715e-02'
+  - kind: 's111'
+    parameters: ['5.16677930989e-02', '4.053472446667e-01']
+    weight: '1.571448883895e-02'
+  - kind: 's111'
+    parameters: ['1.068148267588e-01', '1.87773861554e-01']
+    weight: '1.685980960795e-02'
+  - kind: 's111'
+    parameters: ['1.195059712009e-01', '3.057122990643e-01']
+    weight: '2.138726471065e-02'
+  - kind: 's111'
+    parameters: ['2.160775200005e-01', '3.121360256673e-01']
+    weight: '2.30734797342e-02'

@@ -1,6 +1,6 @@
 # License information for files without their own SPDX header, see https://reuse.software.
 #
-# Every source in `rules/compact` has its own entry and there is deliberately no entry for
+# Every source in `rules/compact` and `rules/published` has its own entry and there is deliberately no entry for
 # the whole directory: `reuse lint` fails if a new source is added without stating its
 # terms. See LICENSE-DATA.md for the meaning of the entries.
 version = 1
@@ -49,6 +49,15 @@ path = [
   "rules/compact/WX03/**",
   "rules/compact/XG10/**",
   "rules/compact/ZCL09/**",
+  "rules/published/Gat88/**",
+  "rules/published/Gun75/**",
+  "rules/published/Hil77/**",
+  "rules/published/LJ75/**",
+  "rules/published/TWB05/**",
+  "rules/published/Tay08/**",
+  "rules/published/WX03/**",
+  "rules/published/XG10/**",
+  "rules/published/ZCL09/**",
 ]
 SPDX-FileCopyrightText = "2025 Simon Praetorius and contributors"
 SPDX-License-Identifier = "LicenseRef-DataTermsPending"
@@ -58,6 +67,7 @@ SPDX-License-Identifier = "LicenseRef-DataTermsPending"
 [[annotations]]
 path = [
   "rules/compact/WV15/**",
+  "rules/published/WV15/**",
   "test/data/v1/WV15_*.yml",
   "test/data/v1-expanded/WV15_*.yml",
 ]

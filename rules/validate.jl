@@ -5,7 +5,7 @@
 #
 #   julia --project=rules rules/validate.jl [--no-verify] [files or directories]
 #
-# Without arguments, all files in rules/compact and, if available, rules/external are checked. With --no-verify, the quality and the
+# Without arguments, all files in rules/compact, rules/published and, if available, rules/external are checked. With --no-verify, the quality and the
 # accuracy are not computed. The exit code is 1 if there are problems.
 
 using QuadAtlas
@@ -23,7 +23,7 @@ end
 function main(args)
   verify = !("--no-verify" in args)
   paths = filter(!=("--no-verify"), args)
-  files = rule_files(isempty(paths) ? rule_roots() : paths)
+  files = rule_files(isempty(paths) ? [rule_roots(); PUBLISHED_RULES] : paths)
   failed = 0
   for file in files
     errors = validateRule(file; verify)

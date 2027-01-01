@@ -27,7 +27,7 @@ The column *Orbits* contains the number of orbits of each kind, see
 | ---: | ---: | ---: | :---: | :---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- |
 | 1 | 1 | `0` | PI | 1.0e+00 … 1.0e+00 | 1.0e+00 | 1.00 | yes |  | 1 zero3 | [WV15](@cite) | [WV15](@cite) (published) |
 | 3 | 6 | `2.0e-64` | PB | 1.7e-01 … 1.7e-01 | 0 | 0.83 | yes |  | 1 symm_r00 | [WV15](@cite) | [WV15](@cite) (refined from 33 digits, largest change 4.2e-34) |
-| 5 | 13 | `2.0e-01` | PI | 4.4e-02 … 1.7e-01 | 8.8e-02 | 1.08 | no |  | 1 zero3, 12 plain | [XG10](@cite) | [XG10](@cite) (broken, the published points do not give a rule of degree 5; the published weights do not sum up to the volume and are replaced by computed ones) |
+| 5 | 13 | `1.5e-64` | PI | 5.9e-02 … 2.1e-01 | 8.8e-02 | 1.08 | no |  | 1 zero3, 12 plain | [XG10](@cite) | [XG10](@cite) (corrected, misprint in the source: the weight of the points (0.8786..., -0.0478..., 0.7016...) and its negative is printed as 1.3916991226476483 for the volume 8, correct is 0.4920399434977597; refined from 16 digits, largest change 8.8e-17) |
 | 5 | 14 | `2.4e-64` | PI | 4.2e-02 … 1.1e-01 | 2.0e-01 | 1.00 | yes |  | 1 symm_r00, 1 symm_rrr | [WV15](@cite) | [WV15](@cite) (refined from 33 digits, largest change 4.3e-34) |
 | 7 | 34 | `1.5e-64` | PI | 1.9e-02 … 5.7e-02 | 1.2e-02 | 0.88 | yes |  | 1 symm_r00, 2 symm_rrr, 1 symm_rr0 | [WV15](@cite) | [WV15](@cite) (refined from 33 digits, largest change 5.4e-34) |
 | 9 | 58 | `2.3e-64` | PI | 6.3e-03 … 5.4e-02 | 6.1e-02 | 0.95 | yes |  | 1 symm_r00, 2 symm_rrr, 1 symm_rr0, 1 symm_rrs | [WV15](@cite) | [WV15](@cite) (refined from 33 digits, largest change 3.6e-34) |

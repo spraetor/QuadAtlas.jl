@@ -14,6 +14,7 @@ using Test
     include("diagnostics.jl")
     include("domain.jl")
     include("duplicates.jl")
+    include("published.jl")
     include("frames.jl")
     include("geometry.jl")
     include("golden.jl")

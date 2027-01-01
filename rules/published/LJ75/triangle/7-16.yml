@@ -1,0 +1,30 @@
+schema: 2
+source:
+  reference: 'LJ75'
+  locator: 'Table 4, rule 72'
+domain: 'triangle'
+degree: 7
+status: 'published'
+quality: 'PB'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.5e-15'
+digits: 16
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '1.763126156005252e-01'
+  - kind: 's21'
+    parameters: ['0']
+    weight: '4.036338442561033e-03'
+  - kind: 's21'
+    parameters: ['1.549360602237604e-01']
+    weight: '1.166520585899031e-01'
+  - kind: 's21'
+    parameters: ['4.69150746143812e-01']
+    weight: '1.06503991814174e-01'
+  - kind: 's111'
+    parameters: ['0', '8.392991722729236e-01']
+    weight: '2.368503630992672e-02'

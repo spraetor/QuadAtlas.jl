@@ -1,0 +1,30 @@
+schema: 2
+source:
+  reference: 'LJ75'
+  locator: 'Table 4, rule 81'
+domain: 'triangle'
+degree: 8
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.2e-14'
+digits: 16
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '1.443156076777862e-01'
+  - kind: 's21'
+    parameters: ['4.592925882927229e-01']
+    weight: '9.509163426728497e-02'
+  - kind: 's21'
+    parameters: ['5.054722831703103e-02']
+    weight: '3.245849762319813e-02'
+  - kind: 's21'
+    parameters: ['1.705693077517601e-01']
+    weight: '1.032173705347184e-01'
+  - kind: 's111'
+    parameters: ['8.394777409957211e-03', '7.284923929554041e-01']
+    weight: '2.723031417443487e-02'
