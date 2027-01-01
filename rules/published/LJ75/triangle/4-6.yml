@@ -1,0 +1,22 @@
+schema: 2
+source:
+  reference: 'LJ75'
+  locator: 'Table 4, rule 41'
+domain: 'triangle'
+degree: 4
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '3.7e-16'
+digits: 16
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's21'
+    parameters: ['9.157621350977073e-02']
+    weight: '1.099517436553218e-01'
+  - kind: 's21'
+    parameters: ['4.459484909159649e-01']
+    weight: '2.233815896780115e-01'

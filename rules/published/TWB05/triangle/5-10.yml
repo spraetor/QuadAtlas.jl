@@ -1,0 +1,45 @@
+schema: 2
+source:
+  reference: 'TWB05'
+domain: 'triangle'
+degree: 5
+status: 'published'
+quality: 'PB'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '2.8e-13'
+digits: 16
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'plain'
+    parameters: ['0', '1e+00']
+    weight: '1.31356049752e-02'
+  - kind: 'plain'
+    parameters: ['1e+00', '0']
+    weight: '1.31358306034e-02'
+  - kind: 'plain'
+    parameters: ['0', '0']
+    weight: '1.370819738e-02'
+  - kind: 'plain'
+    parameters: ['2.673273531185e-01', '6.72819921871e-01']
+    weight: '1.1741919329115e-01'
+  - kind: 'plain'
+    parameters: ['6.728175529461e-01', '2.673288599482e-01']
+    weight: '1.174206119134e-01'
+  - kind: 'plain'
+    parameters: ['6.49236350054e-02', '6.716530111494e-01']
+    weight: '1.240125896557e-01'
+  - kind: 'plain'
+    parameters: ['6.716498539042e-01', '6.49251690029e-02']
+    weight: '1.2401524612605e-01'
+  - kind: 'plain'
+    parameters: ['6.540324568e-02', '2.693789366453e-01']
+    weight: '1.2593023027645e-01'
+  - kind: 'plain'
+    parameters: ['2.69376706914e-01', '6.54054874919e-02']
+    weight: '1.259330266829e-01'
+  - kind: 'plain'
+    parameters: ['3.386738503896e-01', '3.386799893027e-01']
+    weight: '2.252894690957e-01'

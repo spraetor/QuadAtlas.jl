@@ -1,0 +1,30 @@
+schema: 2
+source:
+  reference: 'WV15'
+domain: 'quadrilateral'
+degree: 11
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '2.7e-38'
+digits: 42
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'd4_a0'
+    parameters: ['7.1461782966460591762942382404176367266e-01']
+    weight: '5.43501099671780013789166812876307283475e-02'
+  - kind: 'd4_aa'
+    parameters: ['2.7365721017145961383557026431906649027e-01']
+    weight: '6.931852574596277198757172949201115658e-02'
+  - kind: 'd4_aa'
+    parameters: ['6.3660393221230104405852833198974404207e-01']
+    weight: '5.34834094695620261257012516505153370925e-02'
+  - kind: 'd4_ab'
+    parameters: ['9.5163038878403345881049829363696371918e-01', '8.1556543368963841306389865463928759233e-01']
+    weight: '1.1018642278745773013576067788528015444e-02'
+  - kind: 'd4_ab'
+    parameters: ['3.4620720004764544118747320724330043979e-01', '9.3556787148759108135480212161830515337e-01']
+    weight: '2.54053351299028272403291009963933735475e-02'

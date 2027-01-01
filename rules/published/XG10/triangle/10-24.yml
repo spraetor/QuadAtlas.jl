@@ -1,0 +1,58 @@
+schema: 2
+source:
+  reference: 'XG10'
+  locator: 'Table 6'
+domain: 'triangle'
+degree: 10
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1e-15'
+digits: 18
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'm13'
+    parameters: ['1.42418727254992358e-01', '5.60034958790809185e-01']
+    weight: '5.9824945048877686e-02'
+  - kind: 'm13'
+    parameters: ['2.20403706807257394e-02', '3.06878336019903213e-02']
+    weight: '9.63848434354663585e-03'
+  - kind: 'm13'
+    parameters: ['2.6507743961006728e-02', '8.08559160191526944e-01']
+    weight: '2.40716359940488078e-02'
+  - kind: 'm13'
+    parameters: ['1.45112976752786879e-01', '3.48792761988548343e-01']
+    weight: '6.54404182182555846e-02'
+  - kind: 'm13'
+    parameters: ['2.87597441242934201e-02', '3.6127998357432946e-01']
+    weight: '3.34057565415125408e-02'
+  - kind: 'm13'
+    parameters: ['2.87134415616007127e-02', '5.96688027731985575e-01']
+    weight: '3.38129604137493659e-02'
+  - kind: 'm13'
+    parameters: ['1.9613222179269005e-01', '1.566836453332319e-01']
+    weight: '6.71221148350236145e-02'
+  - kind: 'm13'
+    parameters: ['1.3952335997614617e-01', '3.15753859647943598e-02']
+    weight: '2.7753021612878982e-02'
+  - kind: 'm13'
+    parameters: ['3.95536523862994704e-02', '1.57416395710329559e-01']
+    weight: '3.41532626448174344e-02'
+  - kind: 'm13'
+    parameters: ['3.56351224298342901e-01', '3.09170363020530982e-02']
+    weight: '3.91202326993283515e-02'
+  - kind: 'plain'
+    parameters: ['1.29545765774761606e-01', '7.40908468450476788e-01']
+    weight: '3.75949262727084075e-02'
+  - kind: 'plain'
+    parameters: ['3.12862934178929098e-02', '9.3742741316421418e-01']
+    weight: '1.29176177707873825e-02'
+  - kind: 'plain'
+    parameters: ['3.26396281609755851e-01', '3.47207436780488298e-01']
+    weight: '8.25936984289213522e-02'
+  - kind: 'plain'
+    parameters: ['4.22843489500455921e-01', '1.54313020999088158e-01']
+    weight: '7.82080928235038209e-02'

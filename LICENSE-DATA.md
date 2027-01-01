@@ -13,6 +13,9 @@ The rule files in `rules/compact` contain quadrature rules from the literature i
 uniform format. The published coefficients may have been converted to another reference
 element, grouped into symmetry orbits, or refined to higher precision.
 
+The directory `rules/published` contains the same rules with the numbers of their sources before the
+refinement, in the same format. The terms below hold for both directories.
+
 It is being clarified who holds the project's own rights in the rule data and in their
 compilation, and under which terms they will be available. A dedication to the public
 domain with CC0 1.0 is intended, but this is not a dedication yet. The files are marked
@@ -62,6 +65,8 @@ refer to [`references.bib`](references.bib). To cite the database itself, use
   the scripts that convert them.
 - Do not import a whole collection before its license, its origin and possible database
   rights are clear.
+- Add the numbers of the source to `rules/published`, and the refined rule with the same name to `rules/compact`.
+  Run `rules/compare_published.jl`.
 - Add an entry for the source to `REUSE.toml` and to the table above. Do not add rules if you do
   not find any terms for their source. A public download is not a license.
 - Contributions of rule data are only possible when the terms of the project are clarified.

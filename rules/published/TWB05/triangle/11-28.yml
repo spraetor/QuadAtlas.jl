@@ -1,0 +1,63 @@
+schema: 2
+source:
+  reference: 'TWB05'
+domain: 'triangle'
+degree: 11
+status: 'published'
+quality: 'PB'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.6e-12'
+digits: 16
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'm12'
+    parameters: ['0', '9.451704450174e-01']
+    weight: '5.70412470165e-03'
+  - kind: 'm12'
+    parameters: ['9.289002405719e-01', '6.85505797224e-02']
+    weight: '6.634564286e-03'
+  - kind: 'm12'
+    parameters: ['1.279662835335e-01', '2.77838749488e-02']
+    weight: '2.04137390214e-02'
+  - kind: 'm12'
+    parameters: ['2.8708342836e-02', '7.498347588657e-01']
+    weight: '2.89924832558e-02'
+  - kind: 'm12'
+    parameters: ['7.228007909707e-01', '2.497602062386e-01']
+    weight: '3.006926238315e-02'
+  - kind: 'm12'
+    parameters: ['8.65562992839e-02', '8.325513856997e-01']
+    weight: '3.126369442165e-02'
+  - kind: 'm12'
+    parameters: ['3.061619157672e-01', '3.03526617491e-02']
+    weight: '3.19842160752e-02'
+  - kind: 'm12'
+    parameters: ['6.657904293017e-01', '1.765456154219e-01']
+    weight: '3.3425161841e-02'
+  - kind: 'm12'
+    parameters: ['2.9312100736e-02', '5.295657488669e-01']
+    weight: '3.434521529885e-02'
+  - kind: 'm12'
+    parameters: ['3.299740111411e-01', '5.36181572905e-01']
+    weight: '5.715683920495e-02'
+  - kind: 'm12'
+    parameters: ['5.511507516862e-01', '1.437790861923e-01']
+    weight: '6.11824073376e-02'
+  - kind: 'm12'
+    parameters: ['3.348066587327e-01', '1.529619437161e-01']
+    weight: '6.97211167089e-02'
+  - kind: 'plain'
+    parameters: ['2.43268355616e-02', '2.43268355615e-02']
+    weight: '7.7932886675e-03'
+  - kind: 'plain'
+    parameters: ['4.868610595047e-01', '4.868610595047e-01']
+    weight: '3.306629360805e-02'
+  - kind: 'plain'
+    parameters: ['1.444673824391e-01', '1.444673824391e-01']
+    weight: '5.013587719295e-02'
+  - kind: 'plain'
+    parameters: ['3.430183498147e-01', '3.430183498147e-01']
+    weight: '8.72188914591e-02'

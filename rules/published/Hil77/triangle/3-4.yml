@@ -1,0 +1,22 @@
+schema: 2
+source:
+  reference: 'Hil77'
+  locator: 'Remark 3, p. 801, first formula'
+domain: 'triangle'
+degree: 3
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '4.2e-09'
+digits: 9
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'm23'
+    parameters: ['1.55051026e-01', '6.66390246e-01']
+    weight: '3.18041382e-01'
+  - kind: 'm23'
+    parameters: ['6.44948976e-01', '2.80019915e-01']
+    weight: '1.81958618e-01'

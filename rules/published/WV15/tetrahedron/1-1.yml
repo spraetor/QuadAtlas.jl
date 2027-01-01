@@ -1,0 +1,17 @@
+schema: 2
+source:
+  reference: 'WV15'
+domain: 'tetrahedron'
+degree: 1
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '2.5e-38'
+digits: 42
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's4'
+    weight: '9.99999999999999999999999999999999999975e-01'

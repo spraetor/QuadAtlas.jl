@@ -8,11 +8,14 @@ on:
       - main
     paths:
       - 'rules/compact/**'
+      - 'rules/published/**'
       - 'src/**'
       - 'ext/**'
       - 'generated/**'
       - 'rules/validate.jl'
       - 'rules/duplicates.jl'
+      - 'rules/compare_published.jl'
+      - 'rules/accept.jl'
       - 'rules/credits.yml'
       - 'rules/roots.jl'
       - 'references.bib'
@@ -23,11 +26,14 @@ on:
   pull_request:
     paths:
       - 'rules/compact/**'
+      - 'rules/published/**'
       - 'src/**'
       - 'ext/**'
       - 'generated/**'
       - 'rules/validate.jl'
       - 'rules/duplicates.jl'
+      - 'rules/compare_published.jl'
+      - 'rules/accept.jl'
       - 'rules/credits.yml'
       - 'rules/roots.jl'
       - 'references.bib'
@@ -58,6 +64,8 @@ jobs:
         run: julia --project=. --color=yes rules/validate.jl
       - name: Check duplicates and credits
         run: julia --project=. --color=yes rules/duplicates.jl
+      - name: Compare with the published numbers
+        run: julia --project=. --color=yes rules/compare_published.jl
   generated:
     name: Check that generated/ is up to date
     runs-on: ubuntu-latest

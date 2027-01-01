@@ -1,0 +1,123 @@
+schema: 2
+source:
+  reference: 'TWB05'
+domain: 'triangle'
+degree: 13
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '5.4e-13'
+digits: 16
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'plain'
+    parameters: ['2.4293535159e-02', '9.493059293846e-01']
+    weight: '8.31204993785e-03'
+  - kind: 'plain'
+    parameters: ['2.65193427722e-02', '2.4269513064e-02']
+    weight: '8.3405849889e-03'
+  - kind: 'plain'
+    parameters: ['9.492126023551e-01', '2.65067966437e-02']
+    weight: '8.34152845335e-03'
+  - kind: 'plain'
+    parameters: ['3.3775763749e-03', '4.767316412363e-01']
+    weight: '8.78404350415e-03'
+  - kind: 'plain'
+    parameters: ['4.757672298101e-01', '5.198921829102e-01']
+    weight: '9.22373309225e-03'
+  - kind: 'plain'
+    parameters: ['5.190783193471e-01', '5.5912706202e-03']
+    weight: '9.8971205094e-03'
+  - kind: 'plain'
+    parameters: ['8.616839745321e-01', '1.33996048618e-02']
+    weight: '1.017701979275e-02'
+  - kind: 'plain'
+    parameters: ['1.249209759926e-01', '8.613054321334e-01']
+    weight: '1.0342643197e-02'
+  - kind: 'plain'
+    parameters: ['1.38565453861e-02', '1.247733717358e-01']
+    weight: '1.04135683043e-02'
+  - kind: 'plain'
+    parameters: ['2.11887064222e-02', '8.438438351223e-01']
+    weight: '1.589098891395e-02'
+  - kind: 'plain'
+    parameters: ['8.432296787219e-01', '1.35456364583e-01']
+    weight: '1.602360176205e-02'
+  - kind: 'plain'
+    parameters: ['1.354231797865e-01', '2.13482820656e-02']
+    weight: '1.60303840573e-02'
+  - kind: 'plain'
+    parameters: ['3.088853510679e-01', '2.21919663014e-02']
+    weight: '2.153829795915e-02'
+  - kind: 'plain'
+    parameters: ['6.685057595169e-01', '3.089012879389e-01']
+    weight: '2.192367076695e-02'
+  - kind: 'plain'
+    parameters: ['2.26545012557e-02', '6.691709943321e-01']
+    weight: '2.196048363665e-02'
+  - kind: 'plain'
+    parameters: ['2.808515408772e-01', '6.924718155106e-01']
+    weight: '2.399759618455e-02'
+  - kind: 'plain'
+    parameters: ['6.922446749051e-01', '2.68723345026e-02']
+    weight: '2.419031303665e-02'
+  - kind: 'plain'
+    parameters: ['2.68617447119e-02', '2.810093973222e-01']
+    weight: '2.424337116875e-02'
+  - kind: 'plain'
+    parameters: ['1.14177848547e-01', '7.973581413586e-01']
+    weight: '2.78482244012e-02'
+  - kind: 'plain'
+    parameters: ['7.974807922061e-01', '8.79806508791e-02']
+    weight: '2.80513182178e-02'
+  - kind: 'plain'
+    parameters: ['8.92807293894e-02', '1.145020561128e-01']
+    weight: '2.825950618465e-02'
+  - kind: 'plain'
+    parameters: ['1.052487892455e-01', '6.686904119922e-01']
+    weight: '3.44644945335e-02'
+  - kind: 'plain'
+    parameters: ['6.66302228074e-01', '2.275051631832e-01']
+    weight: '3.586066680445e-02'
+  - kind: 'plain'
+    parameters: ['2.307803737547e-01', '1.054572561221e-01']
+    weight: '3.63726960488e-02'
+  - kind: 'plain'
+    parameters: ['1.70505915754e-01', '5.174064398658e-01']
+    weight: '3.944036683685e-02'
+  - kind: 'plain'
+    parameters: ['5.086593973043e-01', '3.170523855209e-01']
+    weight: '4.05057172756e-02'
+  - kind: 'plain'
+    parameters: ['3.141823862281e-01', '1.810706361659e-01']
+    weight: '4.128626495275e-02'
+  - kind: 'plain'
+    parameters: ['4.617460817864e-01', '4.678594539804e-01']
+    weight: '4.21022283665e-02'
+  - kind: 'plain'
+    parameters: ['6.93087496081e-02', '4.622856042085e-01']
+    weight: '4.217927666525e-02'
+  - kind: 'plain'
+    parameters: ['4.651955259268e-01', '7.24357805669e-02']
+    weight: '4.25984934244e-02'
+  - kind: 'plain'
+    parameters: ['2.578625857893e-01', '6.131395039177e-01']
+    weight: '4.51422664026e-02'
+  - kind: 'plain'
+    parameters: ['6.112627766779e-01', '1.300360834609e-01']
+    weight: '4.571415717425e-02'
+  - kind: 'plain'
+    parameters: ['1.305182135934e-01', '2.581713828884e-01']
+    weight: '4.581395327045e-02'
+  - kind: 'plain'
+    parameters: ['4.281437991828e-01', '2.362005969817e-01']
+    weight: '5.12786687448e-02'
+  - kind: 'plain'
+    parameters: ['3.35699578373e-01', '4.311026308588e-01']
+    weight: '5.165798307065e-02'
+  - kind: 'plain'
+    parameters: ['2.305424298836e-01', '3.456013949376e-01']
+    weight: '5.179271835965e-02'

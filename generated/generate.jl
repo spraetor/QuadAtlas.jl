@@ -10,7 +10,7 @@
 # as well, and the files are written to `rules/external/generated`.
 #
 # Selection policy for DUNE: only PI rules (positive weights, all points strictly inside,
-# by a margin of 1e-12, see `boundaryTolerance`); on simplices the rules must be fully symmetric (independent of
+# by a margin of 1e-12, see `boundaryTolerance`); on simplices, squares and cubes the rules must be fully symmetric (independent of
 # the numbering of the vertices) up to the degree
 # `SYMMETRIC_UP_TO`, above which the database has no fully symmetric PI rules (triangle);
 # fewest points per degree, ties broken by symmetry and then by the oldest original
@@ -29,8 +29,8 @@ const CREDITS = EXTERNAL ? credit_files() : credit_files()[1:1]
 # Output directory; `test/golden/check_generated.jl` redirects it to a temporary directory.
 const OUT = get(ENV, "QUADATLAS_GENERATED_DIR", EXTERNAL ? joinpath(EXTERNAL_RULES, "generated") : @__DIR__)
 
-# Highest degree up to which a simplex rule must be fully symmetric.
-const SYMMETRIC_UP_TO = Dict(:triangle => 24, :tetrahedron => typemax(Int))
+# Highest degree up to which a rule must be fully symmetric. This is not computed for prisms and pyramids.
+const SYMMETRIC_UP_TO = Dict(:triangle => 24, :tetrahedron => typemax(Int), :quadrilateral => typemax(Int), :hexahedron => typemax(Int))
 function isDUNE_rule(qr)
   isPI(qr) || return false
   maxdeg = get(SYMMETRIC_UP_TO, Symbol(domaintype(qr)), -1)

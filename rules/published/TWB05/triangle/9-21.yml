@@ -1,0 +1,30 @@
+schema: 2
+source:
+  reference: 'TWB05'
+domain: 'triangle'
+degree: 9
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '6.4e-13'
+digits: 16
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's21'
+    parameters: ['4.51890097844e-02']
+    weight: '2.59935710323e-02'
+  - kind: 's21'
+    parameters: ['4.0360397981795e-01']
+    weight: '9.408007345835e-02'
+  - kind: 's21'
+    parameters: ['4.815198347833e-01']
+    weight: '5.1617202569e-02'
+  - kind: 's111'
+    parameters: ['3.04243617288e-02', '2.220631655373e-01']
+    weight: '3.53517050892e-02'
+  - kind: 's111'
+    parameters: ['1.369912012649e-01', '2.182900709714e-01']
+    weight: '4.54695380476e-02'

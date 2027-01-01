@@ -195,6 +195,8 @@ include(joinpath(ROOT, "test", "conical.jl"))
       T == Float64 || continue
       qr = QuadratureRule(Ω(), r.degree, r.points, r.weights)
       @test testWeights(qr; tol=1e-13) && testQuadratureRule(qr; tol=1e-12) && isPI(qr)
+      # see SYMMETRIC_UP_TO in generated/generate.jl. Only a few triangle rules of high degree are not symmetric.
+      Ω <: Union{Tetrahedron,Quadrilateral,Hexahedron} && @test isFullySymmetric(qr)
     end
     highest >= 0 && @test rule(1).weights == rule(Val(1)).weights == rule(Float64, 0).weights
     @test_throws ArgumentError rule(highest + 1)

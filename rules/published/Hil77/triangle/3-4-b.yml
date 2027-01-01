@@ -1,0 +1,25 @@
+schema: 2
+source:
+  reference: 'Hil77'
+  locator: 'Remark 3, p. 801, second formula'
+domain: 'triangle'
+degree: 3
+status: 'published'
+quality: 'PB'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '6.7e-09'
+digits: 9
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'm23'
+    parameters: ['2e-01', '0']
+    weight: '1.30208332e-01'
+  - kind: 'plain'
+    parameters: ['1.32101716e-01', '4.33949142e-01']
+    weight: '3.84382276e-01'
+  - kind: 'plain'
+    parameters: ['6.48850666e-01', '1.75574667e-01']
+    weight: '3.55201056e-01'

@@ -34,7 +34,7 @@ const NOTES = Dict(
   "LL24/triangle/11-57-hgl-n15-nh5.yml" => "the published rule is exact up to degree 10 only; the weights are replaced by computed ones",
   "LL24/triangle/15-93-hgl-n20-nh8.yml" => "the published rule is exact up to degree 14 only; the weights are replaced by computed ones",
   "LL24/triangle/14-110-hgl-n26-nh8.yml" => "the published weights do not sum up to the area; they are replaced by computed ones",
-  "XG10/hexahedron/5-13.yml" => "the published points do not give a rule of degree 5; the published weights do not sum up to the volume and are replaced by computed ones",
+  "XG10/hexahedron/5-13.yml" => "the weights are wrong: one weight in the source is a misprint, see rules/published/XG10/hexahedron/5-13.yml",
 )
 
 # The new path of a rule file, its family and its locator.

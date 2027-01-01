@@ -1,0 +1,29 @@
+schema: 2
+source:
+  reference: 'WV15'
+domain: 'triangle'
+degree: 8
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '2.8e-38'
+digits: 42
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '1.443156076777871682510911104890646248e-01'
+  - kind: 's21'
+    parameters: ['4.592925882927231560288155144941693220605e-01']
+    weight: '9.50916342672846247938961043885843166e-02'
+  - kind: 's21'
+    parameters: ['1.705693077517602066222935014914645010175e-01']
+    weight: '1.03217370534718250281791550292129030015e-01'
+  - kind: 's21'
+    parameters: ['5.0547228317030975458423550596598946845e-02']
+    weight: '3.24584976231980803109259283417805967965e-02'
+  - kind: 's111'
+    parameters: ['2.6311282963463811342178578628464358779e-01', '8.39477740995760533721383453929444919e-03']
+    weight: '2.723031417443499426484469007390892416e-02'

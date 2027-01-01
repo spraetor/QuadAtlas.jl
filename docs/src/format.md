@@ -102,6 +102,19 @@ a file can contain more digits than are correct. The accuracy of the rule is in 
 | `original` | list of strings | no | keys of the publications in which the rule was first published. Not used in the database, see [Credits](@ref) |
 | `locator` | string in one line | no | the place in the reference, for example a table, or the name in a data set |
 
+## Published numbers
+
+Each rule is in two files with the same name:
+
+- `rules/compact/<reference>/<domain>/<name>.yml` is the rule to use. Most rules are refined to 64 digits.
+- `rules/published/<reference>/<domain>/<name>.yml` contains the numbers of the source. They are only converted to the coordinates and
+  weights of this format. The accuracy is that of the source, and misprints are kept. If a misprint makes the rule wrong, the status is
+  `broken` and the note describes it.
+
+Both files have the same orbits in the same order, so their numbers can be compared directly. The script `rules/compare_published.jl`
+checks that each rule is the published one: the difference must be explained by the rounding of the printed digits or by
+the error of the printed rule. The overview and the generated code only use `rules/compact`.
+
 ## Credits
 
 A rule file only says from where its numbers are. The same rule can be in several publications, and the source of a file is often not the
