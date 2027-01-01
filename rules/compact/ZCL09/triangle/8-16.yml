@@ -1,7 +1,7 @@
 schema: 2
 source:
   reference: 'ZCL09'
-  original: ['Dun85b']
+  original: ['LJ75']
 domain: 'triangle'
 degree: 8
 status: 'refined'

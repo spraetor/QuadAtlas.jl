@@ -1,9 +1,11 @@
 schema: 2
 source:
   reference: 'LJ75'
+  locator: 'Table 4, rule 42'
 domain: 'triangle'
 degree: 4
-status: 'refined'
+family: ['analytic']
+status: 'published'
 quality: 'NB'
 verification:
   basis: 'orthonormal-modal'
@@ -19,5 +21,5 @@ orbits:
     parameters: ['0']
     weight: '-1.666666666666666666666666666666666666666666666666666666666666667e-02'
   - kind: 's111'
-    parameters: ['2.113248654051871177454256097490212721761991243649365619906988368e-01', '7.886751345948128822545743902509787278238008756350634380093011632e-01']
+    parameters: ['0', '7.886751345948128822545743902509787278238008756350634380093011632e-01']
     weight: '1e-01'
