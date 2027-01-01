@@ -3,16 +3,17 @@ source:
   reference: 'WV15'
 domain: 'pyramid'
 degree: 1
-status: 'published'
+status: 'refined'
 quality: 'PI'
 verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
-  value: '1.2e-33'
-digits: 36
+  value: '0'
+note: 'refined from 33 digits, largest change 1.2e-33'
+digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
 orbits:
   - kind: 'zero2_z'
     parameters: ['-5e-01']
-    weight: '1.00000000000000000000000000000000125e+00'
+    weight: '1e+00'

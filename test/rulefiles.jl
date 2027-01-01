@@ -103,7 +103,7 @@ end
     ("broken", d -> (d["status"] = "broken"; d["note"] = "wrong"; d["verification"]["value"] = "1.1e-08"), true, true),
     ("broken at the limit", d -> (d["status"] = "broken"; d["note"] = "wrong"; d["verification"]["value"] = "1e-08"), false, true),
     ("negative error", d -> d["verification"]["value"] = "-1e-20", false, false),
-    ("corrected without note", d -> d["status"] = "corrected", false, false),
+    ("corrected without note", d -> (d["status"] = "corrected"; delete!(d, "note")), false, false),
     ("unknown field", d -> d["dim"] = 2, false, false),
     ("degree as float", d -> d["degree"] = 1.5, false, false),
     ("no digits", d -> d["digits"] = 0, false, false),
@@ -147,7 +147,7 @@ end
     ("other domain", "orbits[1].kind: expected one of", d -> d["domain"] = "tetrahedron", true),
     ("family", "family: expected", d -> d["family"] = ["other"], true),
     ("status", "status: expected one of", d -> d["status"] = "converted", true),
-    ("broken without note", "note: the field is missing", d -> d["status"] = "broken", true),
+    ("broken without note", "note: the field is missing", d -> (d["status"] = "broken"; delete!(d, "note")), true),
     ("broken with small error", "status: a rule is broken", d -> (d["status"] = "broken"; d["note"] = "wrong"), false),
     ("large error", "status: a rule is broken", d -> d["verification"]["value"] = "1e-03", false),
     ("quality as boolean", "quality: expected one of", d -> d["quality"] = false, true),
@@ -186,7 +186,7 @@ end
     # the record has the text of the file, the rule its own properties
     record, rule = readRule(YAML.load(replace(text, "'PI'" => "'NB'")))
     @test record.quality == "NB" && getQuality(expand(rule)) == :PI && isPI(expand(rule))
-    @test only(check("6.4e-33" => "6.4e-30")) == "verification.value: expected 6.4e-33, got 6.4e-30"
+    @test only(check("8.1e-64" => "8.1e-61")) == "verification.value: expected 8.1e-64, got 8.1e-61"
     @test startswith(only(check("schema: 2" => "schema: ['")), "not a YAML file")
   end
 end
@@ -232,13 +232,19 @@ end
     data = YAML.load_file(joinpath(dir, f))
     record, rule = readRule(exact, data)
     @test record.reference == data["reference"] && record.original == get(data, "original", [])
-    # the same numbers are in the file of the database
-    new_file = joinpath(RULES_ROOT, "compact", split(f, '_')...)
-    record2, rule2 = readRule(exact, new_file)
-    @test eachorbit(rule2) == eachorbit(rule) && record2.digits == record.digits
-    # with BigFloat, no digits are lost either
+    # The file of the database has the same numbers, or is refined: then it agrees up to the rounding of the old numbers.
+    record2, rule2 = readRule(exact, joinpath(RULES_ROOT, "compact", split(f, '_')...))
+    @test [b.kind for b in eachorbit(rule2)] == [b.kind for b in eachorbit(rule)]
+    if record2.digits == record.digits
+      @test eachorbit(rule2) == eachorbit(rule)
+    else
+      @test record2.status == "refined" && record2.digits > record.digits
+      @test maximum(abs, orbitParameters(rule2) - orbitParameters(rule); init=0//1) < 1e-32
+      @test maximum(abs, orbitWeights(rule2) - orbitWeights(rule)) < 1e-32
+    end
+    # with BigFloat, no digits are lost if the rule is written in the new format
     record3, rule3 = readRule(BigFloat, data)
-    @test ruleText(record2, rule3) == read(new_file, String)
+    @test eachorbit(last(readRule(exact, YAML.load(ruleText(RuleRecord(record3, rule3), rule3))))) == eachorbit(rule)
   end
 end
 
@@ -326,6 +332,6 @@ end
     @test (record.reference, record.original, record.note, record.quality) == ("WV15", record2.original, "expanded", "PI")
     @test record.digits == (occursin("triangle", f) ? 41 : 33)   # without trailing zeros
     @test qr isa QuadratureRule && isPI(qr) && qr.degree == rule.degree
-    @test distance(qr, expand(rule)) < 1e-39
+    @test distance(qr, expand(rule)) < 1e-32   # the rule of the database has more digits
   end
 end

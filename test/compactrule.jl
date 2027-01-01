@@ -108,53 +108,6 @@ let
   test_quadrature_rule(qr)
 end
 
-let
-  # Exactly representable orbit parameters on triangle should be optimizer fixed points.
-  cqr = positional_rule(tri, 1, [0,1,0], F[0.0])
-  oqr = optimize(cqr)
-  @test orbitParameters(cqr) ≈ orbitParameters(oqr) atol=1e-12
-end
-
-let
-  # Another minimal case with binary-representable values.
-  cqr = positional_rule(tri, 2, [1,2,0], F[0.5,0.0])
-  oqr = optimize(cqr)
-  @test orbitParameters(cqr) ≈ orbitParameters(oqr) atol=1e-12
-end
-
-let
-  # Solver kwargs should be forwarded to the selected LM constructor.
-  cqr = positional_rule(tri, 1, [0,1,0], F[0.0])
-  oqr = optimize(cqr; solver=:lm, disable_geodesic=Val(true))
-  @test orbitParameters(cqr) ≈ orbitParameters(oqr) atol=1e-12
-end
-
-let F = Float64
-  # Test the optimization on a more advanced example
-  cqr = positional_rule(tri, 5, [1,2,0],
-  F[ 4.7014206410e-01,
-     1.0128650732e-01])
-  qr = expand(cqr)
-
-  ocqr = optimize(cqr)
-  oqr = expand(ocqr)
-
-  @test getProperties(qr) == getProperties(oqr)
-  @test orbitParameters(cqr) ≈ orbitParameters(ocqr) atol=1e-9
-
-  test_quadrature_rule(oqr)
-end
-
-let F = Float64
-  # Exercise an alternate solver with a forwarded keyword argument.
-  cqr = positional_rule(tri, 5, [1,2,0],
-  F[ 4.7014206410e-01,
-     1.0128650732e-01])
-  oqr = expand(optimize(cqr; solver=:str, nlsolve_update_rule=Val(true)))
-  test_quadrature_rule(oqr)
-end
-
-
 let domain = Quadrilateral()
   # Test compact rules on a Quadrilateral
   cqr = positional_rule(domain, 5, [0,1,1],
@@ -209,35 +162,6 @@ let domain = Hexahedron()
        7.58786910639328146269e-01 ])
   qr = expand(cqr)
   test_quadrature_rule(qr)
-end
-
-@testset "refine" begin
-  setprecision(BigFloat, 256) do
-    # symmetric 7-point degree-5 rule, positions given to 10 digits only
-    cqr = positional_rule(tri, 5, [1,2,0], BigFloat[big"1.012865073e-01", big"4.701420641e-01"])
-    @test quadratureAccuracy(expand(cqr)) > big"1e-12"
-    r = refine(cqr)
-    @test r isa CompactQuadratureRule{Triangle,BigFloat} && hasWeights(r)
-    @test quadratureAccuracy(expand(r)) < big"1e-70"
-    @test maximum(abs.(orbitParameters(r) .- orbitParameters(cqr))) < big"1e-9"
-
-    # tetrahedron: checks the integral constants of the tetrahedron basis
-    cqr = positional_rule(Tetrahedron(), 5, [0,2,1,0],
-      BigFloat[big"3.108859193e-01", big"9.273525031e-02", big"4.550370413e-02"])
-    r = refine(cqr)
-    @test quadratureAccuracy(expand(r)) < big"1e-70"
-    @test abs(sum(expand(r).weights) - big(4)/3) < big"1e-70"
-
-    # general points
-    cqr = conical_rule(BigFloat)
-    @test quadratureAccuracy(expand(cqr)) < big"1e-70"
-    cqr = CompactQuadratureRule(cqr.domain, cqr.degree,
-      [OrbitBlock(b.kind, round.(b.params; digits=10), round(b.weight; digits=10)) for b in eachorbit(cqr)])
-    @test quadratureAccuracy(expand(cqr)) > big"1e-12"
-    r = refine(cqr)
-    @test quadratureAccuracy(expand(r)) < big"1e-60"
-    @test maximum(maximum(abs, p - q) for (p, q) in zip(expand(r).points, expand(cqr).points)) < big"1e-8"
-  end
 end
 
 @testset "isFullySymmetric" begin

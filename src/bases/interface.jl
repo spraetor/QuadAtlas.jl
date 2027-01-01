@@ -13,8 +13,10 @@ subtype `B` can be constructed by `B([T,] domain, degree)` with the number type 
 - `length(basis)`: the number of basis functions
 - `moments(basis)`: the integrals of the basis functions over the canonical reference element
 - `evaluate!(values, basis, x)`: the values of the basis functions in the point `x`
+- `gradient!(gradients, basis, x)`: (optional) their derivatives in the point `x`, by default
+  computed with finite differences
 
-The basis functions are in the same order in `moments` and `evaluate!`. Points are given in Cartesian
+The basis functions are in the same order in all functions. Points are given in Cartesian
 coordinates of the canonical reference element.
 """
 AbstractPolySet
@@ -62,6 +64,38 @@ evaluate(basis::AbstractPolySet, x::AbstractVector{S}) where {S<:Real} =
   evaluate!(Vector{promote_type(ctype(basis), S)}(undef, length(basis)), basis, x)
 evaluate(basis::AbstractPolySet, points::AbstractVector{P}) where {S<:Real,P<:AbstractVector{S}} =
   evaluate!(Matrix{promote_type(ctype(basis), S)}(undef, length(basis), length(points)), basis, points)
+
+"""
+    gradient!(gradients::AbstractMatrix, basis::AbstractPolySet, x::AbstractVector)
+
+Write the derivatives of all basis functions in the point `x` to `gradients`, with one row for each
+basis function and one column for each coordinate. They are exact up to rounding errors for a
+[`ModalPolySet`](@ref). For other bases, they are computed with central differences and have an error
+of about `eps(T)^(2/3)`.
+"""
+function gradient!(gradients::AbstractMatrix{T}, basis::AbstractPolySet, x::AbstractVector) where {T<:Real}
+  _check_gradients(gradients, basis, x)
+  h = cbrt(eps(T))
+  for l in eachindex(x)
+    upper, lower = Vector{T}(x), Vector{T}(x)
+    upper[l] += h
+    lower[l] -= h
+    # the difference of the rounded numbers, not 2h
+    gradients[:, l] .= (evaluate(basis, upper) .- evaluate(basis, lower)) ./ (upper[l] - lower[l])
+  end
+  return gradients
+end
+
+_check_gradients(gradients, basis, x) = size(gradients) == (length(basis), length(x)) ||
+  throw(DimensionMismatch("Expected a $(length(basis))×$(length(x)) matrix, got $(size(gradients))."))
+
+"""
+    gradient(basis::AbstractPolySet, x::AbstractVector)
+
+The matrix of the derivatives of all basis functions in the point `x`, see [`gradient!`](@ref).
+"""
+gradient(basis::AbstractPolySet, x::AbstractVector{S}) where {S<:Real} =
+  gradient!(Matrix{promote_type(ctype(basis), S)}(undef, length(basis), length(x)), basis, x)
 
 # The basis for a computation with the number type `T`: `basis` is either a type of basis, or a
 # basis that must fit to the domain and the degree.

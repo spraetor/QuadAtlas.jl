@@ -12,11 +12,12 @@
 #   julia --project=rules -L rules/import/Pap16/fix_rule.jl
 
 using QuadAtlas
+using NonlinearSolve: NonlinearSolve
 using DoubleFloats: Double64
 
 function fix_rule(file::AbstractString, fileOut::AbstractString=file)
   record, rule = readRule(Double64, file)
-  optimized = optimize(rule; show_trace=true)
+  optimized = optimize(rule; show_trace=true).rule
   qr = expand(optimized)
   @assert testWeights(qr)
   @assert testQuadratureRule(qr)

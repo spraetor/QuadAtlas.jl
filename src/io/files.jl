@@ -115,7 +115,7 @@ If the rule was changed, use `RuleRecord(record, rule)` to update the quality an
 # Example
 ```julia
 record, rule = readRule(BigFloat, file)
-refined = refine(rule)
+refined = refine(rule).rule
 writeRule(file, RuleRecord(record, refined; status="refined", digits=64), refined)
 
 qr = transform(expand(refined), duneReferenceElement(refined.domain))

@@ -6,8 +6,7 @@
   rules_root = joinpath(@__DIR__, "..", "..", "rules")
 
   record, cqr = readRule(Float64, joinpath(rules_root, "compact", "WV15", "triangle", "4-6.yml"))
-  oqr = optimize(cqr)
-  qr = expand(oqr)
+  qr = expand(refine(cqr).rule)
   @test testQuadratureRule(qr)
 
   dune_qr = transform(qr, duneReferenceElement(domain(qr)))

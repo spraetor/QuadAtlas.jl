@@ -144,6 +144,72 @@ function _evaluate!(values::AbstractVector, B::ModalPolySet, x::AbstractVector, 
   return values
 end
 
+gradient!(gradients::AbstractMatrix{<:Real}, ::ModalPolySet{Point}, x::AbstractVector) = fill!(gradients, 0)
+
+function gradient!(gradients::AbstractMatrix{<:Real}, B::ModalPolySet, x::AbstractVector)
+  _check_gradients(gradients, B, x)
+  Ω, d, p = B.domain, dimension(B.domain), B.degree
+  coordinates = _collapsed_coordinates(Ω, x)
+  U, V = _coordinate_slopes(eltype(gradients), Ω)
+
+  isconstant(k) = _exponent(Ω, k, 1) == _exponent(Ω, k, 0)
+  column(k, s) = isconstant(k) ? 1 : s+1
+  P, Pᵤ, Pᵥ = _tables(B, x), _tables(B, x), _tables(B, x)
+  for k in 1:d, s in 0:(isconstant(k) ? 0 : p)
+    _homogeneous_jacobi!(P[k], s+1, B.recurrence, _exponent(Ω, k, s), p-s, coordinates[k]...)
+    _homogeneous_jacobi_derivatives!(Pᵤ[k], Pᵥ[k], P[k], s+1, B.recurrence, _exponent(Ω, k, s), p-s, coordinates[k]...)
+  end
+
+  m = 1
+  for i in 0:p, j in 0:(d >= 2 ? p-i : 0), k in 0:(d >= 3 ? p-i-j : 0)
+    rows, cols = (i+1, j+1, k+1), (1, column(2, i), column(3, i+j))
+    for l in 1:d
+      derivative = zero(eltype(gradients))
+      for r in 1:d
+        iszero(U[r,l]) && iszero(V[r,l]) && continue
+        term = U[r,l] * Pᵤ[r][rows[r],cols[r]] + V[r,l] * Pᵥ[r][rows[r],cols[r]]
+        for q in 1:d
+          q == r || (term *= P[q][rows[q],cols[q]])
+        end
+        derivative += term
+      end
+      gradients[m, l] = B.factors[m] * derivative
+    end
+    m += 1
+  end
+  return gradients
+end
+
+# The derivatives of the coordinates (u,v) of the factors (rows) by x (columns). They are affine functions
+# of x, so the derivatives are the differences for the unit vectors, multiples of 1/2.
+function _coordinate_slopes(::Type{T}, Ω::AbstractDomain) where {T}
+  d = dimension(Ω)
+  origin = _collapsed_coordinates(Ω, zeros(d))
+  U, V = zeros(T, d, d), zeros(T, d, d)
+  for l in 1:d
+    unit = _collapsed_coordinates(Ω, Float64[i == l for i in 1:d])
+    for r in 1:d
+      U[r,l], V[r,l] = unit[r] .- origin[r]
+    end
+  end
+  return U, V
+end
+
+# The derivatives of the functions in `P`, see below, by u and by v, from the derivative of the recurrence.
+function _homogeneous_jacobi_derivatives!(Pᵤ, Pᵥ, P, col, recurrence, α, N, u, v)
+  Pᵤ[1,col] = Pᵥ[1,col] = zero(eltype(P))
+  for n in 0:N-1
+    a, b, c = recurrence[1,n+1,α+1], recurrence[2,n+1,α+1], recurrence[3,n+1,α+1]
+    t = a*u + b*v
+    Pᵤ[n+2,col] = a * P[n+1,col] + t * Pᵤ[n+1,col]
+    Pᵥ[n+2,col] = b * P[n+1,col] + t * Pᵥ[n+1,col]
+    if n > 0
+      Pᵤ[n+2,col] -= c * v^2 * Pᵤ[n,col]
+      Pᵥ[n+2,col] -= c * (2v * P[n,col] + v^2 * Pᵥ[n,col])
+    end
+  end
+end
+
 # Write vⁿ P_n^{(α,0)}(u/v) for n = 0,…,N to column `col` of `P`.
 function _homogeneous_jacobi!(P, col, recurrence, α, N, u, v)
   P[1,col] = one(eltype(P))

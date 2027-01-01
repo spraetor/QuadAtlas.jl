@@ -3,16 +3,17 @@ source:
   reference: 'WV15'
 domain: 'hexahedron'
 degree: 3
-status: 'published'
+status: 'refined'
 quality: 'PB'
 verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
-  value: '2.5e-33'
-digits: 35
+  value: '2e-64'
+note: 'refined from 33 digits, largest change 4.2e-34'
+digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
 orbits:
   - kind: 'symm_r00'
     parameters: ['1e+00']
-    weight: '1.6666666666666666666666666666666625e-01'
+    weight: '1.666666666666666666666666666666666666666666666666666666666666667e-01'

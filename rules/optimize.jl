@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 using QuadAtlas
+using NonlinearSolve: NonlinearSolve
 using Base: Filesystem
 using Printf: @sprintf
 include("accept.jl")
@@ -16,11 +17,11 @@ function _try_optimized_rule(rule;
                              show_trace::Bool=false,
                              solver_kwargs...)
   try
-    ocqr = optimize(rule; solver, maxiters, show_trace, solver_kwargs...)
+    ocqr = optimize(rule; solver, maxiters, show_trace, solver_kwargs...).rule
     oqr = expand(ocqr)
     @assert testWeights(oqr; tol=opt_tol)
     @assert testQuadratureRule(oqr; tol=opt_tol)
-    optimized = hasWeights(rule) ? withWeights(ocqr, getCompactWeights(ocqr)) : ocqr
+    optimized = hasWeights(rule) ? ocqr : withoutWeights(ocqr)
     return (
       ok = true,
       solver = solver,
@@ -73,23 +74,26 @@ function optimize_rule_file(path::AbstractString;
 
   attempted = NamedTuple[]
 
+  boundary_tol = rounding_change(published_digits(record))
   str_result = _try_optimized_rule(original;
     solver = :str,
     maxiters,
+    boundary_tol,
     opt_tol,
     show_trace)
   attempted = vcat(attempted, [str_result])
 
   best = str_result
   if !str_result.ok || !(str_result.accuracy < original_accuracy)
-    lm_result = _try_optimized_rule(original;
-      solver = :lm,
+    tr_result = _try_optimized_rule(original;
+      solver = :tr,
       maxiters,
+      boundary_tol,
       opt_tol,
       show_trace)
-    attempted = vcat(attempted, [lm_result])
-    if lm_result.ok && lm_result.accuracy < min(original_accuracy, str_result.accuracy)
-      best = lm_result
+    attempted = vcat(attempted, [tr_result])
+    if tr_result.ok && tr_result.accuracy < min(original_accuracy, str_result.accuracy)
+      best = tr_result
     end
   end
 

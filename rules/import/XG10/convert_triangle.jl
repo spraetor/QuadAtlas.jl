@@ -13,6 +13,7 @@
 #   julia> convert_table6("rules/data/XG10/table6.txt", "10-24.yml")
 
 using QuadAtlas
+using NonlinearSolve: NonlinearSolve
 using QuadAtlas: barycentricCoordinates
 using StaticArrays: SVector
 
@@ -41,12 +42,12 @@ function convert_table6(table::AbstractString, file::AbstractString)
     @assert testWeights(qr; tol=BigFloat(sqrt(eps(Float64))))
     @assert testQuadratureRule(qr; tol=BigFloat(sqrt(eps(Float64))))
 
-    ocqr = optimize(cqr; show_trace=true)
+    ocqr = optimize(cqr; show_trace=true).rule
     oqr = expand(ocqr)
     @assert testWeights(oqr)
     @assert testQuadratureRule(oqr)
 
-    cqr2 = withWeights(ocqr, getCompactWeights(ocqr))
+    cqr2 = ocqr
     qr2 = expand(cqr2)
     @assert testWeights(qr2)
     @assert testQuadratureRule(qr2)

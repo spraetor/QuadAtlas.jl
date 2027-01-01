@@ -3,13 +3,14 @@ source:
   reference: 'LJ75'
 domain: 'triangle'
 degree: 2
-status: 'published'
+status: 'refined'
 quality: 'PB'
 verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
-  value: '2.9e-34'
-digits: 33
+  value: '2.9e-65'
+note: 'refined from 16 digits, largest change 3.3e-35'
+digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
 orbits:
@@ -17,4 +18,4 @@ orbits:
     weight: '7.5e-01'
   - kind: 's21'
     parameters: ['0']
-    weight: '8.33333333333333333333333333333333e-02'
+    weight: '8.333333333333333333333333333333333333333333333333333333333333333e-02'

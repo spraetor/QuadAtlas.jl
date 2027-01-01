@@ -28,7 +28,7 @@
     qr = expand(rule)
     @test qr.weights ≈ [vol]
     @test getCompactWeights(rule) ≈ [w]
-    @test orbitWeights(refine(withoutWeights(rule))) ≈ [w]
+    @test orbitWeights(refine(withoutWeights(rule)).rule) ≈ [w]
   end
 end
 

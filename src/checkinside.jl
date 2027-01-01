@@ -53,3 +53,15 @@ function _margin(::Pyramid, x)
   s = (1 - z)/2
   return min(1 + z, 1 - z, s - abs(x[1]), s - abs(x[2]))
 end
+
+# The distances of a point `x` in the canonical reference element to all facets, as affine functions of `x`
+
+_facet_distances(::Point, x::AbstractVector{T}) where {T} = T[]
+_facet_distances(::AbstractCube, x) = [1 .+ x; 1 .- x]
+_facet_distances(Ω::AbstractSimplex, x) = collect(barycentricCoordinates(Ω, x))
+_facet_distances(Ω::Prism, x) = let λ = barycentricCoordinates(Ω, x)
+  [λ[1], λ[2], λ[3], 1 + λ[4], 1 - λ[4]]
+end
+_facet_distances(::Pyramid, x) = let s = (1 - x[3])/2
+  [1 + x[3], s - x[1], s + x[1], s - x[2], s + x[2]]
+end

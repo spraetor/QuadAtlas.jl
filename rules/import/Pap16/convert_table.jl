@@ -36,7 +36,7 @@ end
 function convert_table_rule(table::AbstractString, degree::Integer, npoints::Integer, file::AbstractString; digits::Integer=65)
   setprecision(BigFloat, 512) do
     rule = read_table_rule(table, degree, npoints)
-    refined = refine(rule)
+    refined = refine(rule).rule
     println("$degree-$npoints: error ", Float64(quadratureAccuracy(expand(rule))), " -> ", Float64(quadratureAccuracy(expand(refined))),
             ", largest change ", Float64(maximum(abs, orbitParameters(refined) - orbitParameters(rule))))
     writeRule(file, RuleRecord(refined; reference="Pap16", status="refined", digits), refined)

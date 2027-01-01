@@ -79,12 +79,16 @@ generate(template, rules, "dune"; refOut=duneReferenceElement, precision=64)
 ```
 
 ## Optional: optimize rule accuracy
-Improving rule accuracy is an additional feature. Use it when published coefficients are low precision and you need a high-precision variant.
+Published coefficients have a limited number of digits. `refine` computes them to the full precision of the number type:
 
 ```julia
 using QuadAtlas
 
 root = pkgdir(QuadAtlas)
 record, rule = readRule(BigFloat, joinpath(root, "rules", "compact", "WV15", "triangle", "4-6.yml"))
-optimized = optimize(rule)
+result = refine(rule)
+result.status   # :converged
+refined = result.rule
 ```
+
+For less accurate rules, `optimize` uses the solvers of NonlinearSolve.jl. It is available after `using NonlinearSolve`.
