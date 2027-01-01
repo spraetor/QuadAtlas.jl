@@ -1,7 +1,6 @@
 schema: 2
 source:
   reference: 'WV15'
-  original: ['LJ75']
 domain: 'triangle'
 degree: 9
 status: 'refined'

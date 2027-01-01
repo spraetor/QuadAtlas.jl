@@ -4,15 +4,11 @@
 using QuadAtlas
 using Base: Filesystem
 using Printf: @sprintf
+using QuadAtlas: RuleEntry, _credit_table, _default_credits, _entry_id, _first_publications, _group_rules, _publication_years
 
 _domain_symbol(::Type{D}) where {D} = Symbol(D)
 _domain_name(::Type{D}) where {D} = uppercasefirst(string(Symbol(D)))
 _domain_filename(::Type{D}) where {D} = lowercase(string(Symbol(D))) * ".md"
-
-function _read_rule_file(path::AbstractString)
-  record, rule = readRule(path)
-  return record, rule, expand(rule)
-end
 
 _markdown_escape(s::AbstractString) = replace(s, "|" => "\\|", "\n" => " ")
 _markdown_escape(x) = _markdown_escape(string(x))
@@ -24,10 +20,10 @@ function _format_rule_reference(reference::AbstractString)
   return "[$key](@cite)"
 end
 
-function _format_original(original::AbstractVector, reference::AbstractString)
-  keys = [k for k in original if k != reference]
-  isempty(keys) && return ""
-  join((_format_rule_reference(k) for k in keys), ", ")
+# A publication that contains the rule, with the status of our file
+function _format_source(record::RuleRecord)
+  note = isnothing(record.note) ? record.status : startswith(record.note, record.status) ? record.note : "$(record.status), $(record.note)"
+  return "$(_format_rule_reference(record.reference)) ($(_markdown_escape(note)))"
 end
 
 _format_number(x) = @sprintf("%.1e", x)
@@ -69,7 +65,13 @@ function _write_domain_page(
     end
 
     println(io)
-    println(io, "The column *Accuracy* contains the error of the rule, see [File format](../format.md#Verification).")
+    println(io, "Each row is one rule. Files with the same points and weights, up to a symmetry of the domain, are the same rule.")
+    println(io, "*First publication* is the oldest publication with this rule that we know, see")
+    println(io, "[Credits](../format.md#Credits). *Found in* lists the publications in the database that contain the rule, with the")
+    println(io, "[status](../format.md#Status) of the file.")
+    println(io)
+    println(io, "The column *Accuracy* contains the error of the rule, see [File format](../format.md#Verification). If there are")
+    println(io, "several files, it is the smallest one.")
     println(io, "*Weights* are the smallest and the largest weight, divided by the volume of the domain. *Margin* is")
     println(io, "the distance of the points to the boundary, see [`boundaryMargin`](@ref), and *E* the")
     println(io, "[`efficiency`](@ref). *Symmetric* tells whether the rule is fully symmetric, see")
@@ -77,69 +79,89 @@ function _write_domain_page(
     println(io, "The column *Orbits* contains the number of orbits of each kind, see")
     println(io, "[symmetry orbits](../orbits.md#$(domain_name)).")
     println(io)
-    println(io, "| Degree | Points | Accuracy | Quality | Weights | Margin | E | Symmetric | Status | Family | Orbits | Original | Reference |")
-    println(io, "| ---: | ---: | ---: | :---: | :---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- | :--- |")
+    println(io, "| Degree | Points | Accuracy | Quality | Weights | Margin | E | Symmetric | Family | Orbits | First publication | Found in |")
+    println(io, "| ---: | ---: | ---: | :---: | :---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- |")
     for entry in domain_entries
       println(
         io,
         "| $(entry.degree) | $(entry.points) | `",
         _markdown_escape(entry.accuracy),
-        "` | $(entry.quality) | $(entry.weights) | $(entry.margin) | $(entry.efficiency) | $(entry.symmetric) | $(entry.status) | $(join(entry.family, ", ")) | ",
+        "` | $(entry.quality) | $(entry.weights) | $(entry.margin) | $(entry.efficiency) | $(entry.symmetric) | $(join(entry.family, ", ")) | ",
         _markdown_escape(entry.orbits),
         " | ",
-        _format_original(entry.original, entry.reference),
+        join(map(_format_rule_reference, entry.first), ", "),
         " | ",
-        _format_rule_reference(entry.reference),
-        isnothing(entry.note) ? "" : " ($(_markdown_escape(entry.note)))",
+        join(map(_format_source, entry.records), ", "),
         " |",
       )
     end
   end
 end
 
+# The row of the overview for a group of files with the same rule
+function _overview_entry(group, credits, year)
+  group = sort(group; by = entry -> (year(entry.record.reference), entry.id))
+  first_publication = _first_publications(group[1], credits)
+  # the properties are computed from the most accurate file
+  accuracy, i = findmin(entry -> entry.record.accuracy, group)
+  rule = group[i].rule
+  values = diagnostics(expand(rule))
+  return (
+    degree = maximum(entry -> entry.rule.degree, group),
+    points = length(group[1].points),
+    accuracy = _format_accuracy(accuracy),
+    quality = group[i].record.quality,
+    weights = "$(_format_number(values.min_weight)) … $(_format_number(values.max_weight))",
+    margin = _format_margin(values.margin),
+    efficiency = @sprintf("%.2f", values.efficiency),
+    symmetric = _format_symmetry(values.symmetry),
+    family = unique(name for entry in group for name in entry.record.family),
+    orbits = _format_orbits(rule),
+    first = isempty(first_publication) ? [group[1].record.reference] : first_publication,
+    records = [entry.record for entry in group],
+    id = group[1].id,
+  )
+end
+
 """
-    generate_rule_overview(in_dir::AbstractString, out_dir::AbstractString)
+    generate_rule_overview(in_dir, out_dir::AbstractString; credits, bib)
 
 Generate a split Markdown overview of the compact quadrature-rule database, producing
-one page per domain and an index page below `out_dir`.
+one page per domain and an index page below `out_dir`. `in_dir` is a directory or a list of directories.
+
+There is one row for each different rule, with its first publication and all publications that contain it. The first
+publications are read from the files `credits`, by default `rules/credits.yml`. For a rule without a credit, it is the oldest source in
+the database. The years of the publications are read from the BibTeX file `bib`.
 """
-function generate_rule_overview(in_dir::AbstractString, out_dir::AbstractString)
+function generate_rule_overview(
+  in_dir::Union{AbstractString,AbstractVector{<:AbstractString}},
+  out_dir::AbstractString;
+  credits::AbstractVector{<:AbstractString} = _default_credits(),
+  bib::AbstractString = joinpath(@__DIR__, "..", "references.bib"),
+)
   Filesystem.mkpath(out_dir)
+  credit_table = _credit_table(credits)
+  years = Filesystem.isfile(bib) ? _publication_years(bib) : Dict{String,Union{Int,Nothing}}()
+  year(key) = something(get(years, key, nothing), typemax(Int))
 
-  entries = Dict{Symbol, Vector{NamedTuple}}()
-  for Domain in Base.uniontypes(QuadAtlas.AllDomains)
-    entries[_domain_symbol(Domain)] = NamedTuple[]
-  end
-
-  for (root, _, files) in Filesystem.walkdir(in_dir)
-    for file in sort!(collect(f for f in files if endswith(f, ".yml")))
-      path = joinpath(root, file)
+  files = RuleEntry[]
+  for dir in (in_dir isa AbstractString ? [in_dir] : in_dir), (root, _, names) in Filesystem.walkdir(dir)
+    for name in sort!(filter(endswith(".yml"), names))
+      path = joinpath(root, name)
       println("Parsing '$(path)'")
-      record, rule, qr = _read_rule_file(path)
-      D = Symbol(domaintype(qr))
-      values = diagnostics(qr)
-      push!(entries[D], (
-        degree = qr.degree,
-        points = length(qr),
-        accuracy = _format_accuracy(something(record.accuracy, values.accuracy)),
-        quality = record.quality,
-        weights = "$(_format_number(values.min_weight)) … $(_format_number(values.max_weight))",
-        margin = _format_margin(values.margin),
-        efficiency = @sprintf("%.2f", values.efficiency),
-        symmetric = _format_symmetry(values.symmetry),
-        status = record.status,
-        family = record.family,
-        orbits = _format_orbits(rule),
-        reference = record.reference,
-        original = record.original,
-        note = record.note,
-        path = relpath(path, in_dir),
-      ))
+      push!(files, RuleEntry(_entry_id(path), readRule(BigFloat, path)...))
     end
   end
 
-  for domain in keys(entries)
-    sort!(entries[domain]; by = entry -> (entry.degree, entry.points, entry.accuracy, entry.quality, entry.orbits, entry.reference, entry.path))
+  entries = Dict{Symbol, Vector{NamedTuple}}()
+  file_counts = Dict{Symbol, Int}()
+  for Domain in Base.uniontypes(QuadAtlas.AllDomains)
+    D = _domain_symbol(Domain)
+    of_domain = filter(entry -> entry.domain isa Domain, files)
+    file_counts[D] = length(of_domain)
+    groups, _ = _group_rules(of_domain)
+    entries[D] = sort!(NamedTuple[_overview_entry(group, credit_table, year) for group in groups];
+      by = entry -> (entry.degree, entry.points, entry.quality, entry.orbits, year(entry.first[1]), entry.id))
   end
 
   generated = String[]
@@ -160,7 +182,8 @@ function generate_rule_overview(in_dir::AbstractString, out_dir::AbstractString)
       D = _domain_symbol(Domain)
       count = length(entries[D])
       filename = _domain_filename(Domain)
-      println(io, "- [", _domain_name(Domain), "](", filename, "): ", count, " rule", count == 1 ? "" : "s")
+      print(io, "- [", _domain_name(Domain), "](", filename, "): ", count, " rule", count == 1 ? "" : "s")
+      println(io, file_counts[D] > count ? " in $(file_counts[D]) files" : "")
     end
   end
   push!(generated, index_file)

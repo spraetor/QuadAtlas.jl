@@ -1,7 +1,6 @@
 schema: 2
 source:
   reference: 'WV15'
-  original: ['Str71']
 domain: 'tetrahedron'
 degree: 1
 status: 'published'

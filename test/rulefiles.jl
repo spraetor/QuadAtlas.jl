@@ -11,7 +11,8 @@ const RULES_ROOT = joinpath(@__DIR__, "..", "rules")
 const FORMAT_PAGE = joinpath(@__DIR__, "..", "docs", "src", "format.md")
 
 # The rules on the documentation page. The last one is not complete, but valid.
-format_examples() = [m[1] for m in eachmatch(r"```yaml\n(.*?)```"s, read(FORMAT_PAGE, String))]
+yaml_blocks() = [m[1] for m in eachmatch(r"```yaml\n(.*?)```"s, read(FORMAT_PAGE, String))]
+format_examples() = filter(startswith("schema:"), yaml_blocks())
 
 json_schema(name="v2") = JSONSchema.Schema(JSON.parsefile(joinpath(RULES_ROOT, "schema", "$name.schema.json")))
 
@@ -62,6 +63,10 @@ end
       @test read(file, String) == text
     end
   end
+
+  # the other example is an entry of the credits
+  credit = YAML.load(only(filter(!startswith("schema:"), yaml_blocks())))
+  @test only(credit) in YAML.load_file(joinpath(RULES_ROOT, "credits.yml"))
 
   # the first example is the rule in the database
   rule = CompactQuadratureRule(BigFloat, YAML.load(first(examples)))
@@ -329,7 +334,7 @@ end
     data = YAML.load_file(joinpath(@__DIR__, "data", "v1-expanded", f))
     record, qr = readRule(BigFloat, data)
     record2, rule = read_compact(BigFloat, joinpath(split(f, '_')...))
-    @test (record.reference, record.original, record.note, record.quality) == ("WV15", record2.original, "expanded", "PI")
+    @test (record.reference, record.original, record.note, record.quality) == ("WV15", get(data, "original", []), "expanded", "PI")
     @test record.digits == (occursin("triangle", f) ? 41 : 33)   # without trailing zeros
     @test qr isa QuadratureRule && isPI(qr) && qr.degree == rule.degree
     @test distance(qr, expand(rule)) < 1e-32   # the rule of the database has more digits

@@ -48,7 +48,7 @@ one that they do not exist, and it gives no permission on behalf of others.
 ## Citation
 
 If you use these rules in scientific work, please cite the original publication of the
-rule (`original`, if given) and the source of its coefficients (`reference`). The keys
+rule (see `rules/credits.yml`) and the source of its coefficients (`reference`). The keys
 refer to [`references.bib`](references.bib). To cite the database itself, use
 [`CITATION.bib`](CITATION.bib) and state the version.
 

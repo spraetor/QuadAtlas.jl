@@ -7,3 +7,6 @@
 const EXTERNAL_RULES = joinpath(@__DIR__, "external")
 
 rule_roots() = filter(isdir, [joinpath(@__DIR__, "compact"), joinpath(EXTERNAL_RULES, "compact")])
+
+# The files with the first publications of the rules
+credit_files() = filter(isfile, [joinpath(@__DIR__, "credits.yml"), joinpath(EXTERNAL_RULES, "credits.yml")])

@@ -163,7 +163,7 @@ generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
 - For each degree the rule with the fewest points is selected (see `default_chooser`).
 - Among rules with the same number of points, a fully symmetric rule wins; then the
   oldest publication wins: the earliest
-  year among the original publications (`original`), falling back to the year of `reference`.
+  year among the first publications in `rules/credits.yml`, falling back to the year of `reference`.
 - Remaining ties are broken by the file path, so the output is deterministic.
 - If a rule of higher degree needs at most as many points, it is used for the lower degree
   as well (`prefer_higher_degree=true`), e.g. the 14-point degree-5 rule on the tetrahedron
@@ -172,29 +172,26 @@ generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
 ## Attribution of rules
 Each rule file names the publication its coefficients are taken from (`reference`).
 Many rules were first published in older papers and later repeated, often with more
-digits, in newer ones. The original authors are credited with the optional field `original`:
+digits, in newer ones. The file `rules/credits.yml` names the first known publication of these rules:
 
 ```yaml
-source:
-  reference: 'WV15'          # source of the coefficients stored in this file
-  original: ['Dun85b']       # first publication(s) of this rule
+- rule: 'WV15/triangle/14-42'     # one file with this rule
+  first: ['Dun85b']               # first publication(s) of this rule
+  evidence: 'All coordinates are in the table of Dun85b'
 ```
 
-- `original` is a list of bibtex keys from `references.bib`, because some rules were found
-  independently in several papers. A missing `original` means that no older publication than
-  `reference` is known.
-- The file `rules/credits.yml` contains the first known publication of every rule that is in several
-  publications, and the evidence for it. The field `original` of all files with this rule must agree with it.
-- Adding an original publication only changes comments in generated code, never coefficients.
-- Two files contain the same rule if a symmetry of the domain maps one to the other, for any order of the points.
-  The script `rules/duplicates.jl` finds them and compares the files with `rules/credits.yml`. It
-  reports missing or wrong credits and does not change any file:
+- `first` is a list of bibtex keys from `references.bib`, because some rules were found
+  independently in several papers. Without a credit, no older publication than `reference` is known.
+- The credit holds for all files with the same rule. Two files contain the same rule if a symmetry of the domain maps one to
+  the other, for any order of the points.
+- Adding a credit only changes comments in generated code, never coefficients.
+- The script `rules/duplicates.jl` finds the files with the same rule, and reports missing or wrong credits. It does not change any file:
 
   ```sh
   julia --project=rules rules/duplicates.jl          # check, --list prints all duplicates
   ```
-- Generated code writes `Rule from: <original>` and `Coefficients from: <reference>`, or
-  only `Source: <reference>` if no (different) original publication is known.
+- Generated code writes `Rule from: <first publication>` and `Coefficients from: <reference>`, or
+  only `Source: <reference>` if no other first publication is known.
 - `RuleRecord(record, rule; status="refined")` keeps the source and all other information when a
   changed rule is written again.
 

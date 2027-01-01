@@ -14,7 +14,7 @@ include(joinpath(ROOT, "test", "conical.jl"))
 
 @testset "Export extension" begin
   @testset "generate DUNE headers" begin
-    # A small input set covering rules with and without `original`
+    # A small input set covering rules with and without a credit
     mktempdir() do dir
       in_dir = joinpath(dir, "rules")
       mkpath(in_dir)
@@ -25,7 +25,7 @@ include(joinpath(ROOT, "test", "conical.jl"))
         record, rule = readRule(BigFloat, joinpath(ROOT, "rules", "compact", f))
         writeRule(target, RuleRecord(record, rule), rule)
       end
-      # the same rule from another source, without `original`
+      # the same rule from another source
       record, rule = readRule(BigFloat, joinpath(in_dir, "WV15_triangle_5-7.yml"))
       writeRule(joinpath(in_dir, "same_5-7.yml"), RuleRecord(rule; reference="Pap15", digits=record.digits), rule)
       # a rule whose degree is wrong must be detected and skipped
@@ -49,7 +49,7 @@ include(joinpath(ROOT, "test", "conical.jl"))
       @test endswith(only(res.broken), "broken_3-3.yml")
       @test res.failures[1][2] == :expand_polynomials
 
-      # oldest original wins among identical rules: Rad48 for the 7-point rule
+      # the files are at another place, but the rule is the same: Rad48 for the 7-point rule
       tri = res.selected[:triangle]
       @test [e.id for e in tri[5].original] == ["Rad48"]
       @test ismissing(tri[3])  # no degree-3 rule in the input set (degree 3 entry was broken)
@@ -57,12 +57,36 @@ include(joinpath(ROOT, "test", "conical.jl"))
       text = read(joinpath(out_dir, "triangle.hh"), String)
       @test occursin("// Rule from: J. Radon", text)
       @test occursin("// Coefficients from:", text)
-      @test occursin("// Source: K. Gatermann", text)   # original == reference
+      @test occursin("// Source: K. Gatermann", text)   # the source is the first publication
       @test occursin("Rule from: A. H. Stroud", text)
       @test occursin("// Rule from: NoSuchKey99", read(joinpath(out_dir, "tetrahedron.hh"), String))
       for D in ("triangle", "tetrahedron", "hexahedron", "quadrilateral")
         @test isfile(joinpath(out_dir, D * ".hh"))
       end
+    end
+  end
+
+  @testset "Overview with one row for each rule" begin
+    mktempdir() do dir
+      for f in ("WV15/triangle/5-7", "WX03/triangle/5-7", "WV15/triangle/14-42", "WV15/triangle/18-67", "WV15/pyramid/4-10")
+        target = joinpath(dir, "rules", f * ".yml")
+        mkpath(dirname(target))
+        cp(joinpath(ROOT, "rules", "compact", f * ".yml"), target)
+      end
+      page(name) = filter(startswith(r"\| \d"), readlines(joinpath(dir, "out", name)))
+      redirect_stdout(() -> generate_rule_overview(joinpath(dir, "rules"), joinpath(dir, "out")), devnull)
+      rows = page("triangle.md")
+      @test length(rows) == 3
+      # the sources are sorted by their year
+      @test occursin(r"\| \[Rad48\]\(@cite\) \| \[WX03\]\(@cite\) \(.*\), \[WV15\]\(@cite\) \(.*\) \|$", rows[1])
+      @test occursin("| [Dun85b](@cite) | [WV15](@cite) (", rows[2])
+      @test occursin("| [WV15](@cite) | [WV15](@cite) (", rows[3])   # no credit
+      @test occursin("| [KYM13b](@cite) |", only(page("pyramid.md")))
+      @test occursin("[Triangle](triangle.md): 3 rules in 4 files", read(joinpath(dir, "out", "index.md"), String))
+
+      # without credits, the oldest source is used
+      redirect_stdout(() -> generate_rule_overview([joinpath(dir, "rules")], joinpath(dir, "out"); credits=String[]), devnull)
+      @test occursin("| [WX03](@cite) | [WX03](@cite) (", page("triangle.md")[1])
     end
   end
 

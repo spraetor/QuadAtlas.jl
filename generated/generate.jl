@@ -25,6 +25,7 @@ Base.include(@__MODULE__, joinpath(ROOT, "rules", "roots.jl"))
 const EXTERNAL = get(ENV, "QUADATLAS_EXTERNAL", "0") == "1"
 EXTERNAL && length(rule_roots()) < 2 && error("The rules in $EXTERNAL_RULES are missing")
 const RULES = EXTERNAL ? rule_roots() : first(rule_roots())
+const CREDITS = EXTERNAL ? credit_files() : credit_files()[1:1]
 # Output directory; `test/golden/check_generated.jl` redirects it to a temporary directory.
 const OUT = get(ENV, "QUADATLAS_GENERATED_DIR", EXTERNAL ? joinpath(EXTERNAL_RULES, "generated") : @__DIR__)
 
@@ -37,7 +38,7 @@ function isDUNE_rule(qr)
 end
 
 generate(joinpath(ROOT, "ext", "dune.templ.hh"), RULES, joinpath(OUT, "dune");
-  refOut = duneReferenceElement, filter = isDUNE_rule, precision = 64)
+  refOut = duneReferenceElement, filter = isDUNE_rule, precision = 64, credits = CREDITS)
 
 generate(joinpath(ROOT, "ext", "julia.templ.jl"), RULES, joinpath(OUT, "julia");
-  filter = isDUNE_rule, precision = 64)
+  filter = isDUNE_rule, precision = 64, credits = CREDITS)

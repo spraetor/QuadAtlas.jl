@@ -1,7 +1,6 @@
 schema: 2
 source:
   reference: 'LJ75'
-  original: ['Rad48']
   locator: 'Table 4, rule 51'
 domain: 'triangle'
 degree: 5

@@ -1,7 +1,6 @@
 schema: 2
 source:
   reference: 'ZCL09'
-  original: ['LJ75']
   locator: 'Section 4.1'
 domain: 'triangle'
 degree: 8

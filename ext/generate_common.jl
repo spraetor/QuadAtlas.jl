@@ -10,7 +10,7 @@ function _entry_year(entry)
   return tryparse(Int, year)
 end
 
-# The earliest year among the original publications of a candidate rule, falling back
+# The earliest year among the first publications of a candidate rule, falling back
 # to the year of the reference the coefficients are taken from.
 function _attribution_year(candidate)
   original = hasproperty(candidate, :original) ? candidate.original : ()
@@ -62,7 +62,7 @@ function default_chooser(qr1_entry, qr2_entry)
   return false
 end
 
-# Helpers for the rule overview (`_read_rule_file`, `_format_*`, ...) are defined in
+# Helpers for the rule overview (`_format_*`, ...) are defined in
 # docs/generate_rule_overview.jl, which is included by generate_rule_overview.jl.
 
 # The text of a number in the output, with `precision` digits after the decimal point
