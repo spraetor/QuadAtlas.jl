@@ -47,6 +47,32 @@ The main purpose of this repository is to help finite-element library developers
 
 The package includes generator templates for DUNE (`ext/dune.templ.hh`) and Julia (`ext/julia.templ.jl`).
 
+## Find rules
+A `RuleAtlas` has the properties of all rules in the database. `findRules` returns the rules with the given properties, and `readRule` reads the
+points and weights of one of them:
+
+```julia
+using QuadAtlas
+
+atlas = RuleAtlas()
+found = findRules(atlas, Triangle(); degree=5:8, quality=:PI)   # positive weights, all points inside
+findRules(atlas; reference="WV15", degree=5)                    # by source, the key in references.bib
+findRules(atlas, Tetrahedron(); max_points=50, filter=info -> info.margin > 0.01)
+
+info = first(found)
+info.npoints, info.symmetric, info.accuracy
+record, rule = readRule(info)
+record, rule = readRule(atlas, "WV15/triangle/5-7")             # by identifier, the path of the file
+```
+
+For each degree, the symmetric rules are first, then those with fewer points. The keyword `by` changes the order, for example `by=:npoints`. All
+qualities are included if no `quality` is given, only broken rules are not. `RuleAtlas(directory)` opens your own rule files.
+
+The properties are in the file `rules/index.tsv`. Update it after a change of the rule files or credits:
+```
+julia --project=rules rules/index.jl          # with --check, no file is changed
+```
+
 ## Expand compact rules
 A compact rule encodes symmetric orbits plus orbit parameters. Expanding it yields explicit quadrature coordinates and weights. The format of the rule files is described in
 [docs/src/format.md](docs/src/format.md).

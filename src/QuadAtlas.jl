@@ -62,14 +62,15 @@ include("io/schema_v1.jl")
 include("io/schema_v2.jl")
 include("io/files.jl")
 include("rules/credits.jl")
+include("rules/atlas.jl")
 
 export AbstractCube, AbstractDomain, AbstractGeometry, AbstractSimplex, AffineGeometry, AffineMap,
   AbstractPolySet, CompactQuadratureRule,
   Hexahedron, JacobiPolySet, LegacyCompactWeights, Line,
   ModalPolySet, MonomialPolySet, MultiLinearGeometry, OrbitBlock, OrbitKind, Point, Prism, Pyramid, QuadratureRule,
-  Quadrilateral, ReferenceElement, RefineResult, RuleFormatError, RuleRecord, Tetrahedron, Triangle, UnitMeasureWeights, WeightConvention
+  Quadrilateral, ReferenceElement, RefineResult, RuleAtlas, RuleFormatError, RuleInfo, RuleRecord, Tetrahedron, Triangle, UnitMeasureWeights, WeightConvention
 export isFullySymmetric, barycentricCoordinates, boundaryMargin, boundaryTolerance, canonical, cartesianCoordinates, catalogName, compact, coordinates, ctype, decodeWeight, default_chooser, diagnostics, dimension, domain, domaintype, duneReferenceElement, eachorbit, efficiency, encodeWeight, expand, frameMap,
-  detectSymmetryOrbits, facets, generate, generate_rule_overview, getCompactWeights, getOrbitWeights, getProperties, getQuality, getWeights, hasWeights, integrate, isConverged, isInside, isPositive, isPI,
+  detectSymmetryOrbits, facets, findRules, generate, generate_rule_overview, getCompactWeights, getOrbitWeights, getProperties, getQuality, getWeights, hasWeights, integrate, isConverged, isInside, isPositive, isPI,
   lebesgueConstant, legacyOrbitKinds, multiplicity, nparams, optimize, orbitCatalog, orbitCoordinates, orbitCoordinateType, orbitKind, orbitName, orbitParameters, orbitWeights, refine, position, quadratureAccuracy, readRule, region, ruleText, symmetryResidual, testQuadratureRule, testWeights, transform, validateRule,
   vertices, volume, volumeFactor, weightFactor, withoutWeights, withWeights, writeRule
 

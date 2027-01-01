@@ -1,0 +1,249 @@
+id	checksum	domain	degree	npoints	norbits	quality	symmetric	margin	amplification	accuracy	digits	status	family	reference	original	year
+Gat88/triangle/7-12	a4004b53	triangle	7	12	4	PI	false	0.03432	1.0	2.2e-65	65	refined		Gat88		1988
+Gun75/triangle/7-14	beb6c975	triangle	7	14	9	NO	false	-0.6045	1.006	6.8e-64	64	refined		Gun75		1975
+Hil77/triangle/3-4	2cde2da0	triangle	3	4	2	PI	false	0.07503	1.0	1.8e-64	64	refined		Hil77		1977
+Hil77/triangle/3-4-b	7e05213a	triangle	3	4	3	PB	false	0.0	1.0	1.4e-64	64	refined		Hil77		1977
+LJ75/triangle/11-27	dc109560	triangle	11	27	7	PO	true	-0.06922	1.0	7.5e-64	64	refined		LJ75		1975
+LJ75/triangle/11-28	07050de9	triangle	11	28	8	PB	true	0.0	1.0	1.2e-63	64	refined		LJ75		1975
+LJ75/triangle/2-3	c21d7bdb	triangle	2	3	1	PB	true	0.0	1.0	1.0e-64	64	published	analytic	LJ75	Str71	1971
+LJ75/triangle/2-4	9f7bc718	triangle	2	4	2	PB	true	0.0	1.0	2.9e-65	64	published	analytic	LJ75		1975
+LJ75/triangle/3-4	e83a0914	triangle	3	4	2	NI	true	0.2	2.125	1.0e-64	64	published	analytic	LJ75	HS56	1956
+LJ75/triangle/3-7	291f46d1	triangle	3	7	3	PB	true	0.0	1.0	2.6e-64	64	published	analytic	LJ75		1975
+LJ75/triangle/4-10	933f6749	triangle	4	10	3	NB	true	0.0	1.1	3.6e-64	64	published	analytic	LJ75		1975
+LJ75/triangle/4-6	c81af504	triangle	4	6	2	PI	true	0.09158	1.0	9.1e-64	64	refined		LJ75	Cow73	1973
+LJ75/triangle/4-9	5415d45b	triangle	4	9	3	PB	true	0.0	1.0	3.9e-64	64	published	analytic	LJ75		1975
+LJ75/triangle/5-10	fe53a648	triangle	5	10	4	PB	true	0.0	1.0	3.0e-64	64	published	analytic	LJ75		1975
+LJ75/triangle/5-7	9a3e2a4b	triangle	5	7	3	PI	true	0.05972	1.0	8.1e-64	64	published	analytic	LJ75	Rad48	1948
+LJ75/triangle/6-12	297c831b	triangle	6	12	3	PI	true	0.05315	1.0	8.6e-65	64	refined		LJ75	Cow73	1973
+LJ75/triangle/6-13	eada8487	triangle	6	13	4	PB	true	0.0	1.0	1.0e-63	64	refined		LJ75		1975
+LJ75/triangle/6-16	8b660fc3	triangle	6	16	5	NB	true	0.0	2.276	3.2e-64	64	published	analytic	LJ75		1975
+LJ75/triangle/7-13	c3c65ac3	triangle	7	13	4	NI	true	0.04869	1.299	5.2e-64	64	refined		LJ75	Cow73	1973
+LJ75/triangle/7-16	77bf1e1a	triangle	7	16	5	PB	true	0.0	1.0	2.5e-64	64	refined		LJ75		1975
+LJ75/triangle/8-16	1c755878	triangle	8	16	5	PI	true	0.008395	1.0	7.8e-64	64	refined		LJ75	LJ75	1975
+LJ75/triangle/8-16-ni	1a15ef4b	triangle	8	16	5	NI	true	0.03377	1.567	8.7e-64	64	refined		LJ75		1975
+LJ75/triangle/8-21	dc063f35	triangle	8	21	6	NB	true	0.0	2.698	4.8e-63	64	refined		LJ75		1975
+LJ75/triangle/9-19	103c5bcb	triangle	9	19	6	PI	true	0.02063	1.0	1.7e-63	64	refined		LJ75	LJ75	1975
+LJ75/triangle/9-22	f418a0d2	triangle	9	22	7	PB	true	0.0	1.0	8.8e-64	64	refined		LJ75		1975
+TWB05/triangle/11-28	f6de80f1	triangle	11	28	16	PB	false	0.0	1.0	1.1e-63	64	refined		TWB05		2005
+TWB05/triangle/13-36	fd3a8754	triangle	13	36	36	PI	false	0.003378	1.0	4.1e-65	68	refined		TWB05		2005
+TWB05/triangle/14-45	e137405e	triangle	14	45	10	PB	true	0.0	1.0	6.6e-64	64	refined		TWB05		2005
+TWB05/triangle/16-55	8244aeae	triangle	16	55	55	PB	false	0.0	1.0	3.9e-64	64	refined		TWB05		2005
+TWB05/triangle/18-66	079ed364	triangle	18	66	66	PI	false	0.00707	1.0	3.6e-65	67	refined		TWB05		2005
+TWB05/triangle/2-3	41adfe66	triangle	2	3	1	PI	true	0.1667	1.0	3.8e-64	64	refined		TWB05	Str71	1971
+TWB05/triangle/20-78	8cc56dcb	triangle	20	78	78	PI	false	0.002378	1.0	3.4e-65	68	refined		TWB05		2005
+TWB05/triangle/21-91	b99e4636	triangle	21	91	19	PI	true	0.003552	1.0	5.4e-65	65	refined		TWB05		2005
+TWB05/triangle/23-105	62615334	triangle	23	105	105	PI	false	0.0008514	1.0	4.4e-65	69	refined		TWB05		2005
+TWB05/triangle/25-120	06c84065	triangle	25	120	120	PB	false	0.0	1.0	5.8e-65	80	refined		TWB05		2005
+TWB05/triangle/4-6	ce121abc	triangle	4	6	2	PI	true	0.09158	1.0	2.0e-65	65	refined		TWB05	Cow73	1973
+TWB05/triangle/5-10	6d472fb2	triangle	5	10	10	PB	false	0.0	1.0	5.5e-64	64	refined		TWB05		2005
+TWB05/triangle/7-15	a15eb400	triangle	7	15	4	PB	true	0.0	1.0	4.9e-64	64	refined		TWB05		2005
+TWB05/triangle/9-21	b7c75aec	triangle	9	21	5	PI	true	0.03042	1.0	7.5e-65	65	refined		TWB05		2005
+Tay08/quadrilateral/10-22	f1f9ac82	quadrilateral	10	22	22	PI	false	0.01462	1.0	1.8e-64	64	refined		Tay08		2008
+Tay08/quadrilateral/12-31	f3cde50b	quadrilateral	12	31	31	PI	false	0.003739	1.0	3.0e-64	64	refined		Tay08		2008
+Tay08/triangle/10-24	dd36589f	triangle	10	24	24	PB	false	0.0	1.0	3.5e-64	64	refined		Tay08		2008
+Tay08/triangle/11-27	a09dc527	triangle	11	27	27	PI	false	0.002494	1.0	4.5e-64	64	refined		Tay08		2008
+Tay08/triangle/12-32	0cc46317	triangle	12	32	32	PB	false	0.0	1.0	4.9e-64	64	refined		Tay08		2008
+WHZ26/tetrahedron/1-1	0ca1e8e6	tetrahedron	1	1	1	PI	true	0.25	1.0	0.0	64	published		WHZ26	Str71	1971
+WHZ26/tetrahedron/10-79	bfe9c568	tetrahedron	10	79	10	PI	true	0.00361	1.0	4.2e-64	64	published		WHZ26		2026
+WHZ26/tetrahedron/11-100	0e2e2308	tetrahedron	11	100	10	PI	true	0.01649	1.0	7.2e-64	64	published		WHZ26		2026
+WHZ26/tetrahedron/12-124	397a789a	tetrahedron	12	124	13	PI	true	0.0067	1.0	6.5e-64	64	published		WHZ26		2026
+WHZ26/tetrahedron/13-145	d9de7cdc	tetrahedron	13	145	15	PI	true	0.008123	1.0	1.2e-63	64	published		WHZ26		2026
+WHZ26/tetrahedron/14-181	af82d844	tetrahedron	14	181	19	PI	true	0.001275	1.0	1.0e-63	64	published		WHZ26		2026
+WHZ26/tetrahedron/15-216	a3678700	tetrahedron	15	216	20	PI	true	0.002542	1.0	9.3e-64	64	published		WHZ26		2026
+WHZ26/tetrahedron/16-259	f777699d	tetrahedron	16	259	26	PI	true	5.831e-5	1.0	5.6e-64	64	published		WHZ26		2026
+WHZ26/tetrahedron/17-299	b47be5aa	tetrahedron	17	299	26	PI	true	0.001535	1.0	8.6e-64	64	published		WHZ26		2026
+WHZ26/tetrahedron/18-370	143b69be	tetrahedron	18	370	29	PI	true	0.001083	1.0	6.8e-64	64	published		WHZ26		2026
+WHZ26/tetrahedron/19-408	78f3d834	tetrahedron	19	408	32	PI	true	0.003721	1.0	1.2e-63	64	published		WHZ26		2026
+WHZ26/tetrahedron/2-4	cfc34e0e	tetrahedron	2	4	1	PI	true	0.1382	1.0	4.5e-64	64	published		WHZ26	Str71	1971
+WHZ26/tetrahedron/20-469	508d9f3f	tetrahedron	20	469	37	PI	true	0.002195	1.0	1.0e-63	64	published		WHZ26		2026
+WHZ26/tetrahedron/21-540	d3217ecd	tetrahedron	21	540	39	PI	true	0.002501	1.0	8.1e-64	64	published		WHZ26		2026
+WHZ26/tetrahedron/22-616	3143a0c0	tetrahedron	22	616	45	PI	true	0.001544	1.0	1.1e-63	64	published		WHZ26		2026
+WHZ26/tetrahedron/23-706	50af6f32	tetrahedron	23	706	48	PI	true	0.001153	1.0	8.3e-64	64	published		WHZ26		2026
+WHZ26/tetrahedron/24-756	ddf0bf4b	tetrahedron	24	756	57	PI	true	0.001005	1.0	8.7e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/25-904	a3973785	tetrahedron	25	904	63	PI	true	0.0004086	1.0	6.6e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/26-992	2ddfb5db	tetrahedron	26	992	65	PI	true	0.000802	1.0	6.9e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/27-1148	6c8a43fc	tetrahedron	27	1148	78	PI	true	0.0001498	1.0	1.5e-63	64	refined		WHZ26		2026
+WHZ26/tetrahedron/28-1200	d22986d8	tetrahedron	28	1200	80	PI	true	0.0002041	1.0	7.7e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/29-1405	c46a1ef6	tetrahedron	29	1405	89	PI	true	0.0001645	1.0	7.4e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/3-8	1b1ee67e	tetrahedron	3	8	2	PI	true	0.01714	1.0	9.6e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/30-1564	a8f7cb28	tetrahedron	30	1564	89	PI	true	0.001115	1.0	1.3e-63	64	refined		WHZ26		2026
+WHZ26/tetrahedron/31-1667	0e2a2c00	tetrahedron	31	1667	106	PI	true	0.0001455	1.0	1.1e-63	64	refined		WHZ26		2026
+WHZ26/tetrahedron/32-1768	b7d39478	tetrahedron	32	1768	113	PI	true	0.0005408	1.0	1.0e-63	64	refined		WHZ26		2026
+WHZ26/tetrahedron/33-1913	a641e501	tetrahedron	33	1913	123	PI	true	2.798e-5	1.0	9.8e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/34-2175	1a892d15	tetrahedron	34	2175	136	PI	true	6.501e-5	1.0	8.1e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/35-2352	e7cc9a57	tetrahedron	35	2352	148	PI	true	0.0003813	1.0	8.4e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/36-2652	17904d58	tetrahedron	36	2652	164	PI	true	0.0001009	1.0	7.5e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/37-2671	328814c3	tetrahedron	37	2671	164	PI	true	0.000148	1.0	6.9e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/38-3296	1520effb	tetrahedron	38	3296	183	PI	true	9.977e-5	1.0	1.1e-63	64	refined		WHZ26		2026
+WHZ26/tetrahedron/39-3436	28ddfb19	tetrahedron	39	3436	190	PI	true	4.496e-5	1.0	9.6e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/4-14	2272efa5	tetrahedron	4	14	3	PI	true	0.07152	1.0	1.1e-63	64	published		WHZ26		2026
+WHZ26/tetrahedron/40-3815	1f162399	tetrahedron	40	3815	239	PI	true	8.802e-7	1.0	9.5e-64	64	refined		WHZ26		2026
+WHZ26/tetrahedron/5-14	b283844c	tetrahedron	5	14	3	PI	true	0.0455	1.0	1.5e-63	64	published		WHZ26	WV15	2015
+WHZ26/tetrahedron/6-24	a2bf0d76	tetrahedron	6	24	4	PI	true	0.03299	1.0	6.9e-64	64	published		WHZ26	WV15	2015
+WHZ26/tetrahedron/7-35	635ec826	tetrahedron	7	35	5	PI	true	0.02127	1.0	4.9e-64	64	published		WHZ26	WV15	2015
+WHZ26/tetrahedron/8-46	ffd5f19f	tetrahedron	8	46	7	PI	true	0.005469	1.0	3.1e-64	64	published		WHZ26		2026
+WHZ26/tetrahedron/9-61	a7f7149b	tetrahedron	9	61	9	PI	true	0.0003769	1.0	5.3e-64	64	published		WHZ26		2026
+WHZ26/triangle/1-1	030cfcb2	triangle	1	1	1	PI	true	0.3333	1.0	0.0	64	published		WHZ26	Str71	1971
+WHZ26/triangle/10-25	6221beba	triangle	10	25	7	PI	true	0.00778	1.0	3.0e-64	64	published		WHZ26		2026
+WHZ26/triangle/11-28	bcc1d78c	triangle	11	28	8	PI	true	0.003332	1.0	7.0e-64	64	published		WHZ26		2026
+WHZ26/triangle/12-33	3dc251d2	triangle	12	33	8	PI	true	0.02132	1.0	9.4e-64	64	published		WHZ26		2026
+WHZ26/triangle/13-37	35f4f018	triangle	13	37	10	PI	true	0.007499	1.0	7.7e-64	64	published		WHZ26		2026
+WHZ26/triangle/14-42	fe8e4228	triangle	14	42	10	PI	true	0.001268	1.0	9.9e-64	64	published		WHZ26	Dun85b	1985
+WHZ26/triangle/15-49	8cf89495	triangle	15	49	12	PI	true	0.008379	1.0	7.7e-64	64	published		WHZ26		2026
+WHZ26/triangle/16-55	0e3907cc	triangle	16	55	13	PI	true	0.008537	1.0	4.2e-64	64	published		WHZ26		2026
+WHZ26/triangle/17-60	8d657409	triangle	17	60	14	PI	true	0.0004238	1.0	7.5e-64	64	published		WHZ26		2026
+WHZ26/triangle/18-67	bd5b7519	triangle	18	67	15	PI	true	0.003759	1.0	1.0e-63	64	published		WHZ26		2026
+WHZ26/triangle/19-73	a84a64be	triangle	19	73	17	PI	true	0.002185	1.0	1.3e-63	64	published		WHZ26		2026
+WHZ26/triangle/2-3	937248c3	triangle	2	3	1	PI	true	0.1667	1.0	3.8e-64	64	published		WHZ26	Str71	1971
+WHZ26/triangle/20-79	80034bca	triangle	20	79	18	PI	true	0.004855	1.0	7.5e-64	64	published		WHZ26	WV15	2015
+WHZ26/triangle/21-87	ba3b8f28	triangle	21	87	19	PI	true	0.005984	1.0	9.3e-64	64	published		WHZ26		2026
+WHZ26/triangle/22-97	5f421628	triangle	22	97	21	PI	true	0.001132	1.0	5.7e-64	64	published		WHZ26		2026
+WHZ26/triangle/23-103	90510e88	triangle	23	103	23	PI	true	0.002844	1.0	9.8e-64	64	published		WHZ26		2026
+WHZ26/triangle/24-111	c78c2583	triangle	24	111	24	PI	true	0.00149	1.0	7.4e-64	64	published		WHZ26		2026
+WHZ26/triangle/25-121	711cd8b6	triangle	25	121	25	PI	true	0.001047	1.0	8.9e-64	64	published		WHZ26		2026
+WHZ26/triangle/26-130	e5ec8b51	triangle	26	130	28	PI	true	0.001714	1.0	1.1e-63	64	published		WHZ26		2026
+WHZ26/triangle/27-139	2c8447e1	triangle	27	139	30	PI	true	0.0005269	1.0	1.6e-63	64	published		WHZ26		2026
+WHZ26/triangle/28-148	5528065d	triangle	28	148	31	PI	true	0.00106	1.0	1.1e-63	64	published		WHZ26		2026
+WHZ26/triangle/29-159	4261a1eb	triangle	29	159	33	PI	true	0.002323	1.0	1.0e-63	64	published		WHZ26		2026
+WHZ26/triangle/3-6	d8ef2267	triangle	3	6	2	PI	true	0.1082	1.0	5.6e-64	64	published		WHZ26		2026
+WHZ26/triangle/30-169	20e6d5a1	triangle	30	169	35	PI	true	0.001118	1.0	7.0e-64	64	published		WHZ26		2026
+WHZ26/triangle/31-181	404db178	triangle	31	181	37	PI	true	0.0008	1.0	7.3e-64	64	published		WHZ26		2026
+WHZ26/triangle/32-192	b118ed70	triangle	32	192	39	PI	true	0.002247	1.0	9.9e-64	64	published		WHZ26		2026
+WHZ26/triangle/33-202	e1d2a0b2	triangle	33	202	42	PI	true	0.0001705	1.0	7.1e-64	64	published		WHZ26		2026
+WHZ26/triangle/34-214	7785cb26	triangle	34	214	43	PI	true	0.001573	1.0	7.7e-64	64	published		WHZ26		2026
+WHZ26/triangle/35-226	27a78e1c	triangle	35	226	45	PI	true	0.0003032	1.0	1.1e-63	64	published		WHZ26		2026
+WHZ26/triangle/36-240	5b4daa57	triangle	36	240	47	PI	true	0.00323	1.0	7.1e-64	64	published		WHZ26		2026
+WHZ26/triangle/37-250	d4df6b52	triangle	37	250	50	PI	true	0.001135	1.0	1.2e-63	64	published		WHZ26		2026
+WHZ26/triangle/38-265	b6d65abe	triangle	38	265	53	PI	true	0.000123	1.0	1.2e-63	64	published		WHZ26		2026
+WHZ26/triangle/39-277	f9c1e7db	triangle	39	277	55	PI	true	0.001365	1.0	1.3e-63	64	published		WHZ26		2026
+WHZ26/triangle/4-6	125fe468	triangle	4	6	2	PI	true	0.09158	1.0	9.1e-64	64	published		WHZ26	Cow73	1973
+WHZ26/triangle/40-292	1504cbde	triangle	40	292	58	PI	true	0.0005105	1.0	1.2e-63	64	published		WHZ26		2026
+WHZ26/triangle/41-304	28e85b16	triangle	41	304	60	PI	true	0.002149	1.0	8.6e-64	64	published		WHZ26		2026
+WHZ26/triangle/42-321	fc2045e8	triangle	42	321	62	PI	true	0.001102	1.0	7.3e-64	64	published		WHZ26		2026
+WHZ26/triangle/43-337	21dc961b	triangle	43	337	66	PI	true	0.0006307	1.0	8.0e-64	64	published		WHZ26		2026
+WHZ26/triangle/44-349	04c97c43	triangle	44	349	68	PI	true	0.0004727	1.0	1.0e-63	64	published		WHZ26		2026
+WHZ26/triangle/45-367	675a3c87	triangle	45	367	71	PI	true	0.0009136	1.0	1.3e-63	64	published		WHZ26		2026
+WHZ26/triangle/46-382	027cbc66	triangle	46	382	74	PI	true	0.0009634	1.0	1.0e-63	64	published		WHZ26		2026
+WHZ26/triangle/47-397	fa7ee602	triangle	47	397	77	PI	true	0.0003316	1.0	7.2e-64	64	published		WHZ26		2026
+WHZ26/triangle/48-415	d4c828a0	triangle	48	415	79	PI	true	0.001493	1.0	8.5e-64	64	published		WHZ26		2026
+WHZ26/triangle/49-430	b6b35204	triangle	49	430	82	PI	true	0.0005062	1.0	5.9e-64	64	published		WHZ26		2026
+WHZ26/triangle/5-7	60473e5a	triangle	5	7	3	PI	true	0.05972	1.0	8.1e-64	64	published		WHZ26	Rad48	1948
+WHZ26/triangle/50-448	e08471ba	triangle	50	448	86	PI	true	0.0002617	1.0	9.3e-64	64	published		WHZ26		2026
+WHZ26/triangle/51-468	cc3d5825	triangle	51	468	88	PI	true	0.001003	1.0	1.1e-63	64	published		WHZ26		2026
+WHZ26/triangle/52-484	b053722e	triangle	52	484	92	PI	true	0.0007453	1.0	9.7e-64	64	published		WHZ26		2026
+WHZ26/triangle/53-504	ccd2501e	triangle	53	504	96	PI	true	0.0009849	1.0	1.1e-63	64	published		WHZ26		2026
+WHZ26/triangle/54-522	c0d98e9a	triangle	54	522	98	PI	true	0.0005422	1.0	1.2e-63	64	published		WHZ26		2026
+WHZ26/triangle/55-541	452fe0e6	triangle	55	541	102	PI	true	0.001395	1.0	8.1e-64	64	refined		WHZ26		2026
+WHZ26/triangle/56-561	94e8af04	triangle	56	561	105	PI	true	0.000588	1.0	8.6e-64	64	refined		WHZ26		2026
+WHZ26/triangle/57-579	4efbf227	triangle	57	579	108	PI	true	0.0003573	1.0	1.0e-63	64	refined		WHZ26		2026
+WHZ26/triangle/58-598	9e76ee6f	triangle	58	598	113	PI	true	0.0006017	1.0	8.0e-64	64	refined		WHZ26		2026
+WHZ26/triangle/59-628	cbe859ea	triangle	59	628	118	PI	true	0.0005973	1.0	9.5e-64	64	refined		WHZ26		2026
+WHZ26/triangle/6-12	b59d1e5f	triangle	6	12	3	PI	true	0.05315	1.0	8.6e-65	64	published		WHZ26	Cow73	1973
+WHZ26/triangle/60-649	74f9531e	triangle	60	649	122	PI	true	0.0005628	1.0	1.4e-63	64	refined		WHZ26		2026
+WHZ26/triangle/61-670	1287c5ed	triangle	61	670	125	PI	true	6.614e-5	1.0	1.1e-63	64	refined		WHZ26		2026
+WHZ26/triangle/62-693	cecb545d	triangle	62	693	122	PI	true	0.001099	1.0	6.9e-64	64	refined		WHZ26		2026
+WHZ26/triangle/63-709	5729c420	triangle	63	709	132	PI	true	0.0002708	1.0	1.4e-63	64	refined		WHZ26		2026
+WHZ26/triangle/64-724	bcd11e5a	triangle	64	724	135	PI	true	0.000313	1.0	9.2e-64	64	refined		WHZ26		2026
+WHZ26/triangle/65-748	408a086f	triangle	65	748	139	PI	true	0.0008167	1.0	9.9e-64	64	refined		WHZ26		2026
+WHZ26/triangle/66-793	60096308	triangle	66	793	149	PI	true	0.0004458	1.0	1.2e-63	64	refined		WHZ26		2026
+WHZ26/triangle/67-808	cf8768ac	triangle	67	808	150	PI	true	9.683e-5	1.0	1.2e-63	64	refined		WHZ26		2026
+WHZ26/triangle/68-829	ffd67edd	triangle	68	829	154	PI	true	7.751e-5	1.0	9.8e-64	64	refined		WHZ26		2026
+WHZ26/triangle/69-865	f6044c6f	triangle	69	865	162	PI	true	0.0001862	1.0	9.3e-64	64	refined		WHZ26		2026
+WHZ26/triangle/7-15	9d08cf90	triangle	7	15	4	PI	true	0.04373	1.0	1.7e-64	64	published		WHZ26		2026
+WHZ26/triangle/70-868	bdd2cbf5	triangle	70	868	160	PI	true	0.0004205	1.0	1.1e-63	64	refined		WHZ26		2026
+WHZ26/triangle/71-913	d5947611	triangle	71	913	170	PI	true	0.0004813	1.0	9.2e-64	64	refined		WHZ26		2026
+WHZ26/triangle/72-931	3dd03f1b	triangle	72	931	174	PI	true	0.0005572	1.0	7.2e-64	64	refined		WHZ26		2026
+WHZ26/triangle/73-936	9ad98c6b	triangle	73	936	171	PI	true	0.0003677	1.0	1.2e-63	64	refined		WHZ26		2026
+WHZ26/triangle/74-1000	d237fd73	triangle	74	1000	186	PI	true	0.0001161	1.0	1.1e-63	64	refined		WHZ26		2026
+WHZ26/triangle/75-1024	d873e5d0	triangle	75	1024	190	PI	true	9.472e-5	1.0	8.0e-64	64	refined		WHZ26		2026
+WHZ26/triangle/76-1033	92465f35	triangle	76	1033	192	PI	true	0.0005313	1.0	1.1e-63	64	refined		WHZ26		2026
+WHZ26/triangle/77-1081	87de2e0c	triangle	77	1081	201	PI	true	0.0001957	1.0	9.8e-64	64	refined		WHZ26		2026
+WHZ26/triangle/78-1099	afd08287	triangle	78	1099	204	PI	true	0.000266	1.0	8.4e-64	64	refined		WHZ26		2026
+WHZ26/triangle/79-1117	8bc08739	triangle	79	1117	204	PI	true	7.048e-5	1.0	8.9e-64	64	refined		WHZ26		2026
+WHZ26/triangle/8-16	f18ae725	triangle	8	16	5	PI	true	0.008395	1.0	7.8e-64	64	published		WHZ26	LJ75	1975
+WHZ26/triangle/80-1129	98bc0616	triangle	80	1129	206	PI	true	0.000229	1.0	1.3e-63	64	refined		WHZ26		2026
+WHZ26/triangle/81-1174	6f200d66	triangle	81	1174	214	PI	true	2.056e-5	1.0	1.1e-63	64	refined		WHZ26		2026
+WHZ26/triangle/82-1188	c75aab64	triangle	82	1188	208	PI	true	0.0006126	1.0	7.1e-64	64	refined		WHZ26		2026
+WHZ26/triangle/83-1222	80bf69ab	triangle	83	1222	222	PI	true	0.0001658	1.0	1.0e-63	64	refined		WHZ26		2026
+WHZ26/triangle/84-1261	e8e2cec6	triangle	84	1261	232	PI	true	0.0004809	1.0	9.2e-64	64	refined		WHZ26		2026
+WHZ26/triangle/9-19	0bf7c3b8	triangle	9	19	6	PI	true	0.02063	1.0	1.7e-63	64	published		WHZ26	LJ75	1975
+WV15/hexahedron/1-1	fef15d5a	hexahedron	1	1	1	PI	true	1.0	1.0	0.0	1	published		WV15		2015
+WV15/hexahedron/11-90	061c9b96	hexahedron	11	90	7	PI	true	0.0349	1.0	1.7e-64	64	refined		WV15		2015
+WV15/hexahedron/3-6	d5a494bc	hexahedron	3	6	1	PB	true	0.0	1.0	2.0e-64	64	refined		WV15		2015
+WV15/hexahedron/5-14	a4940319	hexahedron	5	14	2	PI	true	0.2042	1.0	2.4e-64	64	refined		WV15		2015
+WV15/hexahedron/7-34	d1f5f89c	hexahedron	7	34	4	PI	true	0.01191	1.0	1.5e-64	64	refined		WV15		2015
+WV15/hexahedron/9-58	17e0f5eb	hexahedron	9	58	5	PI	true	0.06147	1.0	2.3e-64	64	refined		WV15		2015
+WV15/prism/1-1	eccff64b	prism	1	1	1	PI		0.3333	1.0	0.0	1	published		WV15		2015
+WV15/prism/10-85	1469c680	prism	10	85	14	PB		0.0	1.0	3.0e-64	64	refined		WV15		2015
+WV15/prism/2-5	3618428a	prism	2	5	2	PB		0.0	1.0	4.1e-64	64	refined		WV15		2015
+WV15/prism/3-8	43520c82	prism	3	8	2	PI		2.416e-6	1.0	2.8e-64	64	refined		WV15		2015
+WV15/prism/4-11	6f5e67d4	prism	4	11	3	PI		0.06269	1.0	7.8e-64	64	refined		WV15		2015
+WV15/prism/5-16	27cd0ece	prism	5	16	4	PI		0.0254	1.0	4.4e-64	64	refined		WV15		2015
+WV15/prism/6-28	5456dfeb	prism	6	28	6	PI		0.009164	1.0	3.5e-64	64	refined		WV15		2015
+WV15/prism/7-35	d056e3c3	prism	7	35	6	PI		0.008338	1.0	3.9e-64	64	refined		WV15		2015
+WV15/prism/8-46	e4d96057	prism	8	46	9	PI		0.008588	1.0	7.7e-64	64	refined		WV15		2015
+WV15/prism/9-60	cbecab14	prism	9	60	11	PI		0.00107	1.0	7.0e-64	64	refined		WV15		2015
+WV15/pyramid/1-1	4bd56d72	pyramid	1	1	1	PI		0.5	1.0	0.0	64	refined		WV15		2015
+WV15/pyramid/10-83	72c44092	pyramid	10	83	19	PI		0.01387	1.0	2.5e-64	64	refined		WV15		2015
+WV15/pyramid/2-5	d2943b7c	pyramid	2	5	2	PI		0.1357	1.0	9.3e-65	64	refined		WV15		2015
+WV15/pyramid/3-6	7a363f9f	pyramid	3	6	3	PI		1.135e-8	1.0	1.7e-64	64	refined		WV15		2015
+WV15/pyramid/4-10	e3a3e7db	pyramid	4	10	4	PI		0.02703	1.0	2.1e-64	64	refined		WV15	KYM13b	2013
+WV15/pyramid/5-15	f873f888	pyramid	5	15	6	PI		1.298e-8	1.0	2.7e-64	64	refined		WV15		2015
+WV15/pyramid/6-24	5cc4c1a5	pyramid	6	24	9	PB		0.0	1.0	2.0e-64	64	refined		WV15		2015
+WV15/pyramid/7-31	613b2dde	pyramid	7	31	10	PI		1.795e-10	1.0	2.1e-64	64	refined		WV15		2015
+WV15/pyramid/8-47	614fa116	pyramid	8	47	13	PI		1.465e-8	1.0	2.3e-64	64	refined		WV15		2015
+WV15/pyramid/9-62	5b7c7e92	pyramid	9	62	16	PI		8.45e-9	1.0	3.0e-64	64	refined		WV15		2015
+WV15/quadrilateral/1-1	6920934c	quadrilateral	1	1	1	PI	true	1.0	1.0	0.0	1	published		WV15		2015
+WV15/quadrilateral/11-28	eda53bb2	quadrilateral	11	28	5	PI	true	0.04837	1.0	2.9e-64	64	refined		WV15		2015
+WV15/quadrilateral/13-37	b8d0bc33	quadrilateral	13	37	8	PI	true	0.01654	1.0	3.8e-64	64	refined		WV15		2015
+WV15/quadrilateral/15-48	5f05d292	quadrilateral	15	48	8	PI	true	0.0195	1.0	2.7e-64	64	refined		WV15		2015
+WV15/quadrilateral/17-60	a12ffd94	quadrilateral	17	60	11	PI	true	0.01291	1.0	4.0e-64	64	refined		WV15		2015
+WV15/quadrilateral/19-72	b06ab6aa	quadrilateral	19	72	12	PI	true	0.007835	1.0	2.9e-64	64	refined		WV15		2015
+WV15/quadrilateral/21-85	1d3406c5	quadrilateral	21	85	15	PI	true	0.009545	1.0	4.5e-64	64	refined		WV15		2015
+WV15/quadrilateral/3-4	946649e0	quadrilateral	3	4	1	PI	true	0.4226	1.0	6.2e-65	64	refined		WV15		2015
+WV15/quadrilateral/5-8	cac817aa	quadrilateral	5	8	2	PI	true	0.1181	1.0	1.1e-64	64	refined		WV15		2015
+WV15/quadrilateral/7-12	6657fc09	quadrilateral	7	12	3	PI	true	0.07418	1.0	1.9e-64	64	refined		WV15		2015
+WV15/quadrilateral/9-20	5d88bbda	quadrilateral	9	20	4	PI	true	0.06034	1.0	9.9e-65	64	refined		WV15		2015
+WV15/tetrahedron/1-1	17f329a6	tetrahedron	1	1	1	PI	true	0.25	1.0	0.0	1	published		WV15	Str71	1971
+WV15/tetrahedron/10-81	1b612c36	tetrahedron	10	81	9	PI	true	0.006138	1.0	5.4e-64	64	refined		WV15		2015
+WV15/tetrahedron/2-4	e4a5924a	tetrahedron	2	4	1	PI	true	0.1382	1.0	4.5e-64	64	refined		WV15	Str71	1971
+WV15/tetrahedron/3-8	088b0b3c	tetrahedron	3	8	2	PI	true	0.01551	1.0	7.9e-64	64	refined		WV15		2015
+WV15/tetrahedron/5-14	1e9bc707	tetrahedron	5	14	3	PI	true	0.0455	1.0	9.4e-65	65	refined		WV15	WV15	2015
+WV15/tetrahedron/6-24	060123c5	tetrahedron	6	24	4	PI	true	0.03299	1.0	2.1e-65	65	refined		WV15	WV15	2015
+WV15/tetrahedron/7-35	939478cf	tetrahedron	7	35	5	PI	true	0.02127	1.0	6.3e-65	65	refined		WV15	WV15	2015
+WV15/tetrahedron/8-46	aba67a4b	tetrahedron	8	46	7	PI	true	0.007924	1.0	7.6e-64	64	refined		WV15		2015
+WV15/tetrahedron/9-59	a1c5f26a	tetrahedron	9	59	9	PI	true	6.198e-10	1.0	1.7e-63	64	refined		WV15		2015
+WV15/triangle/1-1	be7c140a	triangle	1	1	1	PI	true	0.3333	1.0	0.0	1	published		WV15	Str71	1971
+WV15/triangle/10-25	0482a8ed	triangle	10	25	6	PI	true	0.02837	1.0	3.4e-64	64	refined		WV15		2015
+WV15/triangle/11-28	b6a7cdf0	triangle	11	28	8	PI	true	0.007325	1.0	1.2e-63	64	refined		WV15		2015
+WV15/triangle/12-33	07c3cf36	triangle	12	33	8	PI	true	0.02138	1.0	4.8e-65	65	refined		WV15		2015
+WV15/triangle/13-37	0a3488fb	triangle	13	37	9	PI	true	0.005126	1.0	8.3e-64	64	refined		WV15		2015
+WV15/triangle/14-42	cffa0116	triangle	14	42	10	PI	true	0.001268	1.0	9.1e-64	64	refined		WV15	Dun85b	1985
+WV15/triangle/15-49	4eb3fa40	triangle	15	49	12	PI	true	0.009139	1.0	9.0e-64	64	refined		WV15		2015
+WV15/triangle/16-55	7654f08e	triangle	16	55	13	PB	true	0.0	1.0	4.3e-64	64	refined		WV15		2015
+WV15/triangle/17-60	5fbffd39	triangle	17	60	13	PI	true	0.01158	1.0	5.3e-65	65	refined		WV15		2015
+WV15/triangle/18-67	8a932d81	triangle	18	67	15	PI	true	0.0005484	1.0	8.2e-65	65	refined		WV15		2015
+WV15/triangle/19-73	39130c84	triangle	19	73	17	PI	true	0.002069	1.0	8.5e-64	64	refined		WV15		2015
+WV15/triangle/2-3	13f30a05	triangle	2	3	1	PI	true	0.1667	1.0	3.8e-64	64	refined		WV15	Str71	1971
+WV15/triangle/20-79	ab96beb6	triangle	20	79	18	PI	true	0.004855	1.0	7.4e-65	65	refined		WV15	WV15	2015
+WV15/triangle/4-6	14917dcd	triangle	4	6	2	PI	true	0.09158	1.0	9.1e-64	64	refined		WV15	Cow73	1973
+WV15/triangle/5-7	4fca08c8	triangle	5	7	3	PI	true	0.05972	1.0	8.1e-64	64	refined		WV15	Rad48	1948
+WV15/triangle/6-12	1dbffb8b	triangle	6	12	3	PI	true	0.05315	1.0	1.3e-64	64	refined		WV15	Cow73	1973
+WV15/triangle/7-15	c744eee1	triangle	7	15	4	PI	true	0.03373	1.0	8.1e-64	64	refined		WV15		2015
+WV15/triangle/8-16	e37f6030	triangle	8	16	5	PI	true	0.008395	1.0	7.5e-64	64	refined		WV15	LJ75	1975
+WV15/triangle/9-19	e2333812	triangle	9	19	6	PI	true	0.02063	1.0	1.7e-63	64	refined		WV15	LJ75	1975
+WX03/triangle/10-25	70527da2	triangle	10	25	7	PI	true	0.004269	1.0	5.0e-64	64	refined		WX03		2003
+WX03/triangle/15-54	55572bb9	triangle	15	54	12	PI	true	0.005144	1.0	6.8e-64	64	refined		WX03		2003
+WX03/triangle/20-85	9508b072	triangle	20	85	19	PI	true	0.001501	1.0	5.8e-64	64	refined		WX03		2003
+WX03/triangle/25-126	6a17172e	triangle	25	126	26	PI	true	0.001292	1.0	5.0e-64	64	refined		WX03		2003
+WX03/triangle/30-175	45fd6a30	triangle	30	175	36	PI	true	0.0009254	1.0	9.4e-64	64	refined		WX03		2003
+WX03/triangle/5-7	4bcf80fb	triangle	5	7	3	PI	true	0.05972	1.0	8.1e-64	64	refined		WX03	Rad48	1948
+XG10/hexahedron/5-13	0eb1f192	hexahedron	5	13	13	PI	false	0.08757	1.0	1.5e-64	64	corrected		XG10		2010
+XG10/triangle/10-24	a5f7ff27	triangle	10	24	14	PI	false	0.02204	1.0	3.2e-65	66	refined		XG10		2010
+XG10/triangle/30-168	527a69ad	triangle	30	168	56	PI	false	0.003574	1.0	6.1e-65	65	refined		XG10		2010
+XG10/triangle/50-453	5e482d12	triangle	50	453	84	PI	true	0.0008568	1.0	7.5e-65	65	refined		XG10		2010
+ZCL09/tetrahedron/14-236	d003be88	tetrahedron	14	236	16	PI	true	0.003598	1.0	9.2e-64	64	refined		ZCL09		2009
+ZCL09/tetrahedron/8-46	2a25924a	tetrahedron	8	46	7	PI	true	0.01046	1.0	9.2e-64	64	refined		ZCL09		2009
+ZCL09/triangle/14-46	73c54851	triangle	14	46	12	PI	true	0.007125	1.0	1.2e-63	64	refined		ZCL09		2009
+ZCL09/triangle/20-88	115154f0	triangle	20	88	18	PI	true	0.002697	1.0	9.3e-64	64	refined		ZCL09		2009
+ZCL09/triangle/8-16	aca220e0	triangle	8	16	5	PI	true	0.008395	1.0	7.5e-64	64	refined		ZCL09	LJ75	1975

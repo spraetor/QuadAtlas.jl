@@ -5,6 +5,7 @@ using QuadAtlas
 using Test
 
 @testset "QuadAtlas.jl" begin
+    include("atlas.jl")
     include("positional.jl")
     include("conical.jl")
     include("barycentriccoordinates.jl")

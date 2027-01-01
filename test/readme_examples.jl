@@ -11,7 +11,7 @@ include("readme_blocks.jl")
   # Not executed: the installation, examples with the extension (see test/export/runtests.jl), and the
   # part of generated/generate.jl
   examples = filter(code -> !occursin(r"Pkg\.add|using OteraEngine|isDUNE_rule", code), readme_examples())
-  @test length(examples) == 9
+  @test length(examples) == 10
   @testset "Example $i" for (i, code) in enumerate(examples)
     mktempdir() do dir
       cd(dir) do
