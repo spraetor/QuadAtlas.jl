@@ -154,8 +154,8 @@ generate("ext/dune.templ.hh", "rules/compact", "generated/dune";
   are considered. Every point must be inside by a margin of `1e-12` (see
   `boundaryMargin`): a rule with a point at distance `1e-17` from the boundary is a
   boundary rule up to the rounding of the published data.
-- On simplices the rules must be fully symmetric (`isFullySymmetric`: invariant under all
-  permutations of the vertices), so that the result of a quadrature does not depend on
+- On simplices, squares and cubes the rules must be fully symmetric (`isFullySymmetric`: invariant under all
+  symmetries of the element), so that the result of a quadrature does not depend on
   the numbering of the vertices of an element. The database has only few fully symmetric PI
   triangle rules of degree 25 to 49 (25 and 30), so for triangles this is required up to degree 24
   only (`SYMMETRIC_UP_TO`); the property list in the generated comment says
