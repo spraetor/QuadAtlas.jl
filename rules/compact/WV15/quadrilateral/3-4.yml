@@ -3,16 +3,17 @@ source:
   reference: 'WV15'
 domain: 'quadrilateral'
 degree: 3
-status: 'published'
+status: 'refined'
 quality: 'PI'
 verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
-  value: '1.8e-33'
-digits: 33
+  value: '6.2e-65'
+note: 'refined from 33 digits, largest change 4.6e-34'
+digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
 orbits:
   - kind: 'd4_aa'
-    parameters: ['5.77350269189625764509148780501957e-01']
+    parameters: ['5.773502691896257645091487805019574556476017512701268760186023265e-01']
     weight: '2.5e-01'

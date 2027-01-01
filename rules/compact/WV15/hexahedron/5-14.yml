@@ -3,19 +3,20 @@ source:
   reference: 'WV15'
 domain: 'hexahedron'
 degree: 5
-status: 'published'
+status: 'refined'
 quality: 'PI'
 verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
-  value: '1.8e-33'
-digits: 36
+  value: '2.4e-64'
+note: 'refined from 33 digits, largest change 4.3e-34'
+digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
 orbits:
   - kind: 'symm_r00'
-    parameters: ['7.95822425754221463264548820476136e-01']
-    weight: '1.10803324099722991689750692520775625e-01'
+    parameters: ['7.958224257542214632645488204761358461559286834428444668961615335e-01']
+    weight: '1.108033240997229916897506925207756232686980609418282548476454294e-01'
   - kind: 'symm_rrr'
-    parameters: ['7.58786910639328146269034278112267e-01']
-    weight: '4.189750692520775623268698060941825e-02'
+    parameters: ['7.587869106393281462690342781122674276441125639702901794971577937e-01']
+    weight: '4.189750692520775623268698060941828254847645429362880886426592798e-02'

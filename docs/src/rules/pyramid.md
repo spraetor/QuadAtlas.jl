@@ -19,13 +19,13 @@ The column *Orbits* contains the number of orbits of each kind, see
 
 | Degree | Points | Accuracy | Quality | Weights | Margin | E | Symmetric | Status | Family | Orbits | Original | Reference |
 | ---: | ---: | ---: | :---: | :---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | 1 | `1.2e-33` | PI | 1.0e+00 … 1.0e+00 | 5.0e-01 | 1.00 | – | published |  | 1 zero2_z |  | [WV15](@cite) |
-| 2 | 5 | `1.5e-33` | PI | 1.9e-01 … 2.3e-01 | 1.4e-01 | 0.50 | – | published |  | 1 zero2_z, 1 d4_a0_z |  | [WV15](@cite) |
-| 3 | 6 | `1.5e-33` | PI | 1.1e-01 … 2.5e-01 | 1.1e-08 | 0.83 | – | published |  | 2 zero2_z, 1 d4_aa_z |  | [WV15](@cite) |
-| 4 | 10 | `2.2e-33` | PI | 6.4e-02 … 2.1e-01 | 2.7e-02 | 0.88 | – | published |  | 2 zero2_z, 1 d4_a0_z, 1 d4_aa_z |  | [WV15](@cite) |
-| 5 | 15 | `1.9e-33` | PI | 4.0e-02 … 1.7e-01 | 1.3e-08 | 0.93 | – | published |  | 3 zero2_z, 1 d4_a0_z, 2 d4_aa_z |  | [WV15](@cite) |
-| 6 | 24 | `2.3e-33` | PB | 4.3e-03 … 1.2e-01 | 0 | 0.88 | – | published |  | 4 zero2_z, 2 d4_a0_z, 3 d4_aa_z |  | [WV15](@cite) |
-| 7 | 31 | `2.7e-33` | PI | 1.3e-02 … 1.0e-01 | 1.8e-10 | 0.97 | – | published |  | 3 zero2_z, 2 d4_a0_z, 5 d4_aa_z |  | [WV15](@cite) |
-| 8 | 47 | `4.8e-33` | PI | 2.6e-03 … 8.7e-02 | 1.5e-08 | 0.88 | – | published |  | 3 zero2_z, 3 d4_a0_z, 6 d4_aa_z, 1 d4_ab_z |  | [WV15](@cite) |
-| 9 | 62 | `4.6e-33` | PI | 2.1e-03 … 3.7e-02 | 8.5e-09 | 0.89 | – | published |  | 2 zero2_z, 4 d4_a0_z, 9 d4_aa_z, 1 d4_ab_z |  | [WV15](@cite) |
-| 10 | 83 | `5.0e-33` | PI | 2.4e-03 … 4.7e-02 | 1.4e-02 | 0.86 | – | published |  | 3 zero2_z, 3 d4_a0_z, 9 d4_aa_z, 4 d4_ab_z |  | [WV15](@cite) |
+| 1 | 1 | `0` | PI | 1.0e+00 … 1.0e+00 | 5.0e-01 | 1.00 | – | refined |  | 1 zero2_z |  | [WV15](@cite) (refined from 33 digits, largest change 1.2e-33) |
+| 2 | 5 | `9.3e-65` | PI | 1.9e-01 … 2.3e-01 | 1.4e-01 | 0.50 | – | refined |  | 1 zero2_z, 1 d4_a0_z |  | [WV15](@cite) (refined from 33 digits, largest change 2.8e-34) |
+| 3 | 6 | `1.7e-64` | PI | 1.1e-01 … 2.5e-01 | 1.1e-08 | 0.83 | – | refined |  | 2 zero2_z, 1 d4_aa_z |  | [WV15](@cite) (refined from 33 digits, largest change 3.3e-34) |
+| 4 | 10 | `2.1e-64` | PI | 6.4e-02 … 2.1e-01 | 2.7e-02 | 0.88 | – | refined |  | 2 zero2_z, 1 d4_a0_z, 1 d4_aa_z |  | [WV15](@cite) (refined from 33 digits, largest change 4.6e-34) |
+| 5 | 15 | `2.7e-64` | PI | 4.0e-02 … 1.7e-01 | 1.3e-08 | 0.93 | – | refined |  | 3 zero2_z, 1 d4_a0_z, 2 d4_aa_z |  | [WV15](@cite) (refined from 33 digits, largest change 4.3e-34) |
+| 6 | 24 | `2.0e-64` | PB | 4.3e-03 … 1.2e-01 | 0 | 0.88 | – | refined |  | 4 zero2_z, 2 d4_a0_z, 3 d4_aa_z |  | [WV15](@cite) (refined from 33 digits, largest change 4.2e-34) |
+| 7 | 31 | `2.1e-64` | PI | 1.3e-02 … 1.0e-01 | 1.8e-10 | 0.97 | – | refined |  | 3 zero2_z, 2 d4_a0_z, 5 d4_aa_z |  | [WV15](@cite) (refined from 33 digits, largest change 4.8e-34) |
+| 8 | 47 | `2.3e-64` | PI | 2.6e-03 … 8.7e-02 | 1.5e-08 | 0.88 | – | refined |  | 3 zero2_z, 3 d4_a0_z, 6 d4_aa_z, 1 d4_ab_z |  | [WV15](@cite) (refined from 33 digits, largest change 4.9e-34) |
+| 9 | 62 | `3.0e-64` | PI | 2.1e-03 … 3.7e-02 | 8.5e-09 | 0.89 | – | refined |  | 2 zero2_z, 4 d4_a0_z, 9 d4_aa_z, 1 d4_ab_z |  | [WV15](@cite) (refined from 33 digits, largest change 4.1e-34) |
+| 10 | 83 | `2.5e-64` | PI | 2.4e-03 … 4.7e-02 | 1.4e-02 | 0.86 | – | refined |  | 3 zero2_z, 3 d4_a0_z, 9 d4_aa_z, 4 d4_ab_z |  | [WV15](@cite) (refined from 33 digits, largest change 5.1e-34) |

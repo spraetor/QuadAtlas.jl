@@ -9,11 +9,11 @@ quality: 'PI'
 verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
-  value: '3.8e-33'
-digits: 33
+  value: '3.8e-64'
+digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
 orbits:
   - kind: 's21'
-    parameters: ['1.66666666666666666666666666666667e-01']
-    weight: '3.33333333333333333333333333333333e-01'
+    parameters: ['1.666666666666666666666666666666666666666666666666666666666666667e-01']
+    weight: '3.333333333333333333333333333333333333333333333333333333333333333e-01'

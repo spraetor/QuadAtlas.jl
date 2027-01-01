@@ -4,21 +4,22 @@ source:
   original: ['Rad48']
 domain: 'triangle'
 degree: 5
-status: 'published'
+status: 'refined'
 quality: 'PI'
 verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
-  value: '6.4e-33'
-digits: 33
+  value: '8.1e-64'
+note: 'refined from 33 digits, largest change 6.7e-34'
+digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
 orbits:
   - kind: 's3'
     weight: '2.25e-01'
   - kind: 's21'
-    parameters: ['1.01286507323456338800987361915124e-01']
-    weight: '1.25939180544827152595683945500182e-01'
+    parameters: ['1.012865073234563388009873619151238280555751568908766273053536302e-01']
+    weight: '1.259391805448271525956839455001813336576392319122570076445103552e-01'
   - kind: 's21'
-    parameters: ['4.70142064105115089770441209513448e-01']
-    weight: '1.32394152788506180737649387833152e-01'
+    parameters: ['4.701420641051150897704412095134476005158534145376948012660749412e-01']
+    weight: '1.323941527885061807376493878331519996756941014210763256888229781e-01'

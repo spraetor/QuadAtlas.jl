@@ -3,19 +3,20 @@ source:
   reference: 'WV15'
 domain: 'prism'
 degree: 2
-status: 'published'
+status: 'refined'
 quality: 'PB'
 verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
-  value: '2.2e-33'
-digits: 34
+  value: '4.1e-64'
+note: 'refined from 33 digits, largest change 3.5e-34'
+digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
 orbits:
   - kind: 's3_pm'
-    parameters: ['9.9999999999999985119303811076522e-01']
-    weight: '1.66666666666666716268987296411604e-01'
+    parameters: ['9.999999999999998511930381107652201642707285340847068002026985704e-01']
+    weight: '1.666666666666667162689872964116043503323771740600593672863039757e-01'
   - kind: 's21'
-    parameters: ['1.29209188101401809962679377007509e-01']
-    weight: '2.222222222222221891540084690589305e-01'
+    parameters: ['1.292091881014018099626793770075086803003039022957059826595472901e-01']
+    weight: '2.222222222222221891540084690589304331117485506266270884757973496e-01'

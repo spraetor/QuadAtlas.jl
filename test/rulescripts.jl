@@ -27,6 +27,17 @@ function copy_rule(dir, file; root=COMPACT)
   return path
 end
 
+# Write a rule of the database to `dir` with the 33 digits that are published
+function published_rule(dir, file)
+  path = joinpath(dir, file)
+  mkpath(dirname(path))
+  record, rule = readRule(BigFloat, joinpath(COMPACT, file))
+  rounded = change(rule; params=(i, p) -> round.(p; sigdigits=33), weight=(i, w) -> round(w; sigdigits=33))
+  writeRule(path, RuleRecord(record, rounded; status="published", digits=33, note=nothing), rounded)
+  chmod(path, 0o644)
+  return path
+end
+
 # A rule with other parameters and weights
 change(rule; params=(i, p) -> p, weight=(i, w) -> w) = CompactQuadratureRule(rule.domain, rule.degree,
   [OrbitBlock(b.kind, params(i, b.params), weight(i, b.weight)) for (i, b) in enumerate(eachorbit(rule))])
@@ -43,7 +54,7 @@ end
   @test rounding_change(17) ≈ 1e-16
   setprecision(BigFloat, 512) do
     mktempdir() do dir
-      path = copy_rule(dir, "WV15/pyramid/2-5.yml")
+      path = published_rule(dir, "WV15/pyramid/2-5.yml")
       record, rule = readRule(BigFloat, path)
       refined = refine(rule; tol=big"1e-75").rule
       new_record(new; kwargs...) = RuleRecord(record, new; status="refined", digits=64, kwargs...)
@@ -106,7 +117,7 @@ end
 
 @testset "Refine rule files" begin
   mktempdir() do dir
-    path = copy_rule(dir, "WV15/triangle/4-6.yml")
+    path = published_rule(dir, "WV15/triangle/4-6.yml")
     run(path; kwargs...) = refine_rule_file(path; work_type=nothing, kwargs...)
     @test !unchanged(run, path).ok
     @test run(path; replace_published=true).ok
@@ -118,13 +129,13 @@ end
     # The points and weights are one of many solutions. In the first rule, two points have a distance of 1e-16 to the
     # boundary, but are not on it.
     for file in ("WV15/prism/2-5.yml", "WV15/pyramid/2-5.yml"), bits in (256, 320)
-      path = joinpath(COMPACT, file)
+      path = published_rule(dir, file)
       result = run(path; replace_published=true, dry_run=true, bits)
       @test result.ok && result.change.points < 1e-32 && result.change.weights < 1e-32
     end
 
     # the tolerance cannot be reached
-    path = copy_rule(dir, "WV15/triangle/5-7.yml")
+    path = published_rule(dir, "WV15/triangle/5-7.yml")
     result = unchanged(p -> run(p; replace_published=true, tol=0), path)
     @test !result.ok && occursin("does not converge (stagnated)", result.reason)
 

@@ -4,13 +4,14 @@ source:
   original: ['Str71']
 domain: 'triangle'
 degree: 3
-status: 'published'
+status: 'refined'
 quality: 'NI'
 verification:
   basis: 'orthonormal-modal'
   metric: 'max-abs-moment-residual'
-  value: '1e-33'
-digits: 33
+  value: '1e-64'
+note: 'refined from 16 digits, largest change 3.3e-34'
+digits: 64
 orbit_basis: 'FEQR-v1'
 weight_convention: 'unit-measure'
 orbits:
@@ -18,4 +19,4 @@ orbits:
     weight: '-5.625e-01'
   - kind: 's21'
     parameters: ['2e-01']
-    weight: '5.20833333333333333333333333333333e-01'
+    weight: '5.208333333333333333333333333333333333333333333333333333333333333e-01'
