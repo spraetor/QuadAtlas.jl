@@ -1,7 +1,6 @@
 schema: 2
 source:
   reference: 'LJ75'
-  original: ['Str71']
   locator: 'Table 4, rule 21'
 domain: 'triangle'
 degree: 2

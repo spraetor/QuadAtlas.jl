@@ -1,7 +1,6 @@
 schema: 2
 source:
   reference: 'WX03'
-  original: ['Rad48']
   locator: 'Table 3'
 domain: 'triangle'
 degree: 5

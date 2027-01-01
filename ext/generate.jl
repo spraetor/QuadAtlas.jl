@@ -4,6 +4,7 @@
 """
     generate(template::AbstractString, in_dir, out_dir::AbstractString;
              bib=joinpath(@__DIR__, "..", "references.bib"),
+             credits=[joinpath(@__DIR__, "..", "rules", "credits.yml")],
              refOut=(domain) -> ReferenceElement(domain),
              filter=(qr) -> true,
              chooser=default_chooser,
@@ -42,8 +43,8 @@ degree 0.
 
 Each candidate passed to `filter`'s caller and to `chooser` is a `NamedTuple` with the
 fields `qr` (the transformed `QuadratureRule`), `reference` (the bib entry of the
-source of the coefficients), `original` (vector of bib entries of the original
-publications, possibly empty), `note` (a string or `nothing`), `symmetric` (see
+source of the coefficients), `original` (vector of bib entries of the first
+publications, from `credits`, possibly empty), `note` (a string or `nothing`), `symmetric` (see
 [`isFullySymmetric`](@ref)), and `path`.
 For backwards compatibility `candidate[1]` is the quadrature rule.
 
@@ -62,6 +63,8 @@ The templates receive per rule:
 
 Keyword arguments:
 - `bib`: BibTeX file used to format references included in the generated output
+- `credits`: files with the first publications of the rules, by default `rules/credits.yml`. A credit holds for every file with
+  the same points and weights. For other rules, the field `original` of the file is used
 - `refOut`: maps a domain type to the reference element used for the exported rule
 - `filter`: predicate deciding whether a validated rule is kept as a candidate
 - `chooser`: comparison function used to rank competing rules of the same domain
@@ -85,6 +88,7 @@ function generate(
   in_dir::Union{AbstractString,AbstractVector{<:AbstractString}},
   out_dir::AbstractString;
   bib = joinpath(@__DIR__,"..","references.bib"),
+  credits::AbstractVector{<:AbstractString} = _default_credits(),
   refOut = (domain) -> ReferenceElement(domain),
   filter = (qr)->true,
   chooser = default_chooser,
@@ -98,6 +102,7 @@ function generate(
     throw(ArgumentError("BigFloat has $(Base.precision(BigFloat)) bits. This is not enough for $precision digits after the decimal point, use `setprecision`."))
 
   bibFile = Filesystem.isfile(bib) ? BibParser.parse_file(bib) : Dict()
+  credit_table = _credit_table(credits)
   missing_keys = Set{String}()
   function lookup(key::AbstractString)
     haskey(bibFile, key) && return bibFile[key]
@@ -152,7 +157,7 @@ function generate(
       symmetric = isFullySymmetric(qr) === true
       qr = transform(qr, refOut(domain(qr)))
       if filter(qr)
-        original = [lookup(key) for key in record.original]
+        original = [lookup(key) for key in _first_publications(RuleEntry(_entry_id(path), record, rule), credit_table)]
         push!(qrs[Symbol(domaintype(qr))], (qr = qr, reference = lookup(record.reference), original = original, note = record.note,
           symmetric = symmetric, path = path))
       end

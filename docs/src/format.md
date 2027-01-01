@@ -14,7 +14,6 @@ For example, the rule with 7 points and degree 5 on the triangle from [WV15](@ci
 schema: 2
 source:
   reference: 'WV15'
-  original: ['Rad48']
 domain: 'triangle'
 degree: 5
 status: 'refined'
@@ -100,8 +99,32 @@ a file can contain more digits than are correct. The accuracy of the rule is in 
 | Field | Type | Required | Meaning |
 |:---|:---|:---|:---|
 | `reference` | string | yes | key in `references.bib` of the publication from which the numbers are taken |
-| `original` | list of strings | no | keys of the publications in which the rule was first published. If missing, no older publication than `reference` is known. Must agree with `rules/credits.yml` |
+| `original` | list of strings | no | keys of the publications in which the rule was first published. Not used in the database, see [Credits](@ref) |
 | `locator` | string in one line | no | the place in the reference, for example a table, or the name in a data set |
+
+## Credits
+
+A rule file only says from where its numbers are. The same rule can be in several publications, and the source of a file is often not the
+first one. The first known publications are in the file `rules/credits.yml`, with one entry per rule:
+
+```yaml
+- rule: 'WV15/triangle/14-42'
+  first: ['Dun85b']
+  evidence: 'All coordinates are in the table of Dun85b'
+```
+
+| Field | Meaning |
+|:---|:---|
+| `rule` | one file with the rule, as `<reference>/<domain>/<name>`. The credit holds for all files with the same rule |
+| `first` | keys of the first publications in `references.bib`. More than one if the rule was found independently |
+| `evidence` | how this is known |
+
+Which files contain the same rule is not stored, but computed: a symmetry of the domain must map the points and weights of one
+file to those of the other, for any order of the points, with a difference of at most `1e-12`.
+
+The script `rules/duplicates.jl` compares all rules and checks the credits. A rule from several publications must have a credit.
+If a rule has no credit, no publication older than its source is known. The field `original` is for files outside of
+the database, and the script does not accept it there.
 
 ## Family
 

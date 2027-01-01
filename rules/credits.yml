@@ -3,7 +3,7 @@
 
 # The first known publication of rules that are in several publications, or that are older than the source of our file.
 #
-# rule:      one file with this rule. The credit holds for all files with the same rule, see duplicates.jl
+# rule:      one file with this rule. The credit holds for all files with the same rule, see duplicates.jl and docs/src/format.md
 # first:     keys of references.bib. More than one, if the rule was found independently
 # evidence:  how we know this. "Oldest source in the database" means that an older publication can exist
 

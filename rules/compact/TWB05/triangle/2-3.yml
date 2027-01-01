@@ -1,7 +1,6 @@
 schema: 2
 source:
   reference: 'TWB05'
-  original: ['Str71']
 domain: 'triangle'
 degree: 2
 status: 'refined'

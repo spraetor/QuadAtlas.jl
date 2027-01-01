@@ -1,7 +1,6 @@
 schema: 2
 source:
   reference: 'WV15'
-  original: ['Rad48']
 domain: 'triangle'
 degree: 5
 status: 'refined'

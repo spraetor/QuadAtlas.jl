@@ -61,6 +61,7 @@ include("io/record.jl")
 include("io/schema_v1.jl")
 include("io/schema_v2.jl")
 include("io/files.jl")
+include("rules/credits.jl")
 
 export AbstractCube, AbstractDomain, AbstractGeometry, AbstractSimplex, AffineGeometry, AffineMap,
   AbstractPolySet, CompactQuadratureRule,
