@@ -26,6 +26,9 @@ coefficients were taken are a separate question, see below.
 
 ## Sources
 
+The file [`rules/sources.yml`](rules/sources.yml) describes for each source which material was used, its terms, and why the project
+uses it. The script `rules/sources.jl` compares it with the rule files, this page and `REUSE.toml`.
+
 | Source | Rules | Origin of the coefficients | Terms of the origin | Marked as |
 |---|---|---|---|---|
 | `Gat88`, `Gun75`, `Hil77`, `LJ75`, `TWB05`, `Tay08`, `WX03`, `XG10`, `ZCL09` | 59 | Tables of the article | – | `LicenseRef-DataTermsPending` |
@@ -67,6 +70,7 @@ refer to [`references.bib`](references.bib). To cite the database itself, use
   rights are clear.
 - Add the numbers of the source to `rules/published`, and the refined rule with the same name to `rules/compact`.
   Run `rules/compare_published.jl`.
-- Add an entry for the source to `REUSE.toml` and to the table above. Do not add rules if you do
+- First add an entry for the source to `rules/sources.yml`. Only sources with the decision `allowed` or `allowed-with-conditions` can be added.
+- Add the source to `REUSE.toml` and to the table above, and run `rules/sources.jl`. Do not add rules if you do
   not find any terms for their source. A public download is not a license.
 - Contributions of rule data are only possible when the terms of the project are clarified.

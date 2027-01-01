@@ -15,6 +15,10 @@ on:
       - 'rules/validate.jl'
       - 'rules/duplicates.jl'
       - 'rules/compare_published.jl'
+      - 'rules/sources.jl'
+      - 'rules/sources.yml'
+      - 'REUSE.toml'
+      - 'LICENSE-DATA.md'
       - 'rules/accept.jl'
       - 'rules/credits.yml'
       - 'rules/roots.jl'
@@ -33,6 +37,10 @@ on:
       - 'rules/validate.jl'
       - 'rules/duplicates.jl'
       - 'rules/compare_published.jl'
+      - 'rules/sources.jl'
+      - 'rules/sources.yml'
+      - 'REUSE.toml'
+      - 'LICENSE-DATA.md'
       - 'rules/accept.jl'
       - 'rules/credits.yml'
       - 'rules/roots.jl'
@@ -66,6 +74,8 @@ jobs:
         run: julia --project=. --color=yes rules/duplicates.jl
       - name: Compare with the published numbers
         run: julia --project=. --color=yes rules/compare_published.jl
+      - name: Check the source inventory
+        run: julia --project=. --color=yes rules/sources.jl
   generated:
     name: Check that generated/ is up to date
     runs-on: ubuntu-latest

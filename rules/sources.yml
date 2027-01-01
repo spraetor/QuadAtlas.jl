@@ -1,0 +1,189 @@
+# SPDX-FileCopyrightText: 2025 Simon Praetorius and contributors
+# SPDX-License-Identifier: MIT
+
+# Source inventory: from which material the numbers of each source are taken, and the decision of the project to use them.
+# The fields are described in docs/src/format.md. Check with rules/sources.jl.
+#
+# The decision is not a license of the source, and not a statement about rights of others. See LICENSE-DATA.md.
+
+- key: 'Gat88'
+  rules: 1
+  kind: 'article'
+  doi: '10.1007/BF02251251'
+  locator: 'Table 5, p. 238'
+  scope: 'one rule'
+  files: ['Gat88/tri_7-12.jl']
+  sha256: '16a1a0592bcf7a5dfaeec57928cc10f9473db3ae664aac15b0c1722d6db26965'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
+
+- key: 'Gun75'
+  rules: 1
+  kind: 'article'
+  doi: '10.1007/BF01397371'
+  locator: 'Section 4, p. 315'
+  scope: 'one rule'
+  files: ['Gun75/tri_7-14.jl']
+  sha256: '17494d245f968217138a781edadb4c766a95c57a3282918a7d7f63c8445b5185'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
+
+- key: 'Hil77'
+  rules: 2
+  kind: 'article'
+  doi: '10.1002/nme.1620110504'
+  locator: 'pp. 800-801'
+  scope: 'two of nine rules'
+  files: ['Hil77/tables.jl']
+  sha256: 'd01215d438f47aea9f91dd1d08a5cccb8bffc3e54b03728a679f8503bebb8f83'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
+
+- key: 'LJ75'
+  rules: 21
+  kind: 'article'
+  doi: '10.1093/imamat/15.1.19'
+  locator: 'Table 4'
+  scope: 'complete table'
+  files: ['LJ75/table4.jl']
+  sha256: 'ae004aa3b50fefe6e7e6da5988a0e8f3ff4e09856524090e4ec60d747f5f30cf'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
+
+- key: 'TWB05'
+  rules: 14
+  kind: 'article'
+  url: 'https://arxiv.org/abs/math/0501496v2'
+  version: 'v2 of 2007-02-08'
+  locator: 'Appendix B'
+  scope: 'complete appendix'
+  files: ['TWB05/coords.txt']
+  sha256: '8d3cddd9cd76abfa461a8f1feb764008a86d73cf5a4ace8dc11c77dbc5fcad15'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: ['https://arxiv.org/licenses/assumed-1991-2003/']
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
+
+- key: 'Tay08'
+  rules: 5
+  kind: 'article'
+  doi: '10.1016/j.cam.2007.04.050'
+  locator: 'Appendix A'
+  scope: 'complete appendix'
+  files: ['T08/square-10-22.csv', 'T08/square-12-31.csv', 'T08/tri-10-24.csv', 'T08/tri-11-27.csv', 'T08/tri-12-32.csv']
+  sha256: 'ea0b955707f466e04b8f4f3026be370c0ba165c9752939eae3969cdff2e0c562'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
+
+- key: 'WX03'
+  rules: 6
+  kind: 'article'
+  doi: '10.1016/S0898-1221(03)90004-6'
+  locator: 'Tables 3-8'
+  scope: 'all rules of the article'
+  files: ['WX03/tables.jl']
+  sha256: '0752e99dfc0092bbc7941589835f0df9199c7d9f25afa01a46ecd0969e28c34b'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
+
+- key: 'XG10'
+  rules: 4
+  kind: 'article'
+  doi: '10.1016/j.camwa.2009.10.027'
+  locator: 'Tables 5-8'
+  scope: 'all rules of the article'
+  files: ['XG10/table5.txt', 'XG10/table6.txt', 'XG10/table7.txt', 'XG10/table8.txt']
+  sha256: '7b2f723e53abd666c322311e1ce25a6811511bf93e4989ca7288ef824ac103ba'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined. One misprinted weight of 5-13 is corrected'
+  terms: null
+  evidence: ['https://api.crossref.org/works/10.1016/j.camwa.2009.10.027']
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
+
+- key: 'ZCL09'
+  rules: 5
+  kind: 'article'
+  url: 'https://www.jstor.org/stable/43693493'
+  locator: 'Sections 4.1 and 4.2'
+  scope: 'all rules of the article. The software PHG of the authors is not used'
+  files: ['ZCL09/tables.jl']
+  sha256: '99f4e490ac0a40d98854d0c2f32e36d89670991ac5a6ebb04d6fba5cdda169b4'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
+
+- key: 'WV15'
+  rules: 65
+  kind: 'supplement'
+  doi: '10.1016/j.camwa.2015.03.017'
+  locator: 'expanded/<domain>/<degree>-<points>.txt'
+  scope: 'complete supplement'
+  files: ['WV15/expanded']
+  sha256: 'bea68c991d1e8b7e0bad84c9fd83d98a3e3c71755aa187febf698dfb3f03c9b6'
+  coefficients: 'source'
+  processing: 'converted to orbits, most rules refined'
+  terms: 'CC-BY-4.0'
+  evidence: ['https://api.crossref.org/works/10.1016/j.camwa.2015.03.017']
+  marked_as: 'CC-BY-4.0 AND LicenseRef-DataTermsPending'
+  decision: 'allowed-with-conditions'
+  conditions: ['name the authors', 'link to the license', 'state the changes']
+  basis: 'The article is published under CC BY 4.0, and the supplement is a part of it'
+  reviewer: 'maintainer'
+  date: '2027-01-01'
