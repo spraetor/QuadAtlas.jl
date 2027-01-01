@@ -79,3 +79,5 @@ The column *Orbits* contains the number of orbits of each kind, see
 | 21 | 91 | `5.4e-65` | PI | 3.4e-04 … 2.8e-02 | 3.6e-03 | 0.93 | yes | refined |  | 1 s3, 6 s21, 12 s111 |  | [TWB05](@cite) (symmetry orbits detected from the published points; refined in 512-bit BigFloat) |
 | 23 | 105 | `4.4e-65` | PI | 3.2e-04 … 2.0e-02 | 8.5e-04 | 0.95 | no | refined |  | 105 plain |  | [TWB05](@cite) (refined in 256-bit BigFloat) |
 | 25 | 120 | `5.8e-65` | PB | 7.4e-04 … 1.9e-02 | 0 | 0.97 | no | refined |  | 120 plain |  | [TWB05](@cite) (refined in 256-bit BigFloat) |
+| 30 | 168 | `6.1e-65` | PI | 2.5e-04 … 1.3e-02 | 3.6e-03 | 0.98 | no | refined |  | 56 a3 |  | [XG10](@cite) (refined in 512-bit BigFloat) |
+| 50 | 453 | `7.5e-65` | PI | 3.7e-05 … 5.9e-03 | 8.6e-04 | 0.98 | yes | refined |  | 17 s21, 67 s111 |  | [XG10](@cite) (refined in 512-bit BigFloat) |

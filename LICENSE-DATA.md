@@ -25,7 +25,7 @@ coefficients were taken are a separate question, see below.
 
 | Source | Rules | Origin of the coefficients | Terms of the origin | Marked as |
 |---|---|---|---|---|
-| `Gat88`, `Gun75`, `LJ75`, `TWB05`, `XG10`, `ZCL09` | 44 | Tables of the article | – | `LicenseRef-DataTermsPending` |
+| `Gat88`, `Gun75`, `LJ75`, `TWB05`, `XG10`, `ZCL09` | 46 | Tables of the article | – | `LicenseRef-DataTermsPending` |
 | `WV15` | 65 | [Article](https://doi.org/10.1016/j.camwa.2015.03.017) and its supplement | CC BY 4.0 | `CC-BY-4.0 AND LicenseRef-DataTermsPending` |
 
 - **`CC-BY-4.0`**: credit F. D. Witherden and P. E. Vincent if you share these rules.
@@ -40,8 +40,7 @@ this version of the repository until the review is finished:
 | Source | Rules | Origin of the coefficients |
 |---|---|---|
 | `CCGV22`, `JS21`, `LL24` | 611 | Supplement of the article |
-| `Pap15`, `Pap16` | 50 | Ancillary files of the arXiv preprint |
-| `XG10/triangle/30-168`, `XG10/triangle/50-453` | 2 | Tables 7 and 8 of the [article](https://doi.org/10.1016/j.camwa.2009.10.027) |
+| `Pap15`, `Pap16` | 46 | Ancillary files of the arXiv preprint |
 
 The review is not a statement that rights of others exist, and not
 one that they do not exist, and it gives no permission on behalf of others.
