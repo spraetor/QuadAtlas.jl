@@ -61,3 +61,42 @@
 - rule: 'WV15/tetrahedron/7-35'
   first: ['WV15']
   evidence: 'Oldest source in the database'
+- rule: 'DW26/quadrilateral/1-1'
+  first: ['Str71']
+  evidence: 'Online list "Cubature formulae for the square" of R. Cools (2002): rule with 1 point. Not compared with the book'
+- rule: 'DW26/quadrilateral/3-4'
+  first: ['Str71']
+  evidence: 'Online list "Cubature formulae for the square" of R. Cools (2002): all PI rules of degree 3 with 4 points that do not depend on a parameter. Not compared with the book'
+- rule: 'DW26/quadrilateral/5-8'
+  first: ['Str71']
+  evidence: 'Online list "Cubature formulae for the square" of R. Cools (2002): PI rule of degree 5 with 8 points. The fully symmetric rule with these orbits is unique. Not compared with the book'
+- rule: 'DW26/quadrilateral/7-12'
+  first: ['Str71']
+  evidence: 'Online list "Cubature formulae for the square" of R. Cools (2002): PI rule of degree 7 with 12 points. Not compared with the book'
+- rule: 'DW26/quadrilateral/9-20'
+  first: ['WV15']
+  evidence: 'Oldest source in the database. The online list "Cubature formulae for the square" of R. Cools (2002) has three older PI rules with 20 points, of Str71, Franke (1971) and Cools and Haegemans (1985). Not compared with them'
+- rule: 'DW26/hexahedron/1-1'
+  first: ['Str71']
+  evidence: 'Online list "Cubature formulae for the cube" of R. Cools (2002): rule with 1 point. Not compared with the book'
+- rule: 'DW26/hexahedron/5-14'
+  first: ['Str71']
+  evidence: 'Online list "Cubature formulae for the cube" of R. Cools (2002): only PI rule of degree 5 with 14 points. Not compared with the book'
+- rule: 'DW26/hexahedron/9-58'
+  first: ['Esp87']
+  evidence: 'Online list "Cubature formulae for the cube" of R. Cools (2002): only PI rule of degree 9 with 58 points. Not compared with the article'
+- rule: 'DW26/prism/1-1'
+  first: ['KYM13']
+  evidence: 'KYM13, Table 3. The rule with the centroid is certainly older, but no older publication is checked'
+- rule: 'DW26/prism/4-11'
+  first: ['KYM13']
+  evidence: 'The coordinates are in Table 6 of KYM13'
+- rule: 'DW26/prism/5-16'
+  first: ['KYM13']
+  evidence: 'The coordinates are in Table 7 of KYM13'
+- rule: 'DW26/prism/8-46'
+  first: ['WV15']
+  evidence: 'Oldest source in the database'
+- rule: 'DW26/pyramid/1-1'
+  first: ['KYM13b']
+  evidence: 'KYM13b, Table A1. The rule with the centroid is certainly older, but no older publication is checked'

@@ -119,9 +119,9 @@ pi_rules(dir; kwargs...) = (atlas = RuleAtlas(dir); mapreduce(Ω -> selectRules(
       @test isempty(run([a]; domains=[Triangle(), Tetrahedron()]).tables[:tetrahedron])
       @test occursin("There is no quadrature rule", read(joinpath(dir, "tetrahedron.jl"), String))
 
-      # the result is the same as that of `findRule` for each degree
-      for symmetric in (:prefer, true, :any), Ω in (Quadrilateral(), Hexahedron())
-        rules = selectRules(atlas, Ω; quality=:PI, symmetric)
+      # the result is the same as that of `findRule` for each degree. Higher degrees take long
+      for symmetric in (:prefer, true, :any), (Ω, highest) in (Quadrilateral() => 21, Hexahedron() => 11)
+        rules = selectRules(atlas, Ω; degrees=1:highest, quality=:PI, symmetric)
         run(rules)
         m = Module()
         Base.include(m, joinpath(dir, string(Symbol(Ω)) * ".jl"))

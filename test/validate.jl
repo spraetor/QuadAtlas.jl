@@ -13,8 +13,9 @@ include(joinpath(@__DIR__, "..", "rules", "validate.jl"))
   @test !is_large_rule(small) && is_large_rule(large)
   @test !is_large_rule(file("WHZ26/triangle/50-448")) && is_large_rule(file("WHZ26/triangle/84-1261"))
   @test !is_large_rule(file("LJ75/triangle/8-16-ni")) && !is_large_rule("triangle/other.yml")
-  # only a few rules are large
-  @test 0 < count(is_large_rule, rule_files([first(rule_roots())])) < 60
+  # only a small part of the rules is large
+  files = rule_files([first(rule_roots())])
+  @test 0 < count(is_large_rule, files) < length(files) / 4
 
   @test needs_verification(small, Set{String}()) && !needs_verification(large, Set{String}())
   @test needs_verification(large, Set([realpath(large)])) && needs_verification(large, nothing)

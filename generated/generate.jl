@@ -31,8 +31,8 @@ const OUT = get(ENV, "QUADATLAS_GENERATED_DIR", EXTERNAL ? joinpath(EXTERNAL_RUL
 # The rules of these domains must be fully symmetric. This is not computed for prisms and pyramids.
 const SYMMETRIC_DOMAINS = (:triangle, :tetrahedron, :quadrilateral, :hexahedron)
 
-# Rules of higher degree are only in the database. The size of the files grows with the fourth power of the degree on the tetrahedron.
-const HIGHEST_DEGREE = Dict(:triangle => 50, :tetrahedron => 21)
+# Rules of higher degree are only in the database. The size of the files grows with the fourth power of the degree in 3D.
+const HIGHEST_DEGREE = Dict(:triangle => 50, :quadrilateral => 51, :tetrahedron => 21, :hexahedron => 21, :prism => 21, :pyramid => 21)
 
 const DOMAINS = [Ω() for Ω in Base.uniontypes(QuadAtlas.AllDomains)]
 const SELECTION = mapreduce(vcat, DOMAINS) do domain

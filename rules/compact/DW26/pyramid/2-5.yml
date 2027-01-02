@@ -1,0 +1,22 @@
+schema: 2
+source:
+  reference: 'DW26'
+  locator: 'data/published-results/pyr/compact_hp/(degree,nodes)=(2,5).txt'
+domain: 'pyramid'
+degree: 2
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.5e-64'
+digits: 64
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'zero2_z'
+    parameters: ['1.255490193171704109845142931736517831320914248569806242831808943e-01']
+    weight: '2.771047337061245040317113295142300707882161730914336545109360413e-01'
+  - kind: 'd4_a0_z'
+    parameters: ['7.438618831351210073475021756617647360197349724026981296318049235e-01', '-7.397893616134755853998703708210610991092156176288538435711434065e-01']
+    weight: '1.807238165734688739920721676214424823029459567271415863722659897e-01'

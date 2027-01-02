@@ -1,0 +1,25 @@
+schema: 2
+source:
+  reference: 'DW26'
+  locator: 'data/published-results/pri/compact_hp/(degree,nodes)=(3,8).txt'
+domain: 'prism'
+degree: 3
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1e-63'
+digits: 64
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3_pm'
+    parameters: ['9.999999777955027744630769930885096134186700758987096154359108081e-01']
+    weight: '1.666666740681659883654968202082117515055112318416094875100389797e-01'
+  - kind: 's21'
+    parameters: ['8.772736287781594741982385728079539935302388109309178514222387009e-02']
+    weight: '1.10225600855177764530669832123794670723065699820997553239778473e-01'
+  - kind: 's21'
+    parameters: ['4.859965117346978453385414252036067145856968081993219091230017414e-01']
+    weight: '1.119966164327115765589989544040641616065934789512627884201955405e-01'

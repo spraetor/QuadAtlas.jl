@@ -1,0 +1,22 @@
+schema: 2
+source:
+  reference: 'DW26'
+  locator: 'data/published-results/sqr/compact_hp/(degree,nodes)=(5,8).txt'
+domain: 'quadrilateral'
+degree: 5
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.1e-64'
+digits: 64
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'd4_a0'
+    parameters: ['6.831300510639732255480692453680701327156688442303221953027985667e-01']
+    weight: '2.040816326530612244897959183673469387755102040816326530612244898e-01'
+  - kind: 'd4_aa'
+    parameters: ['8.819171036881968635005385845464201419034197276941500601227781531e-01']
+    weight: '4.59183673469387755102040816326530612244897959183673469387755102e-02'
