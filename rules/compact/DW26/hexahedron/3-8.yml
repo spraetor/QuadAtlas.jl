@@ -1,0 +1,19 @@
+schema: 2
+source:
+  reference: 'DW26'
+  locator: 'data/published-results/cube/compact_hp/(degree,nodes)=(3,8).txt'
+domain: 'hexahedron'
+degree: 3
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '6.2e-65'
+digits: 64
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'symm_rrr'
+    parameters: ['5.773502691896257645091487805019574556476017512701268760186023265e-01']
+    weight: '1.25e-01'

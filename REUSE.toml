@@ -80,6 +80,12 @@ SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-DataTermsPending"
 SPDX-FileComment = "Rules from https://doi.org/10.1016/j.camwa.2015.03.017 (CC BY 4.0), converted to the format of this database, some of them refined to higher precision."
 
 [[annotations]]
+path = ["rules/compact/DW26/**", "rules/published/DW26/**"]
+SPDX-FileCopyrightText = ["2025 Moustapha Diallo", "2025 Simon Praetorius and contributors"]
+SPDX-License-Identifier = "MIT AND LicenseRef-DataTermsPending"
+SPDX-FileComment = "Rules from https://github.com/mdiallo-fula/SymmetricPositiveInteriorCubatures.jl (MIT), converted to the format of this database."
+
+[[annotations]]
 path = ["rules/compact/WHZ26/**", "rules/published/WHZ26/**"]
 SPDX-FileCopyrightText = ["2015 Jason Hicken", "2025 Simon Praetorius and contributors"]
 SPDX-License-Identifier = "MIT AND LicenseRef-DataTermsPending"

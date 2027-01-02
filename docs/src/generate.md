@@ -84,8 +84,8 @@ rules = selectRules(RuleAtlas(), Triangle(); degrees=1:50, quality=:PI, symmetri
 - On simplices, squares and cubes the rules must be fully symmetric ([`isFullySymmetric`](@ref): invariant under all
   symmetries of the element), so that the result of a quadrature does not depend on
   the numbering of the vertices of an element. The comment of each generated rule has its properties.
-- The files contain rules up to degree 50 on the triangle and 21 on the tetrahedron (`HIGHEST_DEGREE`), to limit their size. The database
-  has rules up to degree 84 and 40.
+- The files contain rules up to degree 50 on the triangle, 51 on the square and 21 in 3D (`HIGHEST_DEGREE`), to limit their size. The database
+  has rules up to degree 84 on the triangle, 77 on the square, 45 on the cube, 40 on the tetrahedron, and 30 on prisms and pyramids.
 - For each degree the rule with the fewest points is selected (see [`findRule`](@ref)).
 - Among rules with the same number of points, a fully symmetric rule wins; then the
   oldest publication wins: the earliest

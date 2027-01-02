@@ -50,7 +50,7 @@ integrate(x -> x[1]^2 * x[2], qr)                   # 1/60
   carry their own license notice.
 - **Rule data:** the terms of the project's own rights in the rule data are being clarified. CC0 1.0 is
   intended. Rights of others in the sources are a separate question: the rules from `WV15` are under
-  CC BY 4.0, those from `WHZ26` under the MIT License of their authors, and rules from sources without known terms of reuse are not included.
+  CC BY 4.0, those from `WHZ26` and `DW26` under the MIT License of their authors, and rules from sources without known terms of reuse are not included.
   [`LICENSE-DATA.md`](LICENSE-DATA.md) lists the terms by source, and [`rules/sources.yml`](rules/sources.yml) the material used and the
   decision for each source.
 

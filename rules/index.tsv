@@ -1,4 +1,126 @@
 id	checksum	domain	degree	npoints	norbits	quality	symmetric	margin	amplification	accuracy	digits	status	family	reference	original	year
+DW26/hexahedron/1-1	15c81d00	hexahedron	1	1	1	PI	true	1.0	1.0	0.0	64	published		DW26	Str71	1971
+DW26/hexahedron/11-90	87eeb2e5	hexahedron	11	90	7	PI	true	0.0199	1.0	1.7e-64	64	published		DW26		2026
+DW26/hexahedron/13-148	8ee12db8	hexahedron	13	148	9	PI	true	0.006511	1.0	3.0e-64	64	published		DW26		2026
+DW26/hexahedron/15-199	991c06b6	hexahedron	15	199	13	PI	true	0.003866	1.0	2.4e-64	64	published		DW26		2026
+DW26/hexahedron/17-282	878eeaf0	hexahedron	17	282	16	PI	true	0.003016	1.0	1.9e-64	64	published		DW26		2026
+DW26/hexahedron/19-369	632ddf03	hexahedron	19	369	21	PI	true	0.005158	1.0	3.1e-64	64	published		DW26		2026
+DW26/hexahedron/21-495	8a18f5b9	hexahedron	21	495	26	PI	true	0.0006851	1.0	4.1e-64	64	published		DW26		2026
+DW26/hexahedron/23-617	790376d7	hexahedron	23	617	31	PI	true	0.0009678	1.0	3.7e-64	64	published		DW26		2026
+DW26/hexahedron/25-828	05014334	hexahedron	25	828	36	PB	true	0.0	1.0	2.1e-64	64	published		DW26		2026
+DW26/hexahedron/27-984	bf3ae5f2	hexahedron	27	984	44	PB	true	0.0	1.0	4.0e-64	64	published		DW26		2026
+DW26/hexahedron/29-1258	44e9b119	hexahedron	29	1258	51	PB	true	0.0	1.0	2.8e-64	64	published		DW26		2026
+DW26/hexahedron/3-8	a4f2135b	hexahedron	3	8	1	PI	true	0.4226	1.0	6.2e-65	64	published		DW26		2026
+DW26/hexahedron/31-1478	6deabc8d	hexahedron	31	1478	60	PI	true	0.003567	1.0	3.1e-64	64	published		DW26		2026
+DW26/hexahedron/33-1787	9129b3b6	hexahedron	33	1787	69	PB	true	0.0	1.0	3.3e-64	64	published		DW26		2026
+DW26/hexahedron/35-2102	8f5900f9	hexahedron	35	2102	80	PB	true	0.0	1.0	4.1e-64	64	published		DW26		2026
+DW26/hexahedron/37-2506	2d897388	hexahedron	37	2506	92	PB	true	0.0	1.0	3.7e-64	64	published		DW26		2026
+DW26/hexahedron/39-2856	5ab2fee9	hexahedron	39	2856	102	PB	true	0.0	1.0	3.1e-64	64	published		DW26		2026
+DW26/hexahedron/41-3338	d7c24dd1	hexahedron	41	3338	114	PI	true	2.22e-10	1.0	3.6e-64	64	published		DW26		2026
+DW26/hexahedron/43-3870	bdd9fcf7	hexahedron	43	3870	130	PI	true	2.22e-8	1.0	3.3e-64	64	published		DW26		2026
+DW26/hexahedron/45-4414	286f9129	hexahedron	45	4414	145	PI	true	2.22e-8	1.0	2.6e-64	64	published		DW26		2026
+DW26/hexahedron/5-14	61376c05	hexahedron	5	14	2	PI	true	0.2042	1.0	2.4e-64	64	published		DW26	Str71	1971
+DW26/hexahedron/7-34	ae074cf0	hexahedron	7	34	4	PI	true	0.01948	1.0	2.6e-64	64	published		DW26		2026
+DW26/hexahedron/9-58	7f6bc0e8	hexahedron	9	58	5	PI	true	0.06147	1.0	2.3e-64	64	published		DW26	Esp87	1987
+DW26/prism/1-1	514890ed	prism	1	1	1	PI		0.3333	1.0	0.0	64	published		DW26	KYM13	2013
+DW26/prism/10-82	60cd51a8	prism	10	82	14	PI		0.002646	1.0	7.8e-64	64	published		DW26		2026
+DW26/prism/11-97	abe5477c	prism	11	97	15	PI		0.002023	1.0	7.3e-64	64	published		DW26		2026
+DW26/prism/12-127	6f489e70	prism	12	127	19	PI		0.0008611	1.0	3.8e-64	64	published		DW26		2026
+DW26/prism/13-146	1f582e5f	prism	13	146	22	PI		0.0004985	1.0	4.5e-64	64	published		DW26		2026
+DW26/prism/14-182	9a3405ed	prism	14	182	26	PI		0.003834	1.0	6.0e-64	64	published		DW26		2026
+DW26/prism/15-220	cecf9665	prism	15	220	29	PI		0.0005763	1.0	5.6e-64	64	published		DW26		2026
+DW26/prism/16-264	6dcdd9cb	prism	16	264	35	PI		0.0003595	1.0	2.8e-64	64	published		DW26		2026
+DW26/prism/17-299	406e0098	prism	17	299	41	PI		0.007985	1.0	4.0e-64	64	published		DW26		2026
+DW26/prism/18-359	b11578ed	prism	18	359	47	PI		2.22e-8	1.0	4.4e-64	64	published		DW26		2026
+DW26/prism/19-405	8395edcd	prism	19	405	51	PI		0.001552	1.0	5.6e-64	64	published		DW26		2026
+DW26/prism/2-5	7ba9ebee	prism	2	5	2	PI		0.01061	1.0	5.4e-64	64	published		DW26		2026
+DW26/prism/20-470	8615f024	prism	20	470	60	PI		0.0002296	1.0	4.6e-64	64	published		DW26		2026
+DW26/prism/21-545	2c8dad0b	prism	21	545	66	PI		0.0001417	1.0	5.8e-64	64	published		DW26		2026
+DW26/prism/22-635	2afb2d09	prism	22	635	74	PI		0.0003131	1.0	9.8e-64	64	published		DW26		2026
+DW26/prism/23-695	b2856e0a	prism	23	695	85	PI		0.0003942	1.0	7.6e-64	64	published		DW26		2026
+DW26/prism/24-772	e7632287	prism	24	772	94	PI		0.000417	1.0	5.2e-64	64	published		DW26		2026
+DW26/prism/25-878	44bb1c5b	prism	25	878	99	PI		0.0001209	1.0	5.1e-64	64	published		DW26		2026
+DW26/prism/26-986	dee92c54	prism	26	986	113	PB		0.0	1.0	5.2e-64	64	published		DW26		2026
+DW26/prism/27-1080	c335e447	prism	27	1080	127	PB		0.0	1.0	3.7e-64	64	published		DW26		2026
+DW26/prism/28-1197	ce66e197	prism	28	1197	137	PI		7.401e-9	1.0	6.4e-64	64	published		DW26		2026
+DW26/prism/29-1311	8a0fe418	prism	29	1311	150	PI		7.401e-9	1.0	8.4e-64	64	published		DW26		2026
+DW26/prism/3-8	18722788	prism	3	8	3	PI		2.22e-8	1.0	1.0e-63	64	published		DW26		2026
+DW26/prism/30-1460	31327795	prism	30	1460	163	PI		7.401e-9	1.0	4.3e-64	64	published		DW26		2026
+DW26/prism/4-11	048006b6	prism	4	11	3	PI		0.06269	1.0	7.8e-64	64	published		DW26	KYM13	2013
+DW26/prism/5-16	5d4e9fd9	prism	5	16	4	PI		0.0254	1.0	4.4e-64	64	published		DW26	KYM13	2013
+DW26/prism/6-28	003fcc8d	prism	6	28	6	PB		0.0	1.0	4.7e-64	64	published		DW26		2026
+DW26/prism/7-36	63efe34e	prism	7	36	6	PI		0.01617	1.0	6.7e-64	64	published		DW26		2026
+DW26/prism/8-46	e3b7599d	prism	8	46	9	PI		0.008588	1.0	7.7e-64	64	published		DW26	WV15	2015
+DW26/prism/9-60	ea053ceb	prism	9	60	11	PI		0.006383	1.0	1.0e-63	64	published		DW26		2026
+DW26/pyramid/1-1	cf1a2d2b	pyramid	1	1	1	PI		0.5	1.0	0.0	64	published		DW26	KYM13b	2013
+DW26/pyramid/10-76	dea3da00	pyramid	10	76	19	PI		0.0109	1.0	2.6e-64	64	published		DW26		2026
+DW26/pyramid/11-92	94f9869b	pyramid	11	92	23	PI		0.002591	1.0	3.1e-64	64	published		DW26		2026
+DW26/pyramid/12-120	86c09ee6	pyramid	12	120	28	PB		0.0	1.0	2.3e-64	64	published		DW26		2026
+DW26/pyramid/13-142	ae90857f	pyramid	13	142	33	PI		0.00261	1.0	3.0e-64	64	published		DW26		2026
+DW26/pyramid/14-175	d7ce1829	pyramid	14	175	40	PI		0.004478	1.0	2.8e-64	64	published		DW26		2026
+DW26/pyramid/15-203	7cb7d0f2	pyramid	15	203	46	PI		0.00121	1.0	3.5e-64	64	published		DW26		2026
+DW26/pyramid/16-254	2cd438d6	pyramid	16	254	53	PI		0.009414	1.0	2.7e-64	64	published		DW26		2026
+DW26/pyramid/17-293	ac23c649	pyramid	17	293	59	PI		0.006221	1.0	4.2e-64	64	published		DW26		2026
+DW26/pyramid/18-344	61a5b42d	pyramid	18	344	70	PI		0.002776	1.0	3.5e-64	64	published		DW26		2026
+DW26/pyramid/19-394	f2f61eaf	pyramid	19	394	78	PI		0.0002107	1.0	3.1e-64	64	published		DW26		2026
+DW26/pyramid/2-5	87c1f8c9	pyramid	2	5	2	PI		0.126	1.0	1.5e-64	64	published		DW26		2026
+DW26/pyramid/20-464	3345f043	pyramid	20	464	87	PI		0.00233	1.0	3.4e-64	64	published		DW26		2026
+DW26/pyramid/21-522	e4999875	pyramid	21	522	98	PI		0.0005303	1.0	3.2e-64	64	published		DW26		2026
+DW26/pyramid/22-595	6e708e26	pyramid	22	595	111	PI		0.0005387	1.0	2.9e-64	64	published		DW26		2026
+DW26/pyramid/23-665	d18d71a2	pyramid	23	665	123	PI		6.955e-5	1.0	4.0e-64	64	published		DW26		2026
+DW26/pyramid/24-756	c5a078f9	pyramid	24	756	135	PI		9.514e-5	1.0	2.8e-64	64	published		DW26		2026
+DW26/pyramid/25-843	f5f37797	pyramid	25	843	148	PI		0.0008032	1.0	3.0e-64	64	published		DW26		2026
+DW26/pyramid/26-942	46414c2f	pyramid	26	942	172	PI		5.937e-9	1.0	3.9e-64	64	published		DW26		2026
+DW26/pyramid/27-1050	8f89f083	pyramid	27	1050	187	PI		8.962e-10	1.0	3.4e-64	64	published		DW26		2026
+DW26/pyramid/28-1171	9dbf9e19	pyramid	28	1171	208	PI		7.01e-10	1.0	3.6e-64	64	published		DW26		2026
+DW26/pyramid/29-1275	bc74805b	pyramid	29	1275	226	PI		2.452e-9	1.0	3.4e-64	64	published		DW26		2026
+DW26/pyramid/3-6	4d84f8e5	pyramid	3	6	3	PI		0.004987	1.0	1.4e-64	64	published		DW26		2026
+DW26/pyramid/30-1417	43811f36	pyramid	30	1417	244	PI		7.236e-10	1.0	2.6e-64	64	published		DW26		2026
+DW26/pyramid/4-10	460c7137	pyramid	4	10	4	PI		0.02703	1.0	2.1e-64	64	published		DW26	KYM13b	2013
+DW26/pyramid/5-15	622f1b80	pyramid	5	15	6	PI		0.01043	1.0	3.6e-64	64	published		DW26		2026
+DW26/pyramid/6-23	0815c7e6	pyramid	6	23	8	PI		0.01891	1.0	1.5e-64	64	published		DW26		2026
+DW26/pyramid/7-31	070b2235	pyramid	7	31	10	PI		0.0009353	1.0	2.6e-64	64	published		DW26		2026
+DW26/pyramid/8-44	20b23692	pyramid	8	44	13	PI		0.01812	1.0	3.0e-64	64	published		DW26		2026
+DW26/pyramid/9-56	2b9d6dfc	pyramid	9	56	16	PI		0.001323	1.0	3.4e-64	64	published		DW26		2026
+DW26/quadrilateral/1-1	9a61bbd9	quadrilateral	1	1	1	PI	true	1.0	1.0	0.0	64	published		DW26	Str71	1971
+DW26/quadrilateral/11-28	45e64dda	quadrilateral	11	28	6	PI	true	0.03779	1.0	2.6e-64	64	published		DW26		2026
+DW26/quadrilateral/13-37	28312114	quadrilateral	13	37	7	PI	true	0.03125	1.0	1.8e-64	64	published		DW26		2026
+DW26/quadrilateral/15-48	7bf25a6f	quadrilateral	15	48	9	PI	true	0.01002	1.0	4.6e-64	64	published		DW26		2026
+DW26/quadrilateral/17-57	bd6c9ec1	quadrilateral	17	57	11	PI	true	0.01291	1.0	4.4e-64	64	published		DW26		2026
+DW26/quadrilateral/19-72	ee5783a6	quadrilateral	19	72	12	PI	true	0.01434	1.0	4.3e-64	64	published		DW26		2026
+DW26/quadrilateral/21-85	3fff1524	quadrilateral	21	85	15	PI	true	0.008653	1.0	3.9e-64	64	published		DW26		2026
+DW26/quadrilateral/23-101	c453ef20	quadrilateral	23	101	17	PI	true	0.004891	1.0	4.9e-64	64	published		DW26		2026
+DW26/quadrilateral/25-120	fc82d4bc	quadrilateral	25	120	19	PI	true	0.007481	1.0	4.3e-64	64	published		DW26		2026
+DW26/quadrilateral/27-137	794db831	quadrilateral	27	137	22	PI	true	0.004616	1.0	4.8e-64	64	published		DW26		2026
+DW26/quadrilateral/29-157	362b63de	quadrilateral	29	157	25	PI	true	0.005953	1.0	3.6e-64	64	published		DW26		2026
+DW26/quadrilateral/3-4	18169ab0	quadrilateral	3	4	1	PI	true	0.4226	1.0	6.2e-65	64	published		DW26	Str71	1971
+DW26/quadrilateral/31-177	aabff1e8	quadrilateral	31	177	28	PI	true	0.004969	1.0	6.2e-64	64	published		DW26		2026
+DW26/quadrilateral/33-201	cc62d12b	quadrilateral	33	201	31	PI	true	0.005574	1.0	4.5e-64	64	published		DW26		2026
+DW26/quadrilateral/35-224	93b485cd	quadrilateral	35	224	34	PI	true	0.003023	1.0	4.8e-64	64	published		DW26		2026
+DW26/quadrilateral/37-249	e43cca33	quadrilateral	37	249	38	PI	true	0.004524	1.0	5.0e-64	64	published		DW26		2026
+DW26/quadrilateral/39-277	350bc3e7	quadrilateral	39	277	42	PI	true	0.002213	1.0	5.5e-64	64	published		DW26		2026
+DW26/quadrilateral/41-304	3b831ad9	quadrilateral	41	304	45	PI	true	0.002647	1.0	4.2e-64	64	published		DW26		2026
+DW26/quadrilateral/43-336	8cd939cd	quadrilateral	43	336	49	PI	true	0.001282	1.0	5.3e-64	64	published		DW26		2026
+DW26/quadrilateral/45-365	0008fcd2	quadrilateral	45	365	53	PI	true	0.001728	1.0	4.1e-64	64	published		DW26		2026
+DW26/quadrilateral/47-397	8f201f3e	quadrilateral	47	397	58	PI	true	0.001668	1.0	5.2e-64	64	published		DW26		2026
+DW26/quadrilateral/49-433	12cf077b	quadrilateral	49	433	62	PI	true	0.00117	1.0	6.6e-64	64	published		DW26		2026
+DW26/quadrilateral/5-8	41257d84	quadrilateral	5	8	2	PI	true	0.1181	1.0	1.1e-64	64	published		DW26	Str71	1971
+DW26/quadrilateral/51-465	7df50338	quadrilateral	51	465	67	PI	true	0.001514	1.0	4.8e-64	64	published		DW26		2026
+DW26/quadrilateral/53-501	d1132855	quadrilateral	53	501	72	PI	true	0.001607	1.0	5.3e-64	64	published		DW26		2026
+DW26/quadrilateral/55-541	0e0182b4	quadrilateral	55	541	77	PI	true	0.00157	1.0	6.6e-64	64	published		DW26		2026
+DW26/quadrilateral/57-576	76f827d9	quadrilateral	57	576	81	PI	true	0.00141	1.0	7.0e-64	64	published		DW26		2026
+DW26/quadrilateral/59-613	63918320	quadrilateral	59	613	87	PI	true	0.0006387	1.0	6.0e-64	64	published		DW26		2026
+DW26/quadrilateral/61-660	ffcd1c40	quadrilateral	61	660	93	PI	true	0.001034	1.0	5.8e-64	64	published		DW26		2026
+DW26/quadrilateral/63-709	c3782014	quadrilateral	63	709	101	PI	true	0.0003345	1.0	6.4e-64	64	published		DW26		2026
+DW26/quadrilateral/65-757	3e247ecc	quadrilateral	65	757	107	PI	true	0.0009967	1.0	5.5e-64	64	published		DW26		2026
+DW26/quadrilateral/67-805	1f519944	quadrilateral	67	805	113	PI	true	2.22e-8	1.0	7.8e-64	64	published		DW26		2026
+DW26/quadrilateral/69-849	0b69e74d	quadrilateral	69	849	119	PI	true	2.22e-8	1.0	7.0e-64	64	published		DW26		2026
+DW26/quadrilateral/7-12	334186a6	quadrilateral	7	12	3	PI	true	0.07418	1.0	1.9e-64	64	published		DW26	Str71	1971
+DW26/quadrilateral/71-904	a5291ce2	quadrilateral	71	904	125	PI	true	2.22e-8	1.0	4.9e-64	64	published		DW26		2026
+DW26/quadrilateral/73-953	d4b5fca0	quadrilateral	73	953	133	PI	true	2.22e-8	1.0	6.1e-64	64	published		DW26		2026
+DW26/quadrilateral/75-1001	5685a4d8	quadrilateral	75	1001	139	PI	true	2.22e-8	1.0	7.1e-64	64	published		DW26		2026
+DW26/quadrilateral/77-1049	366fcf63	quadrilateral	77	1049	145	PI	true	5.211e-5	1.0	7.6e-64	64	published		DW26		2026
+DW26/quadrilateral/9-20	1f4de3c0	quadrilateral	9	20	4	PI	true	0.06034	1.0	9.9e-65	64	published		DW26	WV15	2015
 Gat88/triangle/7-12	a4004b53	triangle	7	12	4	PI	false	0.03432	1.0	2.2e-65	65	refined		Gat88		1988
 Gun75/triangle/7-14	beb6c975	triangle	7	14	9	NO	false	-0.6045	1.006	6.8e-64	64	refined		Gun75		1975
 Hil77/triangle/3-4	2cde2da0	triangle	3	4	2	PI	false	0.07503	1.0	1.8e-64	64	refined		Hil77		1977
@@ -167,23 +289,23 @@ WHZ26/triangle/82-1188	c75aab64	triangle	82	1188	208	PI	true	0.0006126	1.0	7.1e-
 WHZ26/triangle/83-1222	80bf69ab	triangle	83	1222	222	PI	true	0.0001658	1.0	1.0e-63	64	refined		WHZ26		2026
 WHZ26/triangle/84-1261	e8e2cec6	triangle	84	1261	232	PI	true	0.0004809	1.0	9.2e-64	64	refined		WHZ26		2026
 WHZ26/triangle/9-19	0bf7c3b8	triangle	9	19	6	PI	true	0.02063	1.0	1.7e-63	64	published		WHZ26	LJ75	1975
-WV15/hexahedron/1-1	fef15d5a	hexahedron	1	1	1	PI	true	1.0	1.0	0.0	1	published		WV15		2015
+WV15/hexahedron/1-1	fef15d5a	hexahedron	1	1	1	PI	true	1.0	1.0	0.0	1	published		WV15	Str71	1971
 WV15/hexahedron/11-90	061c9b96	hexahedron	11	90	7	PI	true	0.0349	1.0	1.7e-64	64	refined		WV15		2015
 WV15/hexahedron/3-6	d5a494bc	hexahedron	3	6	1	PB	true	0.0	1.0	2.0e-64	64	refined		WV15		2015
-WV15/hexahedron/5-14	a4940319	hexahedron	5	14	2	PI	true	0.2042	1.0	2.4e-64	64	refined		WV15		2015
+WV15/hexahedron/5-14	a4940319	hexahedron	5	14	2	PI	true	0.2042	1.0	2.4e-64	64	refined		WV15	Str71	1971
 WV15/hexahedron/7-34	d1f5f89c	hexahedron	7	34	4	PI	true	0.01191	1.0	1.5e-64	64	refined		WV15		2015
-WV15/hexahedron/9-58	17e0f5eb	hexahedron	9	58	5	PI	true	0.06147	1.0	2.3e-64	64	refined		WV15		2015
-WV15/prism/1-1	eccff64b	prism	1	1	1	PI		0.3333	1.0	0.0	1	published		WV15		2015
+WV15/hexahedron/9-58	17e0f5eb	hexahedron	9	58	5	PI	true	0.06147	1.0	2.3e-64	64	refined		WV15	Esp87	1987
+WV15/prism/1-1	eccff64b	prism	1	1	1	PI		0.3333	1.0	0.0	1	published		WV15	KYM13	2013
 WV15/prism/10-85	1469c680	prism	10	85	14	PB		0.0	1.0	3.0e-64	64	refined		WV15		2015
 WV15/prism/2-5	3618428a	prism	2	5	2	PB		0.0	1.0	4.1e-64	64	refined		WV15		2015
 WV15/prism/3-8	43520c82	prism	3	8	2	PI		2.416e-6	1.0	2.8e-64	64	refined		WV15		2015
-WV15/prism/4-11	6f5e67d4	prism	4	11	3	PI		0.06269	1.0	7.8e-64	64	refined		WV15		2015
-WV15/prism/5-16	27cd0ece	prism	5	16	4	PI		0.0254	1.0	4.4e-64	64	refined		WV15		2015
+WV15/prism/4-11	6f5e67d4	prism	4	11	3	PI		0.06269	1.0	7.8e-64	64	refined		WV15	KYM13	2013
+WV15/prism/5-16	27cd0ece	prism	5	16	4	PI		0.0254	1.0	4.4e-64	64	refined		WV15	KYM13	2013
 WV15/prism/6-28	5456dfeb	prism	6	28	6	PI		0.009164	1.0	3.5e-64	64	refined		WV15		2015
 WV15/prism/7-35	d056e3c3	prism	7	35	6	PI		0.008338	1.0	3.9e-64	64	refined		WV15		2015
-WV15/prism/8-46	e4d96057	prism	8	46	9	PI		0.008588	1.0	7.7e-64	64	refined		WV15		2015
+WV15/prism/8-46	e4d96057	prism	8	46	9	PI		0.008588	1.0	7.7e-64	64	refined		WV15	WV15	2015
 WV15/prism/9-60	cbecab14	prism	9	60	11	PI		0.00107	1.0	7.0e-64	64	refined		WV15		2015
-WV15/pyramid/1-1	4bd56d72	pyramid	1	1	1	PI		0.5	1.0	0.0	64	refined		WV15		2015
+WV15/pyramid/1-1	4bd56d72	pyramid	1	1	1	PI		0.5	1.0	0.0	64	refined		WV15	KYM13b	2013
 WV15/pyramid/10-83	72c44092	pyramid	10	83	19	PI		0.01387	1.0	2.5e-64	64	refined		WV15		2015
 WV15/pyramid/2-5	d2943b7c	pyramid	2	5	2	PI		0.1357	1.0	9.3e-65	64	refined		WV15		2015
 WV15/pyramid/3-6	7a363f9f	pyramid	3	6	3	PI		1.135e-8	1.0	1.7e-64	64	refined		WV15		2015
@@ -193,17 +315,17 @@ WV15/pyramid/6-24	5cc4c1a5	pyramid	6	24	9	PB		0.0	1.0	2.0e-64	64	refined		WV15		
 WV15/pyramid/7-31	613b2dde	pyramid	7	31	10	PI		1.795e-10	1.0	2.1e-64	64	refined		WV15		2015
 WV15/pyramid/8-47	614fa116	pyramid	8	47	13	PI		1.465e-8	1.0	2.3e-64	64	refined		WV15		2015
 WV15/pyramid/9-62	5b7c7e92	pyramid	9	62	16	PI		8.45e-9	1.0	3.0e-64	64	refined		WV15		2015
-WV15/quadrilateral/1-1	6920934c	quadrilateral	1	1	1	PI	true	1.0	1.0	0.0	1	published		WV15		2015
+WV15/quadrilateral/1-1	6920934c	quadrilateral	1	1	1	PI	true	1.0	1.0	0.0	1	published		WV15	Str71	1971
 WV15/quadrilateral/11-28	eda53bb2	quadrilateral	11	28	5	PI	true	0.04837	1.0	2.9e-64	64	refined		WV15		2015
 WV15/quadrilateral/13-37	b8d0bc33	quadrilateral	13	37	8	PI	true	0.01654	1.0	3.8e-64	64	refined		WV15		2015
 WV15/quadrilateral/15-48	5f05d292	quadrilateral	15	48	8	PI	true	0.0195	1.0	2.7e-64	64	refined		WV15		2015
 WV15/quadrilateral/17-60	a12ffd94	quadrilateral	17	60	11	PI	true	0.01291	1.0	4.0e-64	64	refined		WV15		2015
 WV15/quadrilateral/19-72	b06ab6aa	quadrilateral	19	72	12	PI	true	0.007835	1.0	2.9e-64	64	refined		WV15		2015
 WV15/quadrilateral/21-85	1d3406c5	quadrilateral	21	85	15	PI	true	0.009545	1.0	4.5e-64	64	refined		WV15		2015
-WV15/quadrilateral/3-4	946649e0	quadrilateral	3	4	1	PI	true	0.4226	1.0	6.2e-65	64	refined		WV15		2015
-WV15/quadrilateral/5-8	cac817aa	quadrilateral	5	8	2	PI	true	0.1181	1.0	1.1e-64	64	refined		WV15		2015
-WV15/quadrilateral/7-12	6657fc09	quadrilateral	7	12	3	PI	true	0.07418	1.0	1.9e-64	64	refined		WV15		2015
-WV15/quadrilateral/9-20	5d88bbda	quadrilateral	9	20	4	PI	true	0.06034	1.0	9.9e-65	64	refined		WV15		2015
+WV15/quadrilateral/3-4	946649e0	quadrilateral	3	4	1	PI	true	0.4226	1.0	6.2e-65	64	refined		WV15	Str71	1971
+WV15/quadrilateral/5-8	cac817aa	quadrilateral	5	8	2	PI	true	0.1181	1.0	1.1e-64	64	refined		WV15	Str71	1971
+WV15/quadrilateral/7-12	6657fc09	quadrilateral	7	12	3	PI	true	0.07418	1.0	1.9e-64	64	refined		WV15	Str71	1971
+WV15/quadrilateral/9-20	5d88bbda	quadrilateral	9	20	4	PI	true	0.06034	1.0	9.9e-65	64	refined		WV15	WV15	2015
 WV15/tetrahedron/1-1	17f329a6	tetrahedron	1	1	1	PI	true	0.25	1.0	0.0	1	published		WV15	Str71	1971
 WV15/tetrahedron/10-81	1b612c36	tetrahedron	10	81	9	PI	true	0.006138	1.0	5.4e-64	64	refined		WV15		2015
 WV15/tetrahedron/2-4	e4a5924a	tetrahedron	2	4	1	PI	true	0.1382	1.0	4.5e-64	64	refined		WV15	Str71	1971
