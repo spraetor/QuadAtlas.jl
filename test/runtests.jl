@@ -25,6 +25,7 @@ using Test
     include("orbitcoordinates.jl")
     include("orbitdetection.jl")
     include("orbitdocs.jl")
+    include("overview.jl")
     include("quadraturerule.jl")
     include("readme_examples.jl")
     include("referenceelement.jl")
