@@ -44,6 +44,14 @@ include(joinpath(@__DIR__, "..", "rules", "sources.jl"))
     @test rule_problems(exception("9-9", "allowed")) == ["WV15/triangle/9-9: there is an exception, but no such file"]
     @test check_rules(empty(sources), joinpath(dir, "rules"); public=true) == ["WV15: no entry in the inventory"]
 
+    # rule files in other directories, in the formats of both versions
+    data = mkpath(joinpath(dir, "data", "old"))
+    write(joinpath(data, "a.yml"), "reference: WV15\ndegree: 1\n"); write(joinpath(data, "b.yml"), "source:\n  reference: 'WV15'\n")
+    @test isempty(check_examples([source], joinpath(dir, "data")))
+    @test sort(check_examples([changed("decision" => "pending")], joinpath(dir, "data"))) ==
+      ["$(joinpath("old", name)): the decision for WV15 is pending" for name in ("a.yml", "b.yml")]
+    @test length(check_examples(empty(sources), joinpath(dir, "data"))) == 2
+
     reuse, notice = joinpath(dir, "REUSE.toml"), joinpath(dir, "LICENSE-DATA.md")
     write(reuse, "[[annotations]]\npath = ['rules/WV15/**']\nSPDX-License-Identifier = 'MIT'\n")
     @test isempty(check_reuse([changed("marked_as" => "MIT")], reuse, ("rules/",)))

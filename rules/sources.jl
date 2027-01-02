@@ -105,6 +105,20 @@ function check_rules(sources, root; public)
   return problems
 end
 
+# The sources in the rule files of a directory with any structure
+function _references(dir)
+  files = [joinpath(d, f) for (d, _, fs) in walkdir(dir) for f in fs if endswith(f, ".yml")]
+  texts = [file => match(r"^\s*reference:\s*['\"]?(\w+)"m, read(file, String)) for file in files]
+  return [file => String(m[1]) for (file, m) in texts if !isnothing(m)]
+end
+
+"Rule files outside of the collection, for example the data of the tests, must be from allowed sources, too"
+function check_examples(sources, dir)
+  decisions = Dict(source["key"] => source["decision"] for source in sources)
+  return ["$(relpath(file, dir)): the decision for $key is $(get(decisions, key, "missing"))" for (file, key) in _references(dir)
+    if !isallowed(get(decisions, key, "missing"))]
+end
+
 "Compare the license of the directories `<prefix><key>/**` in REUSE.toml with the field `marked_as`"
 function check_reuse(sources, file, prefixes)
   problems, licenses = String[], Dict{String,String}()
@@ -196,6 +210,7 @@ function check_sources(; files=false)
   append!(problems, check_rules(sources, joinpath(@__DIR__, "compact"); public=true))
   append!(problems, check_reuse(sources, joinpath(root, "REUSE.toml"), ("rules/compact/", "rules/published/")))
   append!(problems, check_notice(sources, notice, "Sources"; marked=true))
+  append!(problems, check_examples(all_sources, joinpath(root, "test", "data")))
   if !isempty(external)
     append!(problems, check_rules(external, joinpath(EXTERNAL_RULES, "compact"); public=false))
     append!(problems, check_reuse(external, joinpath(EXTERNAL_RULES, "REUSE.toml"), ("compact/",)))

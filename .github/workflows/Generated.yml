@@ -20,6 +20,7 @@ on:
       - 'rules/duplicates.jl'
       - 'rules/compare_published.jl'
       - 'rules/sources.jl'
+      - 'rules/coverage.jl'
       - 'rules/sources.yml'
       - 'REUSE.toml'
       - 'LICENSE-DATA.md'
@@ -45,6 +46,7 @@ on:
       - 'rules/duplicates.jl'
       - 'rules/compare_published.jl'
       - 'rules/sources.jl'
+      - 'rules/coverage.jl'
       - 'rules/sources.yml'
       - 'REUSE.toml'
       - 'LICENSE-DATA.md'
@@ -117,6 +119,8 @@ jobs:
         run: julia --project=. --color=yes rules/compare_published.jl
       - name: Check the source inventory
         run: julia --project=. --color=yes rules/sources.jl
+      - name: Check that no degree is lost
+        run: julia --project=. --color=yes rules/coverage.jl --check HEAD^1 HEAD
   generated:
     name: Check that generated/ is up to date
     runs-on: ubuntu-latest
