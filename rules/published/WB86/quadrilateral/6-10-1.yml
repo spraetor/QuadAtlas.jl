@@ -1,0 +1,46 @@
+schema: 2
+source:
+  reference: 'WB86'
+  locator: 'Section 4, C2: 6-1'
+domain: 'quadrilateral'
+degree: 6
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.8e-15'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'plain'
+    parameters: ['0', '8.36405633697626e-01']
+    weight: '1.138358114285435e-01'
+  - kind: 'plain'
+    parameters: ['0', '-3.57460165391307e-01']
+    weight: '2.068489933007415e-01'
+  - kind: 'plain'
+    parameters: ['8.88764014654765e-01', '8.72101531193131e-01']
+    weight: '3.600022114991125e-02'
+  - kind: 'plain'
+    parameters: ['-8.88764014654765e-01', '8.72101531193131e-01']
+    weight: '3.600022114991125e-02'
+  - kind: 'plain'
+    parameters: ['6.04857639464685e-01', '3.05985162155427e-01']
+    weight: '1.6706477606566625e-01'
+  - kind: 'plain'
+    parameters: ['-6.04857639464685e-01', '3.05985162155427e-01']
+    weight: '1.6706477606566625e-01'
+  - kind: 'plain'
+    parameters: ['9.55447506641064e-01', '-4.10270899466658e-01']
+    weight: '5.636850122266975e-02'
+  - kind: 'plain'
+    parameters: ['-9.55447506641064e-01', '-4.10270899466658e-01']
+    weight: '5.636850122266975e-02'
+  - kind: 'plain'
+    parameters: ['5.65459993438754e-01', '-8.72869311156879e-01']
+    weight: '8.022409919711025e-02'
+  - kind: 'plain'
+    parameters: ['-5.65459993438754e-01', '-8.72869311156879e-01']
+    weight: '8.022409919711025e-02'

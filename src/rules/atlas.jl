@@ -287,6 +287,8 @@ _sort_value(info::RuleInfo, name::Symbol) =
   name === :symmetric ? info.symmetric !== true :
   name in (:margin, :digits) ? -getfield(info, name) :
   name in (:degree, :npoints, :amplification, :id) ? getfield(info, name) :
+  # whether the numbers are from the first publication itself
+  name === :first_source ? !(isempty(info.original) || info.reference in info.original) :
   name in (:norbits, :accuracy, :year) ? (x = getfield(info, name); x isa Real ? Float64(x) : Inf) :
   throw(ArgumentError("The rules cannot be sorted by $(repr(name))."))
 
@@ -296,8 +298,8 @@ _sort_key(by) = info -> (by(info),)
 
 # The order of the rules if nothing else is given. A symmetric rule comes before all others of the same degree with `:prefer`, and only before those with the same
 # number of points and the same quality otherwise.
-_default_order(symmetric) = symmetric === :prefer ? (:degree, :symmetric, :npoints, :inside, :positive, :year, :id) :
-  (:degree, :npoints, :inside, :positive, :symmetric, :year, :id)
+_default_order(symmetric) = symmetric === :prefer ? (:degree, :symmetric, :npoints, :inside, :positive, :year, :first_source, :id) :
+  (:degree, :npoints, :inside, :positive, :symmetric, :year, :first_source, :id)
 
 """
     findRules(atlas::RuleAtlas; criteria...)
@@ -324,7 +326,7 @@ Each of `domain`, `degree`, `reference`, `quality` and `status` can be a single 
 
 # Order
 The rules are sorted by degree. For each degree, symmetric rules are first, then those with fewer points, inside the domain, with positive weights, from the
-oldest publication, and last by identifier. With `symmetric=:any`, the symmetry is only considered before the publication.
+oldest publication, with the numbers of this publication itself, and last by identifier. With `symmetric=:any`, the symmetry is only considered before the publication.
 
 With `by`, other properties are compared first: a name or several ones, such as `(:npoints, :accuracy)`, or a function of the
 `RuleInfo`, whose smallest value is first. The names are `:degree`, `:npoints`, `:norbits`, `:accuracy`, `:amplification`, `:year` (smallest first),
@@ -378,7 +380,7 @@ function _best_rule(rules::AbstractVector{RuleInfo}, degree::Integer, symmetric,
     filter!(info -> info.symmetric === true || !(only_symmetric || info.degree in symmetric_degrees), candidates)
   end
   isempty(candidates) && return nothing
-  first_key, second_key = _sort_key(by), _sort_key((:inside, :positive, :symmetric, :year, :id))
+  first_key, second_key = _sort_key(by), _sort_key((:inside, :positive, :symmetric, :year, :first_source, :id))
   return argmin(info -> (first_key(info)..., info.npoints, -info.degree, second_key(info)...), candidates)
 end
 

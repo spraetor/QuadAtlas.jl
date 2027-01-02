@@ -1,0 +1,66 @@
+schema: 2
+source:
+  reference: 'Dun85b'
+  locator: 'Appendix II, p = 18'
+domain: 'triangle'
+degree: 18
+status: 'published'
+quality: 'NO'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '7.1e-13'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '3.0809939937647e-02'
+  - kind: 's21'
+    parameters: ['4.93344808630921e-01']
+    weight: '9.072436679404e-03'
+  - kind: 's21'
+    parameters: ['4.69210594241957e-01']
+    weight: '1.8761316939594e-02'
+  - kind: 's21'
+    parameters: ['4.36281395887006e-01']
+    weight: '1.9441097985477e-02'
+  - kind: 's21'
+    parameters: ['3.94846170673416e-01']
+    weight: '2.775394861081e-02'
+  - kind: 's21'
+    parameters: ['2.49794568803157e-01']
+    weight: '3.2256225351457e-02'
+  - kind: 's21'
+    parameters: ['1.61432193743843e-01']
+    weight: '2.5074032616922e-02'
+  - kind: 's21'
+    parameters: ['7.6598227485371e-02']
+    weight: '1.5271927971832e-02'
+  - kind: 's21'
+    parameters: ['2.425243935345e-02']
+    weight: '6.793922022963e-03'
+  - kind: 's21'
+    parameters: ['4.3146367216965e-02']
+    weight: '-2.22309872992e-03'
+  - kind: 's111'
+    parameters: ['8.43053620242e-03', '3.58911494940944e-01']
+    weight: '6.331914076406e-03'
+  - kind: 's111'
+    parameters: ['1.31186551737188e-01', '2.94402476751957e-01']
+    weight: '2.7257538049138e-02'
+  - kind: 's111'
+    parameters: ['5.0203151565675e-02', '3.25017801641814e-01']
+    weight: '1.7676785649465e-02'
+  - kind: 's111'
+    parameters: ['6.6329263810916e-02', '1.84737559666046e-01']
+    weight: '1.837948463807e-02'
+  - kind: 's111'
+    parameters: ['1.1996194566236e-02', '2.18796800013321e-01']
+    weight: '8.104732808192e-03'
+  - kind: 's111'
+    parameters: ['1.4858100590125e-02', '1.01179597136408e-01']
+    weight: '7.634129070725e-03'
+  - kind: 's111'
+    parameters: ['-3.5222015287949e-02', '2.0874755282586e-02']
+    weight: '4.6187660794e-05'

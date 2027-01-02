@@ -1,0 +1,54 @@
+schema: 2
+source:
+  reference: 'Dun85b'
+  locator: 'Appendix II, p = 16'
+domain: 'triangle'
+degree: 16
+status: 'published'
+quality: 'PO'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '2.7e-14'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '4.6875697427642e-02'
+  - kind: 's21'
+    parameters: ['4.97380541948438e-01']
+    weight: '6.405878578585e-03'
+  - kind: 's21'
+    parameters: ['4.13469438549352e-01']
+    weight: '4.1710296739387e-02'
+  - kind: 's21'
+    parameters: ['4.70458599066991e-01']
+    weight: '2.6891484250064e-02'
+  - kind: 's21'
+    parameters: ['2.40553749969521e-01']
+    weight: '4.213252276165e-02'
+  - kind: 's21'
+    parameters: ['1.47965794222573e-01']
+    weight: '3.0000266842773e-02'
+  - kind: 's21'
+    parameters: ['7.5465187657474e-02']
+    weight: '1.4200098925024e-02'
+  - kind: 's21'
+    parameters: ['1.6596402623025e-02']
+    weight: '3.582462351273e-03'
+  - kind: 's111'
+    parameters: ['1.03575692245252e-01', '2.96555596579887e-01']
+    weight: '3.2773147460627e-02'
+  - kind: 's111'
+    parameters: ['2.0083411655416e-02', '3.37723063403079e-01']
+    weight: '1.5298306248441e-02'
+  - kind: 's111'
+    parameters: ['-4.341002614139e-03', '2.04748281642812e-01']
+    weight: '2.386244192839e-03'
+  - kind: 's111'
+    parameters: ['4.194178646801e-02', '1.89358492130623e-01']
+    weight: '1.9084792755899e-02'
+  - kind: 's111'
+    parameters: ['1.4317320230681e-02', '8.5283615682657e-02']
+    weight: '6.850054546542e-03'

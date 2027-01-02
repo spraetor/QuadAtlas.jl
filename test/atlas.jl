@@ -169,3 +169,11 @@ end
   @test_throws "domain" findRule(ATLAS, :any, 3)
 end
 end
+
+@testset "The numbers of the first publication are preferred" begin
+  # the same rule is in LJ75 and Dun85b, among others
+  for degree in (8, 9)
+    info = findRule(RuleAtlas(), Triangle(), degree; quality=:PI)
+    @test info.reference == "LJ75" && isempty(setdiff(info.original, ["LJ75"]))
+  end
+end

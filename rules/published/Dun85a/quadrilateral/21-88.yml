@@ -1,0 +1,58 @@
+schema: 2
+source:
+  reference: 'Dun85a'
+  locator: 'Appendix I, p = 21'
+domain: 'quadrilateral'
+degree: 21
+status: 'published'
+quality: 'PO'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.2e-14'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'd4_a0'
+    parameters: ['9.80883148832881e-01']
+    weight: '4.875960273171e-03'
+  - kind: 'd4_a0'
+    parameters: ['6.78152700336576e-01']
+    weight: '2.2253031936067e-02'
+  - kind: 'd4_a0'
+    parameters: ['2.40599282275864e-01']
+    weight: '2.864214617568725e-02'
+  - kind: 'd4_aa'
+    parameters: ['9.65176994929162e-01']
+    weight: '1.8659068397765e-03'
+  - kind: 'd4_aa'
+    parameters: ['7.49698539312765e-01']
+    weight: '1.264648589867625e-02'
+  - kind: 'd4_aa'
+    parameters: ['5.68983925500818e-01']
+    weight: '1.8653466296053e-02'
+  - kind: 'd4_ab'
+    parameters: ['3.55832132274584e-01', '9.71086142843168e-01']
+    weight: '5.87527282753575e-03'
+  - kind: 'd4_ab'
+    parameters: ['6.45588139196562e-01', '9.83453947854968e-01']
+    weight: '2.897140661036e-03'
+  - kind: 'd4_ab'
+    parameters: ['8.21920249234369e-01', '9.33927707027213e-01']
+    weight: '5.76831144954275e-03'
+  - kind: 'd4_ab'
+    parameters: ['8.62185099566557e-01', '1.014086498915039e+00']
+    weight: '3.92555443618e-04'
+  - kind: 'd4_ab'
+    parameters: ['1.68914072450263e-01', '8.77914842155496e-01']
+    weight: '1.227556450406925e-02'
+  - kind: 'd4_ab'
+    parameters: ['5.6811358016678e-01', '8.82246882640128e-01']
+    weight: '1.06280880597815e-02'
+  - kind: 'd4_ab'
+    parameters: ['3.71360260002223e-01', '7.41324453314596e-01']
+    weight: '1.681773421579e-02'
+  - kind: 'd4_ab'
+    parameters: ['2.37333359193547e-01', '4.69570217710647e-01']
+    weight: '2.587683412891125e-02'

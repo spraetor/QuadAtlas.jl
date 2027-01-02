@@ -1,0 +1,42 @@
+schema: 2
+source:
+  reference: 'Dun85a'
+  locator: 'Appendix I, p = 15'
+domain: 'quadrilateral'
+degree: 15
+status: 'published'
+quality: 'NO'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '4.7e-15'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'zero2'
+    weight: '-4.4224495680175e-04'
+  - kind: 'd4_a0'
+    parameters: ['1.027314357719367e+00']
+    weight: '3.204181654378e-03'
+  - kind: 'd4_a0'
+    parameters: ['8.56766776147643e-01']
+    weight: '2.997446827533675e-02'
+  - kind: 'd4_a0'
+    parameters: ['3.27332998189723e-01']
+    weight: '5.272136305220025e-02'
+  - kind: 'd4_aa'
+    parameters: ['9.67223740028505e-01']
+    weight: '1.59818003205375e-03'
+  - kind: 'd4_aa'
+    parameters: ['7.32168901749711e-01']
+    weight: '2.6103920197145e-02'
+  - kind: 'd4_ab'
+    parameters: ['3.21696694921009e-01', '6.21974427996805e-01']
+    weight: '4.2013261800954e-02'
+  - kind: 'd4_ab'
+    parameters: ['4.55124178121179e-01', '9.28618480068352e-01']
+    weight: '1.90424236130735e-02'
+  - kind: 'd4_ab'
+    parameters: ['8.09863684081217e-01', '9.60457474887516e-01']
+    weight: '7.198538600016e-03'
