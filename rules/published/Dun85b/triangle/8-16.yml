@@ -1,0 +1,30 @@
+schema: 2
+source:
+  reference: 'Dun85b'
+  locator: 'Appendix II, p = 8'
+domain: 'triangle'
+degree: 8
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '5.3e-15'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '1.44315607677787e-01'
+  - kind: 's21'
+    parameters: ['4.59292588292723e-01']
+    weight: '9.5091634267285e-02'
+  - kind: 's21'
+    parameters: ['1.7056930775176e-01']
+    weight: '1.03217370534718e-01'
+  - kind: 's21'
+    parameters: ['5.0547228317031e-02']
+    weight: '3.2458497623198e-02'
+  - kind: 's111'
+    parameters: ['8.394777409958e-03', '2.63112829634638e-01']
+    weight: '2.7230314174435e-02'

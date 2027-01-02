@@ -1,0 +1,19 @@
+schema: 2
+source:
+  reference: 'Dun85a'
+  locator: 'Appendix I, p = 3'
+domain: 'quadrilateral'
+degree: 3
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '9.1e-16'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'd4_aa'
+    parameters: ['5.77350269189626e-01']
+    weight: '2.5e-01'

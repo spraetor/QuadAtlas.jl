@@ -89,7 +89,8 @@ rules = selectRules(RuleAtlas(), Triangle(); degrees=1:50, quality=:PI, symmetri
 - For each degree the rule with the fewest points is selected (see [`findRule`](@ref)).
 - Among rules with the same number of points, a fully symmetric rule wins; then the
   oldest publication wins: the earliest
-  year among the first publications in `rules/credits.yml`, falling back to the year of `reference`.
+  year among the first publications in `rules/credits.yml`, falling back to the year of `reference`. For the same year, a file with the
+  numbers of the first publication itself wins.
 - Remaining ties are broken by the file path, so the output is deterministic.
 - If a rule of higher degree needs at most as many points, it is used for the lower degree
   as well, e.g. the 14-point degree-5 rule on the tetrahedron

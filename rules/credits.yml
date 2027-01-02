@@ -68,11 +68,11 @@
   first: ['Str71']
   evidence: 'Online list "Cubature formulae for the square" of R. Cools (2002): all PI rules of degree 3 with 4 points that do not depend on a parameter. Not compared with the book'
 - rule: 'DW26/quadrilateral/5-8'
-  first: ['Str71']
-  evidence: 'Online list "Cubature formulae for the square" of R. Cools (2002): PI rule of degree 5 with 8 points. The fully symmetric rule with these orbits is unique. Not compared with the book'
+  first: ['Mil60']
+  evidence: 'Dun85a has the same rule, and says that it is in the article of Miller. Not compared with his article'
 - rule: 'DW26/quadrilateral/7-12'
-  first: ['Str71']
-  evidence: 'Online list "Cubature formulae for the square" of R. Cools (2002): PI rule of degree 7 with 12 points. Not compared with the book'
+  first: ['HS58']
+  evidence: 'Dun85a has the same rule, and says that it is in the article of Hammer and Stroud. Not compared with their article'
 - rule: 'DW26/quadrilateral/9-20'
   first: ['WV15']
   evidence: 'Oldest source in the database. The online list "Cubature formulae for the square" of R. Cools (2002) has three older PI rules with 20 points, of Str71, Franke (1971) and Cools and Haegemans (1985). Not compared with them'
@@ -100,3 +100,9 @@
 - rule: 'DW26/pyramid/1-1'
   first: ['KYM13b']
   evidence: 'KYM13b, Table A1. The rule with the centroid is certainly older, but no older publication is checked'
+- rule: 'Dun85b/triangle/11-27'
+  first: ['LJ75']
+  evidence: 'Oldest source in the database'
+- rule: 'Dun85b/triangle/12-33'
+  first: ['Dun85b']
+  evidence: 'Oldest source in the database'

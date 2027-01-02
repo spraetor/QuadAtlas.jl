@@ -1,0 +1,19 @@
+schema: 2
+source:
+  reference: 'Dun85b'
+  locator: 'Appendix II, p = 1'
+domain: 'triangle'
+degree: 1
+status: 'refined'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '0'
+note: 'refined from 15 digits, largest change 0.0e+00'
+digits: 64
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '1e+00'

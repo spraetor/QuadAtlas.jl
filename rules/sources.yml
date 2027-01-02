@@ -279,3 +279,75 @@
   basis: 'The article names this directory of the repository as its supplementary material, and the repository has the MIT License'
   reviewer: 'maintainer'
   date: '2027-01-02'
+
+- key: 'Dun85a'
+  rules: 11
+  kind: 'article'
+  doi: '10.1002/nme.1620211004'
+  locator: 'Appendix I, pp. 1782-1784'
+  scope: 'complete table for the square'
+  files: ['Dun85a/tables.jl']
+  sha256: '0258896e37595027ad9b81afdcc1af5a412c51cb8eca867117e67d0bd703062a'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-02'
+
+- key: 'Dun85b'
+  rules: 20
+  kind: 'article'
+  doi: '10.1002/nme.1620210612'
+  locator: 'Appendix II, pp. 1140-1143'
+  scope: 'complete table for the triangle'
+  files: ['Dun85b/tables.jl']
+  sha256: '4b49521999d517d7852d79740023b6e5f2d6bab6a49ed894e5fe2fef78148d79'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-02'
+
+- key: 'PH75b'
+  rules: 2
+  kind: 'article'
+  doi: '10.2307/2005291'
+  locator: 'Tables 1 and 2, p. 814'
+  scope: 'both rules for the square. The rule for the circle is not used'
+  files: ['PH75b/tables.jl']
+  sha256: 'eccfb7793a50b91a218a17296ddba202e2212f977a914ec88440126e17b21b29'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-02'
+
+- key: 'WB86'
+  rules: 6
+  kind: 'article'
+  doi: '10.1137/0723043'
+  locator: 'Section 4, pp. 683-684'
+  scope: 'all rules for the square. The rules for the disk and the hexagon are not used'
+  files: ['WB86/tables.jl']
+  sha256: 'ee1b1835b0a6fcbf8ee3663c179f57e871cec811229da0d1d4a324223c1246bb'
+  coefficients: 'source'
+  processing: 'typed or extracted from the article, converted to orbits and refined'
+  terms: null
+  evidence: []
+  marked_as: 'LicenseRef-DataTermsPending'
+  decision: 'allowed'
+  basis: 'Historic data: numerical values from the tables of an older article, without its text and layout'
+  reviewer: 'maintainer'
+  date: '2027-01-02'

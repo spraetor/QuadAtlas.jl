@@ -1,0 +1,66 @@
+schema: 2
+source:
+  reference: 'Dun85b'
+  locator: 'Appendix II, p = 19'
+domain: 'triangle'
+degree: 19
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.8e-14'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '3.2906331388919e-02'
+  - kind: 's21'
+    parameters: ['4.89609987073006e-01']
+    weight: '1.0330731891272e-02'
+  - kind: 's21'
+    parameters: ['4.54536892697893e-01']
+    weight: '2.2387247263016e-02'
+  - kind: 's21'
+    parameters: ['4.01416680649431e-01']
+    weight: '3.0266125869468e-02'
+  - kind: 's21'
+    parameters: ['2.55551654403098e-01']
+    weight: '3.0490967802198e-02'
+  - kind: 's21'
+    parameters: ['1.7707794215213e-01']
+    weight: '2.4159212741641e-02'
+  - kind: 's21'
+    parameters: ['1.10061053227952e-01']
+    weight: '1.6050803586801e-02'
+  - kind: 's21'
+    parameters: ['5.552862425184e-02']
+    weight: '8.084580261784e-03'
+  - kind: 's21'
+    parameters: ['1.2621863777229e-02']
+    weight: '2.079362027485e-03'
+  - kind: 's111'
+    parameters: ['3.611417848412e-03', '3.95754787356943e-01']
+    weight: '3.884876904981e-03'
+  - kind: 's111'
+    parameters: ['1.3446675453078e-01', '3.07929983880436e-01']
+    weight: '2.5574160612022e-02'
+  - kind: 's111'
+    parameters: ['1.4446025776115e-02', '2.6456694840652e-01']
+    weight: '8.880903573338e-03'
+  - kind: 's111'
+    parameters: ['4.6933578838178e-02', '3.58539352205951e-01']
+    weight: '1.6124546761731e-02'
+  - kind: 's111'
+    parameters: ['2.861120350567e-03', '1.57807405968595e-01']
+    weight: '2.491941817491e-03'
+  - kind: 's111'
+    parameters: ['2.23861424097916e-01', '7.5050596975911e-02']
+    weight: '1.8242840118951e-02'
+  - kind: 's111'
+    parameters: ['3.464707481676e-02', '1.42421601113383e-01']
+    weight: '1.0258563736199e-02'
+  - kind: 's111'
+    parameters: ['1.0161119296278e-02', '6.5494628082938e-02']
+    weight: '3.799928855302e-03'

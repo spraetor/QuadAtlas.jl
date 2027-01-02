@@ -1,0 +1,70 @@
+schema: 2
+source:
+  reference: 'PH75b'
+  locator: 'Table 1'
+domain: 'quadrilateral'
+degree: 9
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '2.2e-20'
+digits: 22
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'plain'
+    parameters: ['8.7980721399752853896e-01', '9.2797961509268528861e-01']
+    weight: '1.710413061557732641975e-02'
+  - kind: 'plain'
+    parameters: ['8.7980721399752853896e-01', '-9.2797961509268528861e-01']
+    weight: '1.710413061557732641975e-02'
+  - kind: 'plain'
+    parameters: ['-8.7980721399752853896e-01', '9.2797961509268528861e-01']
+    weight: '1.710413061557732641975e-02'
+  - kind: 'plain'
+    parameters: ['-8.7980721399752853896e-01', '-9.2797961509268528861e-01']
+    weight: '1.710413061557732641975e-02'
+  - kind: 'plain'
+    parameters: ['5.0445910315479838456e-01', '7.534719910316150538e-01']
+    weight: '6.97584605242182534875e-02'
+  - kind: 'plain'
+    parameters: ['5.0445910315479838456e-01', '-7.534719910316150538e-01']
+    weight: '6.97584605242182534875e-02'
+  - kind: 'plain'
+    parameters: ['-5.0445910315479838456e-01', '7.534719910316150538e-01']
+    weight: '6.97584605242182534875e-02'
+  - kind: 'plain'
+    parameters: ['-5.0445910315479838456e-01', '-7.534719910316150538e-01']
+    weight: '6.97584605242182534875e-02'
+  - kind: 'plain'
+    parameters: ['9.1531235408227324183e-01', '4.2299357094876513066e-01']
+    weight: '4.2016334557498967815e-02'
+  - kind: 'plain'
+    parameters: ['9.1531235408227324183e-01', '-4.2299357094876513066e-01']
+    weight: '4.2016334557498967815e-02'
+  - kind: 'plain'
+    parameters: ['-9.1531235408227324183e-01', '4.2299357094876513066e-01']
+    weight: '4.2016334557498967815e-02'
+  - kind: 'plain'
+    parameters: ['-9.1531235408227324183e-01', '-4.2299357094876513066e-01']
+    weight: '4.2016334557498967815e-02'
+  - kind: 'plain'
+    parameters: ['5.7882826011929170546e-01', '0']
+    weight: '1.023183988885828608225e-01'
+  - kind: 'plain'
+    parameters: ['-5.7882826011929170546e-01', '0']
+    weight: '1.023183988885828608225e-01'
+  - kind: 'plain'
+    parameters: ['0', '9.7700090158004246059e-01']
+    weight: '2.6620029453900579635e-02'
+  - kind: 'plain'
+    parameters: ['0', '-9.7700090158004246059e-01']
+    weight: '2.6620029453900579635e-02'
+  - kind: 'plain'
+    parameters: ['0', '3.9364057271848893512e-01']
+    weight: '1.13303720262927464095e-01'
+  - kind: 'plain'
+    parameters: ['0', '-3.9364057271848893512e-01']
+    weight: '1.13303720262927464095e-01'

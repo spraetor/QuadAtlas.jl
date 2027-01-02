@@ -31,7 +31,7 @@ uses it. The script `rules/sources.jl` compares it with the rule files, this pag
 
 | Source | Rules | Origin of the coefficients | Terms of the origin | Marked as |
 |---|---|---|---|---|
-| `Gat88`, `Gun75`, `Hil77`, `LJ75`, `TWB05`, `Tay08`, `WX03`, `XG10`, `ZCL09` | 59 | Tables of the article | – | `LicenseRef-DataTermsPending` |
+| `Dun85a`, `Dun85b`, `Gat88`, `Gun75`, `Hil77`, `LJ75`, `PH75b`, `TWB05`, `Tay08`, `WB86`, `WX03`, `XG10`, `ZCL09` | 98 | Tables of the article | – | `LicenseRef-DataTermsPending` |
 | `WV15` | 65 | [Article](https://doi.org/10.1016/j.camwa.2015.03.017) and its supplement | CC BY 4.0 | `CC-BY-4.0 AND LicenseRef-DataTermsPending` |
 | `WHZ26` | 124 | [Repository](https://github.com/OptimalDesignLab/SummationByParts.jl) named in the [article](https://doi.org/10.1016/j.cam.2025.116782) | MIT | `MIT AND LicenseRef-DataTermsPending` |
 | `DW26` | 122 | [Repository](https://github.com/mdiallo-fula/SymmetricPositiveInteriorCubatures.jl) named in the [article](https://arxiv.org/abs/2601.14488) | MIT | `MIT AND LicenseRef-DataTermsPending` |

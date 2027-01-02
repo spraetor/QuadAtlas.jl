@@ -1,0 +1,64 @@
+schema: 2
+source:
+  reference: 'WB86'
+  locator: 'Section 4, C2: 8-2'
+domain: 'quadrilateral'
+degree: 8
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '3.1e-15'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'plain'
+    parameters: ['0', '6.59560131960342e-01']
+    weight: '1.125691940763975e-01'
+  - kind: 'plain'
+    parameters: ['0', '-9.49142923043125e-01']
+    weight: '4.164260669445325e-02'
+  - kind: 'plain'
+    parameters: ['9.52509466071562e-01', '7.65051819557684e-01']
+    weight: '2.471736498335775e-02'
+  - kind: 'plain'
+    parameters: ['-9.52509466071562e-01', '7.65051819557684e-01']
+    weight: '2.471736498335775e-02'
+  - kind: 'plain'
+    parameters: ['5.32327454074206e-01', '9.36975981088416e-01']
+    weight: '3.8424186785203e-02'
+  - kind: 'plain'
+    parameters: ['-5.32327454074206e-01', '9.36975981088416e-01']
+    weight: '3.8424186785203e-02'
+  - kind: 'plain'
+    parameters: ['6.84736297951735e-01', '3.33656717735747e-01']
+    weight: '9.917174401822575e-02'
+  - kind: 'plain'
+    parameters: ['-6.84736297951735e-01', '3.33656717735747e-01']
+    weight: '9.917174401822575e-02'
+  - kind: 'plain'
+    parameters: ['2.33143240801405e-01', '-7.9583272377397e-02']
+    weight: '8.800359198642375e-02'
+  - kind: 'plain'
+    parameters: ['-2.33143240801405e-01', '-7.9583272377397e-02']
+    weight: '8.800359198642375e-02'
+  - kind: 'plain'
+    parameters: ['9.27683319306117e-01', '-2.72240080612534e-01']
+    weight: '4.73972636444495e-02'
+  - kind: 'plain'
+    parameters: ['-9.27683319306117e-01', '-2.72240080612534e-01']
+    weight: '4.73972636444495e-02'
+  - kind: 'plain'
+    parameters: ['4.53120687403749e-01', '-6.13735353398028e-01']
+    weight: '9.377525028689675e-02'
+  - kind: 'plain'
+    parameters: ['-4.53120687403749e-01', '-6.13735353398028e-01']
+    weight: '9.377525028689675e-02'
+  - kind: 'plain'
+    parameters: ['8.37503640422812e-01', '-8.88477650535971e-01']
+    weight: '3.1404697910018e-02'
+  - kind: 'plain'
+    parameters: ['-8.37503640422812e-01', '-8.88477650535971e-01']
+    weight: '3.1404697910018e-02'

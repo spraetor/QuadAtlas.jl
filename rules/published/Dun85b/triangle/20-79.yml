@@ -1,0 +1,72 @@
+schema: 2
+source:
+  reference: 'Dun85b'
+  locator: 'Appendix II, p = 20'
+domain: 'triangle'
+degree: 20
+status: 'published'
+quality: 'NO'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '4.2e-14'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 's3'
+    weight: '3.3057055541624e-02'
+  - kind: 's21'
+    parameters: ['5.009504643522e-01']
+    weight: '8.67019185663e-04'
+  - kind: 's21'
+    parameters: ['4.88212957934729e-01']
+    weight: '1.1660052716448e-02'
+  - kind: 's21'
+    parameters: ['4.55136681950283e-01']
+    weight: '2.2876936356421e-02'
+  - kind: 's21'
+    parameters: ['4.01996259318289e-01']
+    weight: '3.0448982673938e-02'
+  - kind: 's21'
+    parameters: ['2.55892909759421e-01']
+    weight: '3.0624891725355e-02'
+  - kind: 's21'
+    parameters: ['1.76488255995106e-01']
+    weight: '2.43680576768e-02'
+  - kind: 's21'
+    parameters: ['1.04170855336758e-01']
+    weight: '1.5997432032024e-02'
+  - kind: 's21'
+    parameters: ['5.306896384093e-02']
+    weight: '7.698301815602e-03'
+  - kind: 's21'
+    parameters: ['4.1618715196029e-02']
+    weight: '-6.32060497488e-04'
+  - kind: 's21'
+    parameters: ['1.1581921406822e-02']
+    weight: '1.751134301193e-03'
+  - kind: 's111'
+    parameters: ['4.8741583664839e-02', '3.44855770229001e-01']
+    weight: '1.6465839189576e-02'
+  - kind: 's111'
+    parameters: ['6.314115948605e-03', '3.77843269594854e-01']
+    weight: '4.839033540485e-03'
+  - kind: 's111'
+    parameters: ['1.34316520547348e-01', '3.06635479062357e-01']
+    weight: '2.580490653465e-02'
+  - kind: 's111'
+    parameters: ['1.3973893962392e-02', '2.49419362774742e-01']
+    weight: '8.471091054441e-03'
+  - kind: 's111'
+    parameters: ['7.5549132909764e-02', '2.12775724802802e-01']
+    weight: '1.835491410628e-02'
+  - kind: 's111'
+    parameters: ['-8.368153208227e-03', '1.46965436053239e-01']
+    weight: '7.04404677908e-04'
+  - kind: 's111'
+    parameters: ['2.6686063258714e-02', '1.37726978828923e-01']
+    weight: '1.0112684927462e-02'
+  - kind: 's111'
+    parameters: ['1.0547719294141e-02', '5.9696109149007e-02']
+    weight: '3.57390938595e-03'

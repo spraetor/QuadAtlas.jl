@@ -1,0 +1,34 @@
+schema: 2
+source:
+  reference: 'WB86'
+  locator: 'Section 4, C2: 4-1'
+domain: 'quadrilateral'
+degree: 4
+status: 'published'
+quality: 'PI'
+verification:
+  basis: 'orthonormal-modal'
+  metric: 'max-abs-moment-residual'
+  value: '1.9e-15'
+digits: 17
+orbit_basis: 'FEQR-v1'
+weight_convention: 'unit-measure'
+orbits:
+  - kind: 'plain'
+    parameters: ['0', '0']
+    weight: '2.8571428571428575e-01'
+  - kind: 'plain'
+    parameters: ['0', '9.66091783079296e-01']
+    weight: '1.0989010989011e-01'
+  - kind: 'plain'
+    parameters: ['8.51914653304601e-01', '4.55603727836193e-01']
+    weight: '1.41518051751883e-01'
+  - kind: 'plain'
+    parameters: ['-8.51914653304601e-01', '4.55603727836193e-01']
+    weight: '1.41518051751883e-01'
+  - kind: 'plain'
+    parameters: ['6.30912788976754e-01', '-7.31629951573135e-01']
+    weight: '1.6067975044591925e-01'
+  - kind: 'plain'
+    parameters: ['-6.30912788976754e-01', '-7.31629951573135e-01']
+    weight: '1.6067975044591925e-01'
