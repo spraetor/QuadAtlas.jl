@@ -98,6 +98,25 @@ CompactQuadratureRule(data::AbstractDict) = CompactQuadratureRule(Float64, data)
 
 ctype(::CompactQuadratureRule{Ω,T}) where {Ω<:AbstractDomain,T<:Real} = T
 domaintype(::CompactQuadratureRule{Ω,T}) where {Ω<:AbstractDomain,T<:Real} = Ω
+domain(cqr::CompactQuadratureRule) = cqr.domain
+dimension(cqr::CompactQuadratureRule) = dimension(cqr.domain)
+degree(cqr::CompactQuadratureRule) = cqr.degree
+npoints(cqr::CompactQuadratureRule) = sum(multiplicity, cqr.orbits)
+
+"""
+    norbits(rule)
+
+The number of symmetry orbits of a [`CompactQuadratureRule`](@ref) or a [`RuleInfo`](@ref). It is `missing` for the info of a file that does not have the orbits.
+
+# Example
+```jldoctest
+julia> rule = CompactQuadratureRule(Triangle(), 2, [OrbitBlock(orbitKind(Triangle(), :s21), (1/6,), 1/3)]);
+
+julia> norbits(rule), npoints(rule), degree(rule), domain(rule), ctype(rule)
+(1, 3, 2, Triangle(), Float64)
+```
+"""
+norbits(cqr::CompactQuadratureRule) = length(cqr.orbits)
 
 
 """

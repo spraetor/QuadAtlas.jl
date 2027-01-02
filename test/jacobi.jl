@@ -3,6 +3,7 @@
 
 isdefined(@__MODULE__, :positional_rule) || include("positional.jl")
 using QuadAtlas: _jacobi
+using QuadAtlas: JacobiPolySet
 
 @testset "Jacobi" begin
   for n in 0:5

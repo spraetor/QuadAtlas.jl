@@ -55,6 +55,10 @@ isInside(info::RuleInfo) = endswith(String(info.quality), "I")
 isPI(info::RuleInfo) = info.quality === :PI
 domain(info::RuleInfo) = info.domain
 domaintype(info::RuleInfo) = typeof(info.domain)
+dimension(info::RuleInfo) = dimension(info.domain)
+degree(info::RuleInfo) = info.degree
+npoints(info::RuleInfo) = info.npoints
+norbits(info::RuleInfo) = info.norbits
 
 Base.:(==)(a::RuleInfo, b::RuleInfo) = all(isequal(getfield(a, name), getfield(b, name)) for name in fieldnames(RuleInfo))
 Base.hash(info::RuleInfo, h::UInt) = hash(info.id, hash(info.file, h))

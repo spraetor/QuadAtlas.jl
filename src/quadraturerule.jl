@@ -70,6 +70,15 @@ QuadratureRule(domain::AbstractDomain, degree::Integer, points::Vector, weights:
 
 # The type of the coordinates
 ctype(::QuadratureRule{Ω,T,P}) where {Ω<:AbstractDomain,T,P} = T
+degree(qr::QuadratureRule) = qr.degree
+
+"""
+    npoints(rule)
+
+The number of points of a [`QuadratureRule`](@ref), a [`CompactQuadratureRule`](@ref) or a [`RuleInfo`](@ref). For a compact rule, this is the number of points
+of the expanded rule. See also [`norbits`](@ref).
+"""
+npoints(qr::QuadratureRule) = length(qr.points)
 
 # The dimension of the domain the quadrature rule is defined in
 dimension(qr::QuadratureRule{Ω}) where {Ω<:AbstractDomain} = dimension(Ω)

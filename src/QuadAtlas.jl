@@ -55,16 +55,34 @@ include("io/schema_v2.jl")
 include("io/files.jl")
 include("rules/credits.jl")
 include("rules/atlas.jl")
+include("overview.jl")
 include("export.jl")
 
-export AbstractCube, AbstractDomain, AbstractGeometry, AbstractSimplex, AffineGeometry, AffineMap,
-  AbstractPolySet, CompactQuadratureRule,
-  Hexahedron, JacobiPolySet, LegacyCompactWeights, Line,
-  ModalPolySet, MonomialPolySet, MultiLinearGeometry, OrbitBlock, OrbitKind, Point, Prism, Pyramid, QuadratureRule,
-  Quadrilateral, ReferenceElement, RefineResult, RuleAtlas, RuleFormatError, RuleInfo, RuleRecord, Tetrahedron, Triangle, UnitMeasureWeights, WeightConvention
-export isFullySymmetric, barycentricCoordinates, boundaryMargin, boundaryTolerance, canonical, cartesianCoordinates, catalogName, compact, coordinates, ctype, decodeWeight, diagnostics, dimension, domain, domaintype, duneReferenceElement, eachorbit, efficiency, encodeWeight, expand, frameMap,
-  detectSymmetryOrbits, facets, findRule, findRules, generate, generate_rule_overview, getCompactWeights, getOrbitWeights, getProperties, getQuality, getWeights, hasWeights, integrate, isConverged, isInside, isPositive, isPI,
-  lebesgueConstant, legacyOrbitKinds, multiplicity, nparams, optimize, orbitCatalog, orbitCoordinates, orbitCoordinateType, orbitKind, orbitName, orbitParameters, orbitWeights, refine, position, quadratureAccuracy, readRule, region, ruleText, selectRules, symmetryResidual, testQuadratureRule, testWeights, transform, validateRule,
-  vertices, volume, volumeFactor, weightFactor, withoutWeights, withWeights, writeRule
+# search for rules
+export RuleAtlas, RuleInfo, findRule, findRules, selectRules
+# rules, and functions for both types of rules. `npoints` counts points, `norbits` counts orbits.
+export CompactQuadratureRule, QuadratureRule
+export ctype, degree, dimension, domain, domaintype, norbits, npoints
+export compact, expand, getCompactWeights, getWeights, hasWeights, integrate, transform, withWeights, withoutWeights
+# files of rules
+export RuleFormatError, RuleRecord, readRule, ruleText, validateRule, writeRule
+# properties and verification
+export boundaryMargin, boundaryTolerance, diagnostics, efficiency, getProperties, getQuality, isFullySymmetric, isInside, isPI, isPositive,
+  lebesgueConstant, quadratureAccuracy, symmetryResidual, testQuadratureRule, testWeights
+# domains
+export AbstractCube, AbstractDomain, AbstractSimplex
+export Hexahedron, Line, Point, Prism, Pyramid, Quadrilateral, Tetrahedron, Triangle
+# reference elements and geometries
+export AffineGeometry, AffineMap, MultiLinearGeometry, ReferenceElement
+export barycentricCoordinates, cartesianCoordinates, coordinates, duneReferenceElement, facets, frameMap, position, vertices, volume, volumeFactor
+# symmetry orbits
+export OrbitBlock, OrbitKind
+export canonical, detectSymmetryOrbits, eachorbit, multiplicity, nparams, orbitCatalog, orbitKind, orbitName, orbitParameters, orbitWeights
+# polynomial bases
+export AbstractPolySet, ModalPolySet, MonomialPolySet
+# improve rules
+export RefineResult, isConverged, optimize, refine
+# generate code and documentation
+export generate, generate_rule_overview
 
 end # end module QuadAtlas

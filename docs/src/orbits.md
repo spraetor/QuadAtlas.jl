@@ -1,3 +1,7 @@
+```@meta
+CurrentModule = QuadAtlas
+```
+
 # Symmetry orbits
 
 A compact quadrature rule is a list of symmetry orbits. An orbit is a set of points that are

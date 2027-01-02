@@ -10,6 +10,7 @@ subtype `B` can be constructed by `B([T,] domain, degree)` with the number type 
 
 - `domain(basis)`: the domain
 - `degree(basis)`: the largest total degree of the polynomials
+- `ctype(basis)`: the number type of the values, `T`
 - `length(basis)`: the number of basis functions
 - `moments(basis)`: the integrals of the basis functions over the canonical reference element
 - `evaluate!(values, basis, x)`: the values of the basis functions in the point `x`
@@ -22,9 +23,11 @@ coordinates of the canonical reference element.
 AbstractPolySet
 
 """
+    degree(rule)
     degree(basis::AbstractPolySet)
 
-The largest total degree of the polynomials that are spanned by the basis.
+The largest total degree of the polynomials for which a rule is exact, or that are spanned by a basis. It is the total degree on all domains, also on the
+quadrilateral, the hexahedron and the prism.
 """
 function degree end
 

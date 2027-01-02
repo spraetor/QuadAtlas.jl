@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2025 Simon Praetorius and contributors
 # SPDX-License-Identifier: MIT
 
+using QuadAtlas: orbitCoordinateType, orbitCoordinates
+
 using Random: Random
 using StaticArrays: SVector
 

@@ -3,9 +3,6 @@
 
 using Printf
 
-# Helpers for the rule overview (`_format_*`, ...) are defined in
-# docs/generate_rule_overview.jl, which is included by generate_rule_overview.jl.
-
 # The text of a number in the output, with `precision` digits after the decimal point
 _output_number(x::Real, precision::Integer) = @sprintf("%0.*e", precision, x)
 

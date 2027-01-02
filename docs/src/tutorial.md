@@ -118,7 +118,7 @@ If you know which rule you want, use its identifier. It is the path of the file 
 
 ```@example tutorial
 record, rule = readRule(atlas, "WV15/triangle/5-7")
-rule.degree, length(expand(rule))
+degree(rule), npoints(rule)
 ```
 
 ## Use your reference element

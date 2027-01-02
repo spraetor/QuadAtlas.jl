@@ -4,6 +4,7 @@
 using StaticArrays: SVector
 using Random: Random, shuffle
 using QuadAtlas: checkStrictlyInside
+using QuadAtlas: legacyOrbitKinds, catalogName, region
 
 const all_domains = (Point(), Line(), Triangle(), Quadrilateral(), Tetrahedron(), Hexahedron(), Prism(), Pyramid())
 

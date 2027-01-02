@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 using QuadAtlas: degree, evaluate, evaluate!, gradient, gradient!, moments
+using QuadAtlas: JacobiPolySet
 using LinearAlgebra: Diagonal, I, norm
 using StaticArrays: SVector
 isdefined(@__MODULE__, :NoGradient) || include("nogradient.jl")

@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2025 Simon Praetorius and contributors
 # SPDX-License-Identifier: MIT
 
+using QuadAtlas: LegacyCompactWeights, UnitMeasureWeights, encodeWeight, decodeWeight, weightFactor, getOrbitWeights
+
 # The factors of the legacy convention are part of the rule files of version 1: do not change
 # this table.
 @testset "Weight conventions" begin

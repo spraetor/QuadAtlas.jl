@@ -85,3 +85,16 @@
   end
 
 end
+
+@testset "The same accessors for all types of rules" begin
+  for id in ("WV15/triangle/5-7", "WV15/hexahedron/5-14", "WV15/pyramid/5-15"), T in (Float32, Float64)
+    info = RuleAtlas()[id]
+    rule = last(readRule(T, info))
+    qr = expand(rule)
+    for f in (domain, domaintype, dimension, degree, npoints)
+      @test f(info) == f(rule) == f(qr)
+    end
+    @test ctype(rule) == ctype(qr) == T
+    @test npoints(qr) == length(qr) && norbits(info) == norbits(rule) == length(eachorbit(rule))
+  end
+end

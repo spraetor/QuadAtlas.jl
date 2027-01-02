@@ -11,11 +11,10 @@ import BibParser
 import BibInternal
 import BibFormatter
 
-import QuadAtlas: generate, generate_rule_overview
-using QuadAtlas: BROKEN_RULE_ACCURACY, _is_broken
+import QuadAtlas: generate
+using QuadAtlas: BROKEN_RULE_ACCURACY, _is_broken, region
 
 include("generate_common.jl")
 include("generate.jl")
-include("generate_rule_overview.jl")
 
 end

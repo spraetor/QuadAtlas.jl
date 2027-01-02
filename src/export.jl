@@ -65,5 +65,3 @@ generate(template, rules, "dune"; refOut=duneReferenceElement, precision=64)
 ```
 """
 function generate end
-
-function generate_rule_overview end
